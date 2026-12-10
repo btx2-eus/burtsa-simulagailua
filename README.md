@@ -39,7 +39,7 @@ Datu-iturri eta fidagarritasun guztiak aplikazioko «Nola egin dugu» orrian eta
   dibidenduak Amundi IBEX 35 ETFtik, KPIa (INE, 2025 oinarria) eta etxeen epe-gordailuen tasa urtebetera arte
   (Espainiako Bankua).
 - **Berriak** garaiko gertaeretan oinarrituta idatzi dira; ohar bakoitzak iturria du. Txanda bakoitzean berri
-  bat «zarata» da, nahita asmatua.
+  bat «zarata» da, nahita asmatua. Zifren berrikuspena: [docs/berrien-berrikuspena.md](docs/berrien-berrikuspena.md).
 
 Sinplifikazioak: ez dago zergarik, maileguz inbertitzerik ezta saltze motzik ere; saskiak txanda bakoitzean
 orekatzen dira; 1990ean Espainian ez zegoen indizea erosteko produktu errazik (lehen ETFa 2006koa da), baina

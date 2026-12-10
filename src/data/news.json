@@ -1,1118 +1,1118 @@
 {
- "1990": [
-  {
-   "turn": 0,
-   "reveal": "1990ean burtsa % 25 inguru jaitsi zen. Abuztuan Irakek Kuwait inbaditu zuen, petrolioa garestitu egin zen eta interes altuek akzioen erakargarritasuna murriztu zuten.",
-   "news": [
+  "1990": [
     {
-     "type": "makro",
-     "title": "Prezioak % 6,9 igo dira 1989an",
-     "body": "Inflazioak ez du behera egiten. Espainiako Bankuak interes-tasak altu mantenduko ditu kreditua garestitzeko eta prezioak geldiarazteko. Bankuetako gordailuek % 10etik gorako interesa eskaintzen dute.",
-     "note": {
-      "why": "Interes altuek gordailua erakargarri egiten dute: arriskurik gabe % 10 baino gehiago.",
-      "after": "Interesak altu jarraitu zuten 1990ean zehar.",
-      "source": "INE, KPI 1989 (egiaztatzeko)"
-     }
+      "turn": 0,
+      "reveal": "1990ean burtsa % 25 inguru jaitsi zen. Abuztuan Irakek Kuwait inbaditu zuen, petrolioa garestitu egin zen eta interes altuek akzioen erakargarritasuna murriztu zuten.",
+      "news": [
+        {
+          "type": "makro",
+          "title": "Prezioak % 6,9 igo dira 1989an",
+          "body": "Inflazioak ez du behera egiten. Espainiako Bankuak interes-tasak altu mantenduko ditu kreditua garestitzeko eta prezioak geldiarazteko. Bankuetako gordailuek % 10etik gorako interesa eskaintzen dute.",
+          "note": {
+            "why": "Interes altuek gordailua erakargarri egiten dute: arriskurik gabe % 10 baino gehiago.",
+            "after": "Interesak altu jarraitu zuten 1990ean zehar.",
+            "source": "INE, KPI 1989 (abendutik abendura)"
+          }
+        },
+        {
+          "type": "nazioartekoa",
+          "title": "Berlingo harresiaren erorketak Europa ekialdea irekiko du",
+          "body": "Azaroan harresia erori ondoren, Ekialdeko Europako herrialdeak merkatu-ekonomiarantz doaz. Analista batzuek inbertsio-aukera handiak ikusten dituzte; beste batzuek ohartarazi dute Alemaniaren batasunak interes-tasak igo ditzakeela Europa osoan.",
+          "note": {
+            "why": "Iritzi kontrajarriak: aukera ala arriskua.",
+            "after": "Alemaniako batasunak interes-tasak igoarazi zituen Europan, eta horrek presioa eragin zuen beste diru-sistemetan.",
+            "source": "garaiko prentsa"
+          }
+        },
+        {
+          "type": "sektorea",
+          "title": "Pezeta Europako Diru Sisteman dago ekainaz geroztik",
+          "body": "Pezeta Europako Diru Sistemako truke-mekanismoan 1989ko ekainean sartu zen, % 6ko banda zabalarekin. Gobernuak dio egonkortasuna emango diola ekonomiari. Esportatzaileek, aldiz, pezeta indartsuegia dagoela salatzen dute.",
+          "note": {
+            "why": "Pezeta indartsua: esportatzaileentzat txarra, inportazioentzat ona.",
+            "after": "1992-1995 artean pezeta lau aldiz debaluatu zen.",
+            "source": "Espainiako Bankua, 1989ko ekainaren 19a"
+          }
+        },
+        {
+          "type": "zarata",
+          "title": "Aholkulari batek dio 1990 «hamarkadako urterik onena» izango dela",
+          "body": "Telebistako saio batean, izenik eman nahi izan ez duen inbertsio-aholkulari batek ziurtatu du burtsak % 30 igoko duela aurten. Ez du daturik eman.",
+          "note": {
+            "why": "Iturririk eta daturik gabeko iragarpena: zarata.",
+            "after": "Burtsa % 25 inguru jaitsi zen.",
+            "source": "Asmatutako berria (zarata)"
+          }
+        }
+      ]
     },
     {
-     "type": "nazioartekoa",
-     "title": "Berlingo harresiaren erorketak Europa ekialdea irekiko du",
-     "body": "Azaroan harresia erori ondoren, Ekialdeko Europako herrialdeak merkatu-ekonomiarantz doaz. Analista batzuek inbertsio-aukera handiak ikusten dituzte; beste batzuek ohartarazi dute Alemaniaren batasunak interes-tasak igo ditzakeela Europa osoan.",
-     "note": {
-      "why": "Iritzi kontrajarriak: aukera ala arriskua.",
-      "after": "Alemaniako batasunak interes-tasak igoarazi zituen Europan, eta horrek presioa eragin zuen beste diru-sistemetan.",
-      "source": "Egiaztatzeko: garaiko prentsa"
-     }
+      "turn": 1,
+      "reveal": "Gerra urtarrilaren 17an hasi zen eta otsailean amaitu. Petrolioa berehala merketu zen eta burtsak % 16 inguru egin zuen gora urtean.",
+      "news": [
+        {
+          "type": "nazioartekoa",
+          "title": "NBEren epemuga urtarrilaren 15ean amaituko da",
+          "body": "Nazio Batuen Erakundeak urtarrilaren 15era arteko epea eman dio Irakeri Kuwaitetik ateratzeko. Petrolio-upela 25 dolarraren inguruan dago, udan baino askoz garestiago. Batzuen ustez, gerrak prezioa 40 dolarretik gora eramango du; beste batzuek uste dute gatazka laburra izango dela.",
+          "note": {
+            "why": "Ziurgabetasun handiko unea: gerra baten aurrean saldu ala mantendu.",
+            "after": "Gerra azkar amaitu zen eta petrolioa merketu egin zen.",
+            "source": "garaiko prentsa"
+          }
+        },
+        {
+          "type": "makro",
+          "title": "Diru-merkatuko interesak % 14tik gora",
+          "body": "Bankuen arteko interes-tasak % 14tik gora daude. Enpresek kreditua garestia dela salatzen dute eta inbertsioa moteltzen ari da.",
+          "note": {
+            "why": "Interes altuak: gordailua erakargarri, enpresak estu.",
+            "after": "Tasak apur bat jaitsi ziren 1991n.",
+            "source": "Espainiako Bankuaren serie historikoak"
+          }
+        },
+        {
+          "type": "sektorea",
+          "title": "Bankuak gordailuengatik lehian: «superkontuek» % 11 arte ordaintzen dute",
+          "body": "Banku handiek interes altuko kontuak eskaintzen dituzte bezeroak erakartzeko. Analista batzuen ustez, horrek bankuen irabaziak murriztuko ditu; beste batzuek uste dute bezero gehiago lortuko dituztela.",
+          "note": {
+            "why": "Sektore baten barruko lehiak irabaziak murriztu ditzake.",
+            "after": "Lehiak bankuen marjinak estutu zituen.",
+            "source": "Santanderren Superkontua (1989ko iraila, % 11) eta garaiko prentsa ekonomikoa"
+          }
+        },
+        {
+          "type": "zarata",
+          "title": "Iragarpen kontrajarriak: «bikoiztu» ala «kolapsoa»",
+          "body": "Analista anonimo batek dio gerrak burtsa bikoiztuko duela. Beste batek, aldiz, «kolapso historikoa» iragarri du. Inork ez du azaldu zergatik.",
+          "note": {
+            "why": "Bi iragarpen muturreko, argudiorik gabe: zarata.",
+            "after": "Ez bata ez bestea.",
+            "source": "Asmatutako berria (zarata)"
+          }
+        }
+      ]
     },
     {
-     "type": "sektorea",
-     "title": "Pezeta Europako Diru Sisteman dago ekainaz geroztik",
-     "body": "Pezeta Europako Diru Sistemako truke-mekanismoan sartu zen ekainean, % 6ko banda zabalarekin. Gobernuak dio egonkortasuna emango diola ekonomiari. Esportatzaileek, aldiz, pezeta indartsuegia dagoela salatzen dute.",
-     "note": {
-      "why": "Pezeta indartsua: esportatzaileentzat txarra, inportazioentzat ona.",
-      "after": "1992-1995 artean pezeta lau aldiz debaluatu zen.",
-      "source": "Egiaztatzeko: Espainiako Bankua"
-     }
+      "turn": 2,
+      "reveal": "Ekainean Danimarkak Maastrichteko ituna ukatu zuen erreferendumean eta Europako diru-sistemak tentsio handia jasan zuen. Udan burtsa nabarmen jaitsi zen.",
+      "news": [
+        {
+          "type": "politika",
+          "title": "Maastrichten akordioa: diru bakarra 1999rako",
+          "body": "Europako Erkidegoko buruzagiek diru-batasunerako egutegia adostu dute. Herrialdeek inflazioa, defizita eta zorra murriztu beharko dituzte. Gobernuak dio Espainia lehen taldean egongo dela; ekonomialari batzuek zalantzan jartzen dute.",
+          "note": {
+            "why": "Epe luzeko joera: konbergentziak interes-tasak jaitsiko ditu, baina bidea gogorra izan daiteke.",
+            "after": "Espainia euroan sartu zen 1999an.",
+            "source": "Maastrichteko Europako Kontseilua, 1991ko abendua (Ituna 1992ko otsailaren 7an sinatu zen)"
+          }
+        },
+        {
+          "type": "sektorea",
+          "title": "Expo eta Olinpiar Jokoak: obra-urte bizia",
+          "body": "Eraikuntza-enpresek lan handia izan dute Sevillako Expo eta Bartzelonako Jokoak prestatzen. Batzuen ustez, 92 ondoren obra-eskaria jaitsi egingo da.",
+          "note": {
+            "why": "Ekitaldi handien ondorengo hutsunea: eskaria ez da betikoa.",
+            "after": "Eraikuntzak urte zailak izan zituen 1992-1993an.",
+            "source": "garaiko prentsa"
+          }
+        },
+        {
+          "type": "enpresa",
+          "title": "Burtsak IBEX 35 indize berria aurkeztuko du",
+          "body": "Hilaren erdialdetik aurrera, balio likidoenetako 35ek osatuko dute indize berria. Etorkizuneko produktu finantzarioen erreferentzia izango da.",
+          "note": {
+            "why": "Merkatuaren modernizazioa; ez du prezioen norabidea aldatzen.",
+            "after": "IBEX 35 1992ko urtarrilaren 14an jarri zen martxan ofizialki.",
+            "source": "BME"
+          }
+        },
+        {
+          "type": "zarata",
+          "title": "1992 «Espainiaren urtea» izango da burtsan?",
+          "body": "Hainbat aholkularik diote 1992 «Espainiaren urtea» izango dela, Expo eta Olinpiar Jokoak direla eta. Ez dute zehaztu zer espero duten.",
+          "note": {
+            "why": "Leloa, ez analisia.",
+            "after": "Burtsa jaitsi egin zen 1992an.",
+            "source": "Asmatutako berria (zarata)"
+          }
+        }
+      ]
     },
     {
-     "type": "zarata",
-     "title": "Aholkulari batek dio 1990 «hamarkadako urterik onena» izango dela",
-     "body": "Telebistako saio batean, izenik eman nahi izan ez duen inbertsio-aholkulari batek ziurtatu du burtsak % 30 igoko duela aurten. Ez du daturik eman.",
-     "note": {
-      "why": "Iturririk eta daturik gabeko iragarpena: zarata.",
-      "after": "Burtsa % 25 inguru jaitsi zen.",
-      "source": "Asmatutako berria (zarata)"
-     }
+      "turn": 3,
+      "reveal": "Frantziak baietz esan zion Maastrichti, oso estu. Pezeta berriro debaluatu zen azaroan, eta burtsa urritik aurrera berreskuratzen hasi zen.",
+      "news": [
+        {
+          "type": "nazioartekoa",
+          "title": "Libera eta lira Europako Diru Sistematik atera dira",
+          "body": "Atzo Erresuma Batuak libera esterlina truke-mekanismotik atera zuen, merkatuen presioaren aurrean. Italiak ere lira atera du. Beldurra zabaldu da Europako merkatuetan.",
+          "note": {
+            "why": "Txanda berezia: jaitsiera gertatu da jada. Saldu ala itxaron?",
+            "after": "Pezeta EDSn geratu zen, debaluatuta.",
+            "source": "1992ko irailaren 16-17ko prentsa"
+          }
+        },
+        {
+          "type": "makro",
+          "title": "Pezeta % 5 debaluatu da",
+          "body": "Gobernuak eta Espainiako Bankuak pezeta % 5 debaluatzea onartu dute, baina diru-sisteman jarraituko du. Esportatzaileentzat berri ona da; inportazioak garestituko dira eta inflazioa igo daiteke.",
+          "note": {
+            "why": "Debaluazioak esportatzaileak laguntzen ditu; inflazio-arriskua.",
+            "after": "Azaroan beste debaluazio bat etorri zen (% 6).",
+            "source": "Espainiako Bankua"
+          }
+        },
+        {
+          "type": "politika",
+          "title": "Frantziak igandean bozkatuko du Maastricht",
+          "body": "Inkestek emaitza estua iragartzen dute. Ezezko batek Europako batasun-proiektua geldiarazi lezake.",
+          "note": {
+            "why": "Gertakari bitarra: emaitzak norabide bat ala bestea eman dezake.",
+            "after": "Baiezkoa irabazi zuen, gutxi gorabehera % 51rekin.",
+            "source": "1992ko irailaren 20ko erreferenduma"
+          }
+        },
+        {
+          "type": "zarata",
+          "title": "Faxez zabaldutako ohar batek burtsaren «amaiera» iragartzen du",
+          "body": "Bulego batzuetan faxez zabaltzen ari den ohar anonimo batek dio datozen egunetan burtsa erdira jaitsiko dela. Ez du iturririk aipatzen.",
+          "note": {
+            "why": "Izu-giroan zabaltzen diren mezuak: zarata.",
+            "after": "Ez zen gertatu.",
+            "source": "Asmatutako berria (zarata)"
+          }
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "reveal": "Pezeta hirugarrenez debaluatu zen maiatzean eta interes-tasak asko jaitsi ziren urtean zehar. Atzeraldia gorabehera, burtsak % 50etik gora egin zuen gora.",
+      "news": [
+        {
+          "type": "makro",
+          "title": "Ekonomia atzeraldian: langabezia % 20 ingurura",
+          "body": "Enpresek langileak kaleratzen ari dira eta langabezia-tasa % 20 ingurukoa da. Gobernuak aurreikusten du 1993an ekonomia ia ez dela haziko.",
+          "note": {
+            "why": "Albiste txarra ekonomiarentzat ez da beti albiste txarra burtsarentzat: merkatuak aurrera begiratzen du.",
+            "after": "1993a urte oso ona izan zen burtsan.",
+            "source": "INE, EPA"
+          }
+        },
+        {
+          "type": "zurrumurrua",
+          "title": "Interes-tasak jaitsiko omen dira",
+          "body": "Diru-merkatuko iturrien arabera, Espainiako Bankua interes-tasak jaisteko prest dago, pezeta debaluatu ondoren. Ofizialki, ez dago ezer erabakita.",
+          "note": {
+            "why": "Zurrumurru hau bete egin zen.",
+            "after": "Tasak lau puntu inguru jaitsi ziren 1993an.",
+            "source": "Espainiako Bankua"
+          }
+        },
+        {
+          "type": "sektorea",
+          "title": "92ko obrak amaituta, eraikuntzaren kontratazioa jaisten",
+          "body": "Expo eta Olinpiar Jokoen obrak bukatuta, eraikuntza-enpresen kontratu berriak nabarmen jaitsi dira. Etxebizitzen salmenta ere moteldu da.",
+          "note": {
+            "why": "Sektoreko albiste txarra prezioetan islatuta egon daiteke jada.",
+            "after": "Interes-jaitsierak sektorea ere bultzatu zuen.",
+            "source": "garaiko prentsa"
+          }
+        },
+        {
+          "type": "zarata",
+          "title": "Zutabegile batek dio 1993 «zalantzazkoa» izango dela",
+          "body": "Ekonomia-aldizkari bateko zutabe batek dio 1993 urte zalantzazkoa izango dela eta inbertitzaileek zuhur jokatu behar dutela. Ez du gomendio zehatzik ematen.",
+          "note": {
+            "why": "Edozein emaitzarekin bete daitekeen iragarpena: zarata.",
+            "after": "-",
+            "source": "Asmatutako berria (zarata)"
+          }
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "reveal": "Otsailean AEBetako Erreserba Federala interes-tasak igotzen hasi zen eta bonuen merkatuak gainbehera handia izan zuen mundu osoan. Espainiako burtsa % 15 inguru jaitsi zen.",
+      "news": [
+        {
+          "type": "enpresa",
+          "title": "Espainiako Bankuak Banesto esku hartu du",
+          "body": "Abenduaren 28an Espainiako Bankuak Banestoko administrazio-kontseilua kendu eta administratzaileak izendatu zituen, balantzean zulo handia aurkitu ondoren. Akzioen kotizazioa eten egin da. Agintariek diote gainerako bankuak sendoak direla.",
+          "note": {
+            "why": "Enpresa bakarreko arriskua: kartera kontzentratua izan zezakeen.",
+            "after": "Santanderrek erosi zuen Banesto 1994an.",
+            "source": "Espainiako Bankua, 1993ko abenduaren 28a"
+          }
+        },
+        {
+          "type": "makro",
+          "title": "Interes-tasa ofiziala % 9 ingurura jaitsi da",
+          "body": "Urte hasieran % 13 inguruan zegoen tasa ofiziala % 9 ingurura jaitsi da. Batzuen ustez, jaitsierak jarraituko du; beste batzuek ohartarazi dute AEBetan tasak igo daitezkeela.",
+          "note": {
+            "why": "Iritzi kontrajarriak; munduko tasek ere eragiten dute.",
+            "after": "Fed-ek tasak igo zituen otsailetik aurrera.",
+            "source": "Espainiako Bankua"
+          }
+        },
+        {
+          "type": "nazioartekoa",
+          "title": "GATT akordioa: muga-zergak jaitsiko dira",
+          "body": "Uruguaiko Txandako negoziazioak amaitu dira eta muga-zergak jaitsiko dira mundu osoan. Esportatzaileek ondo hartu dute; nekazaritzak eta industria batzuek kezka agertu dute.",
+          "note": {
+            "why": "Epe luzeko berria; eragin txikia urtebetean.",
+            "after": "Munduko Merkataritza Erakundea 1995ean sortu zen.",
+            "source": "GATT, 1993ko abendua"
+          }
+        },
+        {
+          "type": "zarata",
+          "title": "Jubilatu batek «sistema hutsezina» duela dio",
+          "body": "Irakurleen gutun batean, jubilatu batek dio bere sistemarekin ez duela inoiz galtzen. Ez du sistema azaldu.",
+          "note": {
+            "why": "Egiaztatu ezin den baieztapena: zarata.",
+            "after": "-",
+            "source": "Asmatutako berria (zarata)"
+          }
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "reveal": "Martxoan pezeta laugarrenez debaluatu zen (% 7). Hala ere, urte amaieran interes-tasak jaisten hasi ziren eta burtsak % 18 inguru egin zuen gora.",
+      "news": [
+        {
+          "type": "nazioartekoa",
+          "title": "Mexikok pesoa debaluatu du: krisia merkatu emergenteetan",
+          "body": "Abenduan Mexikoko Gobernuak pesoa debaluatu zuen eta harrezkero bere balioaren herena baino gehiago galdu du dolarraren aurrean. Latinoamerikan inbertitutako enpresek eta bankuek kezka agertu dute.",
+          "note": {
+            "why": "Kutsatze-arriskua: Latinoamerikan dauden enpresak.",
+            "after": "AEBek eta NDFk erreskate-plana onartu zuten.",
+            "source": "1994ko abenduaren 20a"
+          }
+        },
+        {
+          "type": "politika",
+          "title": "Eskandaluek Gobernua estutzen dute",
+          "body": "Ustelkeria-kasuek eta GAL auziak presio politikoa areagotu dute. Oposizioak hauteskunde aurreratuak eskatzen ditu. Analista batzuek diote ziurgabetasun politikoak pezeta ahultzen duela.",
+          "note": {
+            "why": "Arrisku politikoa eta moneta.",
+            "after": "Hauteskundeak 1996ko martxoan egin ziren.",
+            "source": "garaiko prentsa"
+          }
+        },
+        {
+          "type": "makro",
+          "title": "Estatuko bonuek % 11tik gorako interesa ematen dute",
+          "body": "Hamar urteko bonuen interesa % 11tik gora dago, urtebete lehenago baino hiru puntu baino gehiago. Batzuek diote akzioak ez direla merezi bonuek hainbeste ematen dutenean.",
+          "note": {
+            "why": "Akzioen eta errenta finkoaren arteko lehia.",
+            "after": "Bonuen interesak 1995 amaieran jaisten hasi ziren.",
+            "source": "Espainiako Bankua"
+          }
+        },
+        {
+          "type": "zarata",
+          "title": "Aholkulari batek dio urrea dela «beti» inbertsiorik onena",
+          "body": "Irrati-saio batean, aholkulari batek dio urrea dela inbertsiorik seguruena, garai guztietan. Ez du daturik eman.",
+          "note": {
+            "why": "Orokortze hutsa: zarata.",
+            "after": "-",
+            "source": "Asmatutako berria (zarata)"
+          }
+        }
+      ]
+    },
+    {
+      "turn": 7,
+      "reveal": "Alderdi Popularrak irabazi zituen hauteskundeak eta gobernu berriak defizita murrizteko plana jarri zuen martxan. Interes-tasak jaisten jarraitu zuten eta burtsak % 42 egin zuen gora.",
+      "news": [
+        {
+          "type": "politika",
+          "title": "Hauteskunde orokorrak martxoaren 3an",
+          "body": "Gorteak desegin dira eta hauteskundeak martxoaren 3an izango dira. Inkestek aldaketa iragartzen dute. Batzuen ustez, gobernu berriak defizita murriztuko du; beste batzuek ezegonkortasuna aurreikusten dute gehiengorik ez badago.",
+          "note": {
+            "why": "Gertakari politikoaren aurrean, iritzi kontrajarriak.",
+            "after": "PPk irabazi zuen, gehiengo osorik gabe, eta itunak egin zituen.",
+            "source": "1996ko martxoaren 3ko hauteskundeak"
+          }
+        },
+        {
+          "type": "makro",
+          "title": "Inflazioa % 4,3ra jaitsi da",
+          "body": "1995ean prezioak % 4,3 igo dira, azken hamarkadetako tasa baxuenetakoa. Espainiako Bankua interes-tasak jaisten hasi da. Maastrichteko irizpideak betetzeko, ordea, defizita murriztu beharko da.",
+          "note": {
+            "why": "Inflazio txikiagoa = interes txikiagoak = akzioentzat ona.",
+            "after": "Tasak nabarmen jaitsi ziren 1996an.",
+            "source": "INE, KPI 1995"
+          }
+        },
+        {
+          "type": "enpresa",
+          "title": "Telefonica Latinoamerikan hedatzen ari da",
+          "body": "Telefonica dagoeneko Txilen, Argentinan eta Perun dago. Batzuek hazkunde-iturri ikusten dute; beste batzuek, Mexikoko krisiaren ondoren, arriskua.",
+          "note": {
+            "why": "Enpresa bakarraren estrategia: hazkundea ala arriskua.",
+            "after": "Telefonica hamarkadako akzio onenetako bat izan zen.",
+            "source": "Telefonicaren urteko txostenak"
+          }
+        },
+        {
+          "type": "zarata",
+          "title": "«Taxi-gidariek burtsaz hitz egiten dutenean, saldu»",
+          "body": "Inbertitzaile ezagun bati egotzitako esaera bat zabaltzen ari da: taxi-gidariak burtsaz hitz egiten hasten direnean saldu behar da. Gaur ez da daturik argitaratu horren inguruan.",
+          "note": {
+            "why": "Esaera zaharra, ez analisia.",
+            "after": "-",
+            "source": "Asmatutako berria (zarata)"
+          }
+        }
+      ]
+    },
+    {
+      "turn": 8,
+      "reveal": "Pribatizazioek milaka aurreztaile txiki ekarri zituzten burtsara eta interes-tasak jaisten jarraitu zuten. Urrian Asiako krisiak ikara eragin zuen, baina burtsak % 41 egin zuen gora urtean.",
+      "news": [
+        {
+          "type": "enpresa",
+          "title": "Estatuak Telefonicaren gainerako akzioak salduko ditu",
+          "body": "Gobernuak iragarri du otsailean Telefonican duen partaidetza osoa salduko duela, eta zati handi bat herritar txikientzat gordeko dela. «Herri-kapitalismoa» deitzen diote.",
+          "note": {
+            "why": "Pribatizazioak eta aurreztaile txikien etorrera.",
+            "after": "Eskaria eskaintza baino askoz handiagoa izan zen.",
+            "source": "1997ko otsaileko eskaintza publikoa"
+          }
+        },
+        {
+          "type": "makro",
+          "title": "Tasa ofiziala jaisten ari da",
+          "body": "1996an tasa ofiziala bi puntu baino gehiago jaitsi da, eta Espainiako Bankuak jaisten jarraitzen du. Gordailuek gero eta gutxiago ematen dute eta aurreztaile asko inbertsio-funtsetara eta burtsara pasatzen ari dira.",
+          "note": {
+            "why": "Gordailuaren aukera-kostua jaisten da: dirua burtsara doa.",
+            "after": "Tasak jaisten jarraitu zuten 1997an.",
+            "source": "Espainiako Bankua"
+          }
+        },
+        {
+          "type": "sektorea",
+          "title": "Elektrizitate-merkatua lehiara irekiko da",
+          "body": "Gobernuak eta enpresa elektrikoek akordioa sinatu dute merkatua liberalizatzeko eta tarifak jaisteko. Enpresek kalte-ordainak jasoko dituzte trantsiziorako.",
+          "note": {
+            "why": "Erregulazio-aldaketak sektore oso bati eragiten dio.",
+            "after": "1997an elektrikoak burtsa baino askoz gutxiago igo ziren (% 10 inguru; indizea, % 41), eta 1999an jaitsi egin ziren.",
+            "source": "Protokolo elektrikoa, 1996ko abendua"
+          }
+        },
+        {
+          "type": "zarata",
+          "title": "Burtsa «garestiegi» ala «merke»?",
+          "body": "Analista anonimo batek dio burtsa garestiegi dagoela, urtean % 25 igo baita. Beste batek dio oraindik merke dagoela. Inork ez du zenbakirik eman.",
+          "note": {
+            "why": "Iritzi hutsak, daturik gabe: zarata.",
+            "after": "-",
+            "source": "Asmatutako berria (zarata)"
+          }
+        }
+      ]
+    },
+    {
+      "turn": 9,
+      "reveal": "Maiatzean erabaki zen Espainia euroan sartuko zela eta burtsak uztailean jo zuen goia. Abuztuan Errusiak zorra ordaintzeari utzi zion eta urrirako burtsak udako irabazien zati handia galdu zuen.",
+      "news": [
+        {
+          "type": "nazioartekoa",
+          "title": "Asiako krisia Koreara eta Indonesiara zabaldu da",
+          "body": "Thailandian udan hasitako diru-krisia Hego Koreara eta Indonesiara zabaldu da. Nazioarteko Diru Funtsak laguntza-programa handiak onartu ditu. Batzuek kutsatzea iragartzen dute; beste batzuek, Europak ez duela kalterik izango.",
+          "note": {
+            "why": "Krisi urrunak gertuko burtsetara irits daitezke.",
+            "after": "1998an Errusia eta Brasil ere krisian sartu ziren.",
+            "source": "NDF, 1997ko abendua"
+          }
+        },
+        {
+          "type": "makro",
+          "title": "Espainiak euroaren baldintzak betetzen ditu",
+          "body": "1997ko datuen arabera, defizita % 3tik behera dago eta inflazioa % 2ren inguruan. Maiatzean erabakiko da zein herrialde sartuko diren euroan.",
+          "note": {
+            "why": "Konbergentzia: interes-tasak Alemaniakoetara hurbiltzen.",
+            "after": "1998ko maiatzaren 2an Espainia sartzea erabaki zen.",
+            "source": "INE eta Eurostat"
+          }
+        },
+        {
+          "type": "enpresa",
+          "title": "Endesa pribatizatzeko azken fasea",
+          "body": "Gobernuak iragarri du udaberrian Endesan geratzen zaion partaidetza salduko duela. Aurreko eskaintza publikoan eskaria eskaintza baino askoz handiagoa izan zen.",
+          "note": {
+            "why": "Pribatizazio handiak eta herri-kapitalismoa.",
+            "after": "1998ko ekainean amaitu zen pribatizazioa.",
+            "source": "SEPI"
+          }
+        },
+        {
+          "type": "zarata",
+          "title": "Liburu batek dio burtsak «beti» egiten duela gora",
+          "body": "Salmenta handiko liburu batek dio burtsak epe luzean beti egiten duela gora eta orain erostea dela «sekretua». Egileak ez du beheranzko urterik aipatzen.",
+          "note": {
+            "why": "Euforia-garaiko mezuak: zarata.",
+            "after": "-",
+            "source": "Asmatutako berria (zarata)"
+          }
+        }
+      ]
+    },
+    {
+      "turn": 10,
+      "reveal": "Urriaren 15ean Erreserba Federalak ezustean jaitsi zituen tasak, eta abenduan Europako banku zentralek ere bai, batera. Burtsak galera gehienak berreskuratu zituen urte amaierarako.",
+      "news": [
+        {
+          "type": "nazioartekoa",
+          "title": "Errusiaren ondoren, beldurra Latinoamerikara zabaldu da",
+          "body": "Abuztuan Errusiak zorra ordaintzeari utzi zion. Orain inbertitzaileek Brasilgo arriskuaz hitz egiten dute. Espainiako bankuek eta Telefonicak inbertsio handiak dituzte Latinoamerikan, eta haien akzioak gogor zigortu dituzte. Burtsa uztaileko goitik herena inguru jaitsi da.",
+          "note": {
+            "why": "Txanda berezia: jaitsiera gertatu da jada. Izuz saldu ala itxaron?",
+            "after": "Burtsa azkar berreskuratu zen hiru hilabetetan.",
+            "source": "BME, 1998ko urriaren 8a"
+          }
+        },
+        {
+          "type": "nazioartekoa",
+          "title": "Erreserba Federalak interes-tasak jaitsi ditu",
+          "body": "AEBetako banku zentralak tasa laurden puntu jaitsi du irailaren amaieran, eta ez du beste jaitsiera bat baztertzen. Inbertsio-funts handi baten erreskatearen ondoren, kezka dago finantza-sistemaren egonkortasunaz.",
+          "note": {
+            "why": "Banku zentralen erantzuna: merkatuen euskarria.",
+            "after": "Fed-ek tasak bi aldiz gehiago jaitsi zituen urte amaierarako.",
+            "source": "Erreserba Federala, 1998ko iraila-azaroa"
+          }
+        },
+        {
+          "type": "zurrumurrua",
+          "title": "Banku zentralek jaitsiera koordinatua prestatzen omen dute",
+          "body": "Merkatuko iturriek diote banku zentralak interes-tasak batera jaisteko prest daudela. Inork ez du baieztatu.",
+          "note": {
+            "why": "Zurrumurru hau bete egin zen.",
+            "after": "Abenduaren 3an Europako banku zentralek batera jaitsi zituzten tasak.",
+            "source": "1998ko abenduaren 3a"
+          }
+        },
+        {
+          "type": "zarata",
+          "title": "Iragarle batek dio munduko burtsak erdira jaitsiko direla",
+          "body": "Hitzaldi batean, iragarle ezezagun batek dio datozen hilabeteetan munduko burtsa guztiak erdira jaitsiko direla. Ez du azaldu nola dakien.",
+          "note": {
+            "why": "Izu-garaiko iragarpena: zarata.",
+            "after": "Ez zen gertatu.",
+            "source": "Asmatutako berria (zarata)"
+          }
+        }
+      ]
+    },
+    {
+      "turn": 11,
+      "reveal": "Teknologia- eta telekomunikazio-enpresek gidatu zuten igoera: Terra azaroan burtsaratu zen eta lehen egunean bere prezioa hirukoiztu zuen. Elektrikoak, aldiz, atzean geratu ziren.",
+      "news": [
+        {
+          "type": "makro",
+          "title": "Euroa jaio da: euro bat = 166,386 pezeta",
+          "body": "Urtarrilaren 1etik aurrera euroa da Espainiako moneta ofiziala, 166,386 pezetako truke-tasa finkoarekin. Txanponak eta billeteak 2002an iritsiko dira; bitartean, burtsak eurotan kotizatuko du. Interes-tasak Europako Banku Zentralak ezarriko ditu: % 3.",
+          "note": {
+            "why": "Moneta-aldaketa: hemendik aurrera zenbakiak eurotan ikusiko dituzu. Balioa ez da aldatzen, unitatea baizik.",
+            "after": "Euro fisikoa 2002ko urtarrilean iritsi zen.",
+            "source": "EBZ, 1999ko urtarrilaren 1a"
+          }
+        },
+        {
+          "type": "zurrumurrua",
+          "title": "Bi banku handiren arteko fusioa omen dago",
+          "body": "Hainbat iturriren arabera, Espainiako banku handienetako bi bat egiteko negoziatzen ari dira, Europan lehiatzeko. Bankuek ez dute ezer baieztatu.",
+          "note": {
+            "why": "Zurrumurru hau bete egin zen.",
+            "after": "Santanderren eta Central Hispanoren fusioa urtarrilaren 15ean iragarri zen.",
+            "source": "1999ko urtarrilaren 15a"
+          }
+        },
+        {
+          "type": "enpresa",
+          "title": "Telefonicak Internet-negozioa enpresa berri batean bildu du",
+          "body": "Telefonicak bere Internet-zerbitzuak enpresa berri batean bildu ditu, eta etorkizunean burtsan sar daitekeela aipatu da. AEBetan Internet-enpresen akzioak bikoiztu egin dira urtebetean.",
+          "note": {
+            "why": "Teknologia-euforiaren hasiera.",
+            "after": "Terra 1999ko azaroan burtsaratu zen.",
+            "source": "CNMV, Terraren eskaintza-orria"
+          }
+        },
+        {
+          "type": "zarata",
+          "title": "«2000. urteko efektuak» ordenagailuak geldituko ditu?",
+          "body": "Aditu batzuen ustez, 2000. urtean ordenagailu askok hutsegiteak izango dituzte data-arazo baten ondorioz. Beste batzuek diote kezka puztuta dagoela.",
+          "note": {
+            "why": "Albiste ezaguna, baina eraginik gabea burtsan: zarata.",
+            "after": "Ez zen arazo handirik izan.",
+            "source": "garaiko prentsa"
+          }
+        }
+      ]
     }
-   ]
-  },
-  {
-   "turn": 1,
-   "reveal": "Gerra urtarrilaren 17an hasi zen eta otsailean amaitu. Petrolioa berehala merketu zen eta burtsak % 14 inguru egin zuen gora urtean.",
-   "news": [
+  ],
+  "2020": [
     {
-     "type": "nazioartekoa",
-     "title": "NBEren epemuga urtarrilaren 15ean amaituko da",
-     "body": "Nazio Batuen Erakundeak urtarrilaren 15era arteko epea eman dio Irakeri Kuwaitetik ateratzeko. Petrolio-upela 25 dolarraren inguruan dago, udan baino askoz garestiago. Batzuen ustez, gerrak prezioa 40 dolarretik gora eramango du; beste batzuek uste dute gatazka laburra izango dela.",
-     "note": {
-      "why": "Ziurgabetasun handiko unea: gerra baten aurrean saldu ala mantendu.",
-      "after": "Gerra azkar amaitu zen eta petrolioa merketu egin zen.",
-      "source": "Egiaztatzeko: garaiko prentsa"
-     }
+      "turn": 0,
+      "reveal": "Koronabirusa Txinatik mundu osora zabaldu zen. Otsailaren 19an IBEX 35ak 10.084 puntu zituen; lau aste geroago, martxoaren 16an, 6.107. Martxoaren 14an Gobernuak alarma-egoera ezarri zuen eta herritarrak etxean itxi zituen.",
+      "news": [
+        {
+          "type": "makro",
+          "title": "Prezioak % 0,8 igo dira 2019an",
+          "body": "Inflazioa oso baxua da. Europako Banku Zentralak interesak zeroaren azpitik ditu (−% 0,5) ekonomia bultzatzeko, eta bankuek ia ez dute ezer ordaintzen gordailuengatik.",
+          "note": {
+            "why": "Interesak zeroan: gordailuak ez du ia ezer ematen, eta bankuek irabazteko zailtasunak dituzte.",
+            "after": "Interesak zeroan egon ziren 2022ko udara arte.",
+            "source": "INE, KPIaren aurrerapena, 2019ko abendua; EBZ, 2019ko iraileko erabakia"
+          }
+        },
+        {
+          "type": "nazioartekoa",
+          "title": "Txinan pneumonia-kasu arraro batzuk detektatu dituzte",
+          "body": "Wuhan hiriko osasun-agintariek jakinarazi dute zenbait pertsona ospitaleratu dituztela jatorri ezezaguneko pneumonia batekin. Kasuak animalia-merkatu batekin lotuta daude. Ez da hildakorik izan.",
+          "note": {
+            "why": "Barneko orrialdeetako albiste txiki bat. Inork ez zekien zer zetorren.",
+            "after": "COVID-19aren pandemia bihurtu zen. Martxoan burtsak mundu osoan erori ziren.",
+            "source": "Wuhango Osasun Batzordea, 2019ko abenduaren 31ko oharra"
+          }
+        },
+        {
+          "type": "politika",
+          "title": "Sánchezen inbestidura-saioa larunbatean hasiko da",
+          "body": "PSOEk eta Unidas Podemosek koalizio-gobernua osatzea adostu dute. Inbestidura bozketa estua izango da. Enpresa-elkarte batzuek kezka agertu dute zerga-igoerengatik.",
+          "note": {
+            "why": "Gobernu berri batek zergak alda ditzake; ziurgabetasun politikoa.",
+            "after": "Sánchez urtarrilaren 7an izendatu zuten, 167 botorekin 165en aurka.",
+            "source": "Diputatuen Kongresua, 2020ko urtarrila"
+          }
+        },
+        {
+          "type": "nazioartekoa",
+          "title": "AEBk eta Txinak merkataritza-akordio baten lehen fasea adostu dute",
+          "body": "Bi urteko merkataritza-gerraren ondoren, Washingtonek eta Pekinek muga-zerga batzuk jaistea adostu dute. Akordioa urtarrilean sinatuko dute.",
+          "note": {
+            "why": "Tentsioa jaisteak ziurgabetasuna murrizten du.",
+            "after": "Urtarrilaren 15ean sinatu zuten, baina pandemiak berehala itzali zuen.",
+            "source": "Garaiko prentsa, 2019ko abenduaren 13a"
+          }
+        },
+        {
+          "type": "zarata",
+          "title": "Astrologo baten arabera, «Arratoiaren urtea» burtsarentzat ona izango da",
+          "body": "Txinako horoskopoan urtarrilaren 25ean hasiko da Arratoiaren urtea. Astrologo batek telebistan esan du urte oparoa izango dela inbertitzaileentzat.",
+          "note": {
+            "why": "Ez du zerikusirik ekonomiarekin: zarata.",
+            "after": "Burtsa % 15 jaitsi zen 2020an.",
+            "source": "Asmatutako berria (zarata)"
+          }
+        }
+      ]
     },
     {
-     "type": "makro",
-     "title": "Diru-merkatuko interesak % 14tik gora",
-     "body": "Bankuen arteko interes-tasak % 14tik gora daude. Enpresek kreditua garestia dela salatzen dute eta inbertsioa moteltzen ari da.",
-     "note": {
-      "why": "Interes altuak: gordailua erakargarri, enpresak estu.",
-      "after": "Tasak apur bat jaitsi ziren 1991n.",
-      "source": "Egiaztatzeko: Espainiako Bankuaren serie historikoak"
-     }
+      "turn": 1,
+      "reveal": "Martxoaren 18an Europako Banku Zentralak 750.000 milioi euroko erosketa-programa iragarri zuen, eta gobernuek laguntza-plan handiak onartu zituzten. Burtsa udaberrian berreskuratzen hasi zen, baina udazkenean bigarren olatuak berriro geldiarazi zuen. Azaroaren 6an IBEX 35a 6.870 puntutan zegoen: martxoko gutxienekotik % 12 gora, baina otsaileko goitik % 32 behera.",
+      "news": [
+        {
+          "type": "politika",
+          "title": "Alarma-egoera: herritarrak etxean geratu behar dira",
+          "body": "Gobernuak alarma-egoera ezarri du larunbatean. Funtsezkoak ez diren denda, taberna eta jatetxe guztiak itxi dira, eta lanera, osasun-zentrora edo erosketak egitera bakarrik atera daiteke.",
+          "note": {
+            "why": "Txanda berezia: burtsa % 39 jaitsi da hilabete batean baino gutxiagoan. Saldu ala itxaron?",
+            "after": "Konfinamendua ekainera arte luzatu zen. Ekonomia % 11 inguru uzkurtu zen 2020an.",
+            "source": "BOE, 463/2020 Errege Dekretua, 2020ko martxoaren 14a"
+          }
+        },
+        {
+          "type": "nazioartekoa",
+          "title": "AEBetako Erreserba Federalak interesak zerora jaitsi ditu",
+          "body": "Igandean, larrialdiko bilera batean, Erreserba Federalak interesak % 0 eta % 0,25 artean utzi ditu eta 700.000 milioi dolarreko bonu-erosketak iragarri ditu.",
+          "note": {
+            "why": "Banku zentralak merkatuei laguntzeko prest daude.",
+            "after": "Europako Banku Zentralak ere programa handi bat iragarri zuen martxoaren 18an.",
+            "source": "Erreserba Federala, 2020ko martxoaren 15eko oharra"
+          }
+        },
+        {
+          "type": "sektorea",
+          "title": "IAGk hegaldien % 75 bertan behera utziko ditu",
+          "body": "Iberiaren eta British Airwaysen jabeak dio apirilean eta maiatzean gutxienez % 75 murriztuko duela hegaldi-eskaintza. Hotelak ixten ari dira eta bidaia-erreserbak desagertu dira.",
+          "note": {
+            "why": "Turismoa da kolpe gogorrena jasotzen ari den sektorea.",
+            "after": "Turismo-akzioak are gehiago jaitsi ziren azarora arte (otsailetik % 58 behera), txertoaren berria iritsi zen arte.",
+            "source": "IAG, CNMVri jakinarazpena, 2020ko martxoaren 16a"
+          }
+        },
+        {
+          "type": "enpresa",
+          "title": "Inditexek Espainiako denda guztiak itxi ditu",
+          "body": "Zararen jabeak bere denda guztiak itxi ditu Espainian eta beste hainbat herrialdetan. Online salmentak mantenduko ditu.",
+          "note": {
+            "why": "Saltzaileek ez dute dirurik sartzen dendak itxita daudenean; online salmentak salbuespena dira.",
+            "after": "Dendak maiatzean eta ekainean ireki ziren berriro. Online salmentak asko hazi ziren.",
+            "source": "Inditex, 2020ko martxoko oharra"
+          }
+        },
+        {
+          "type": "zarata",
+          "title": "Sare sozialetan: «Burtsak ez du inoiz berreskuratuko»",
+          "body": "Milaka aldiz partekatutako mezu batek dio burtsa «betiko» hondoratu dela eta dirua koltxoi azpian gordetzeko.",
+          "note": {
+            "why": "Iturririk gabeko mezu bat, beldurrak bultzatua: zarata.",
+            "after": "Bost urte geroago IBEX 35ak 2020ko goia oso gainditua zuen.",
+            "source": "Asmatutako berria (zarata)"
+          }
+        }
+      ]
     },
     {
-     "type": "sektorea",
-     "title": "Bankuak gordailuengatik lehian: «superkontuek» % 11 ordaintzen dute",
-     "body": "Banku handiek interes altuko kontuak eskaintzen dituzte bezeroak erakartzeko. Analista batzuen ustez, horrek bankuen irabaziak murriztuko ditu; beste batzuek uste dute bezero gehiago lortuko dituztela.",
-     "note": {
-      "why": "Sektore baten barruko lehiak irabaziak murriztu ditzake.",
-      "after": "Lehiak bankuen marjinak estutu zituen.",
-      "source": "Egiaztatzeko: garaiko prentsa ekonomikoa"
-     }
+      "turn": 2,
+      "reveal": "Hurrengo astelehenean, azaroaren 9an, Pfizerrek eta BioNTechek iragarri zuten haien txertoa % 90 baino eraginkorragoa zela. IBEX 35ak % 8,6 egin zuen gora egun bakar batean, bere igoera handienetako bat; IAG % 26 eta Meliá % 37 igo ziren. Abenduaren 27an hasi zen txertaketa Espainian. IBEX 35ak urtea 8.074 puntutan amaitu zuen (−% 15,5).",
+      "news": [
+        {
+          "type": "nazioartekoa",
+          "title": "AEBko hauteskundeak: Bidenek abantaila du zenbaketan",
+          "body": "Asteartean bozkatu zuten, baina oraindik ez dago irabazlerik. Joe Biden aurretik dago estatu erabakigarrietan. Trumpek iruzurra salatu du, frogarik gabe.",
+          "note": {
+            "why": "Ziurgabetasun politikoa. Hala ere, merkatuak lasaitu egin dira aste honetan.",
+            "after": "Biden irabazletzat jo zuten larunbatean, azaroaren 7an.",
+            "source": "Garaiko prentsa, 2020ko azaroaren 6a"
+          }
+        },
+        {
+          "type": "politika",
+          "title": "Alarma-egoera berria maiatzera arte",
+          "body": "Bigarren olatuaren aurrean, Kongresuak alarma-egoera 2021eko maiatzaren 9ra arte luzatzea onartu du. Gaueko mugikortasuna mugatuta dago eta erkidego askok mugak itxi dituzte.",
+          "note": {
+            "why": "Mugak eta itxierak: turismoak eta tabernek berriro sufrituko dute.",
+            "after": "Murrizketek 2021eko udaberrira arte iraun zuten.",
+            "source": "BOE, 926/2020 Errege Dekretua; Kongresuaren 2020ko urriaren 29ko bozketa"
+          }
+        },
+        {
+          "type": "enpresa",
+          "title": "Pfizerrek dio txertoaren lehen emaitzak azaroan izan ditzakeela",
+          "body": "Hainbat konpainia txertoaren azken fasean daude. Pfizerren buruak esan du emaitzak hilabete honetan bertan izan daitezkeela, baina ez du datarik eman.",
+          "note": {
+            "why": "Gertakari bitarra: txertoak funtzionatzen badu, dena alda daiteke; bestela, itxierak luzatuko dira.",
+            "after": "Hiru egun geroago iragarri zuten: % 90 baino eraginkorragoa.",
+            "source": "Pfizer, 2020ko urriko emaitzen aurkezpena"
+          }
+        },
+        {
+          "type": "sektorea",
+          "title": "Atzerriko turistak ia desagertu dira aurten",
+          "body": "Udan atzerriko bisitarien etorrera erabat erori da. Hotel askok ez dute ireki, eta hegazkin-konpainiak dirua galtzen ari dira hilero.",
+          "note": {
+            "why": "Turismo-akzioak oso merke daude, baina arriskua handia da.",
+            "after": "2020an Espainiak % 77 turista gutxiago jaso zituen 2019an baino.",
+            "source": "INE, Frontur 2020"
+          }
+        },
+        {
+          "type": "zarata",
+          "title": "Aholkulari batek: «Erosi urrea, dena eroriko da»",
+          "body": "Bideo-kanal bateko aholkulari batek dio burtsak erdia galduko duela urte amaierarako eta urrea dela aukera bakarra.",
+          "note": {
+            "why": "Iturririk eta daturik gabeko iragarpena: zarata.",
+            "after": "IBEX 35ak % 18 egin zuen gora azaroaren 6tik urte amaierara.",
+            "source": "Asmatutako berria (zarata)"
+          }
+        }
+      ]
     },
     {
-     "type": "zarata",
-     "title": "Iragarpen kontrajarriak: «bikoiztu» ala «kolapsoa»",
-     "body": "Analista anonimo batek dio gerrak burtsa bikoiztuko duela. Beste batek, aldiz, «kolapso historikoa» iragarri du. Inork ez du azaldu zergatik.",
-     "note": {
-      "why": "Bi iragarpen muturreko, argudiorik gabe: zarata.",
-      "after": "Ez bata ez bestea.",
-      "source": "Asmatutako berria (zarata)"
-     }
+      "turn": 3,
+      "reveal": "2021ean txertoek ekonomia ireki zuten. IBEX 35ak % 7,9 egin zuen gora eta bankuek % 20. Baina urte amaieran prezioak bizkor igotzen hasi ziren, energiaren garestitzeak bultzatuta: abenduan inflazioa % 6,5 zen, 1992tik altuena.",
+      "news": [
+        {
+          "type": "makro",
+          "title": "Espainiako Bankua: ekonomia % 11 uzkurtu da 2020an",
+          "body": "Espainiako Bankuaren aurreikuspenen arabera, barne-produktu gordina % 11 inguru jaitsi da 2020an, gerra zibiletik izan den jaitsierarik handiena. 2021ean hazkunde handia espero da, txertoei esker.",
+          "note": {
+            "why": "Datu txarrak jada ezagunak dira; merkatuek etorkizunari begiratzen diote.",
+            "after": "INEk % 11,2ko jaitsiera argitaratu zuen. 2021ean ekonomia % 6 hazi zen.",
+            "source": "Espainiako Bankua, 2020ko abenduko proiekzioak"
+          }
+        },
+        {
+          "type": "politika",
+          "title": "Europak 750.000 milioi euroko berreskuratze-funtsa onartu du",
+          "body": "Next Generation EU funtsetik Espainiak 140.000 milioi euro inguru jaso ditzake. Dirua energia berriztagarrietara eta digitalizaziora bideratuko da.",
+          "note": {
+            "why": "Inbertsio publikoak sektore batzuk bultzatuko ditu, adibidez energia berriztagarriak.",
+            "after": "Funtsak 2021etik aurrera iritsi ziren, poliki.",
+            "source": "Europar Batasuneko Kontseilua, 2020ko abendua"
+          }
+        },
+        {
+          "type": "nazioartekoa",
+          "title": "Erresuma Batua Europar Batasunetik atera da behin betiko",
+          "body": "Urtarrilaren 1ean amaitu da trantsizio-aldia. Gabon bezperan merkataritza-akordio bat lortu zuten, muga-zergarik gabe.",
+          "note": {
+            "why": "Akordioak «Brexit gogor» baten beldurra kendu du. British Airways (IAG) zuzenean dago tartean.",
+            "after": "Merkataritza-oztopo berriak egon ziren, baina kaos handirik ez.",
+            "source": "Europar Batasuna eta Erresuma Batua, 2020ko abenduaren 24ko akordioa"
+          }
+        },
+        {
+          "type": "sektorea",
+          "title": "Txertaketa hasi da adinekoen egoitzetan",
+          "body": "Abenduaren 27an jarri zituzten lehen dosiak Espainian. Gobernuak dio udarako biztanleen % 70 txertatuta egongo dela.",
+          "note": {
+            "why": "Txertoak ekonomia irekitzeko giltza dira, batez ere turismoarentzat.",
+            "after": "Abuztuaren amaieran lortu zen helburua.",
+            "source": "Osasun Ministerioa, 2020ko abendua"
+          }
+        },
+        {
+          "type": "zarata",
+          "title": "Telebistako tertulia batean: «2021ean dena bikoiztuko da»",
+          "body": "Telebistako eztabaida-saio batean parte-hartzaile batek ziurtatu du burtsak bikoiztu egingo duela urte honetan. Ez du daturik eman.",
+          "note": {
+            "why": "Iritzi hutsa, daturik gabe: zarata.",
+            "after": "IBEX 35ak % 7,9 egin zuen gora.",
+            "source": "Asmatutako berria (zarata)"
+          }
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "reveal": "Otsailaren 24an Errusiak Ukraina inbaditu zuen. Gasaren eta petrolioaren prezioak gora egin zuten eta burtsak behera: martxoaren 7an IBEX 35a 7.645 puntutan zegoen, otsailaren 10eko goitik % 14 behera. Bankuak eta turismo-enpresak % 24-25 jaitsi ziren.",
+      "news": [
+        {
+          "type": "makro",
+          "title": "Inflazioa % 6,7ra igo da, 1992tik altuena",
+          "body": "INEren aurrerapenaren arabera, prezioak % 6,7 igo dira urtebetean, batez ere argiaren eta erregaien garestitzeagatik. Soldatak ez dira hainbeste igo.",
+          "note": {
+            "why": "Inflazio altuak diruaren balio erreala jaten du. Gordailuak ia ez du ezer ematen.",
+            "after": "Inflazioak gora jarraitu zuen: % 10,8 uztailean.",
+            "source": "INE, KPIaren aurrerapena, 2021eko abendua"
+          }
+        },
+        {
+          "type": "makro",
+          "title": "Europako Banku Zentrala: inflazioa aldi baterakoa da",
+          "body": "Christine Lagarde EBZko presidenteak dio oso zaila dela 2022an interesak igotzea. Inflazioa bere kabuz jaitsiko dela uste du.",
+          "note": {
+            "why": "Interesak zeroan jarraitzen badute, gordailua ez da aukera ona inflazioaren aurrean.",
+            "after": "EBZk uztailean hasi zen interesak igotzen, eta 2023an % 4ra iritsi ziren.",
+            "source": "EBZ, 2021eko abenduaren 16ko prentsaurrekoa"
+          }
+        },
+        {
+          "type": "sektorea",
+          "title": "Argiaren prezioa errekorretan",
+          "body": "Elektrizitatearen handizkako merkatuak inoizko preziorik altuenak izan ditu abenduan, gasa garestitu delako. Gobernuak elektrikoen «zerutik erorritako irabaziak» murrizteko neurriak hartu ditu.",
+          "note": {
+            "why": "Elektrikoek irabazi handiak izan ditzakete, baina Gobernuak esku har dezake.",
+            "after": "2022ko abenduan zerga berezi bat onartu zen energia-enpresa handientzat, 2023rako eta 2024rako.",
+            "source": "OMIE, 2021eko abendua; BOE, 17/2021 Errege Lege-dekretua"
+          }
+        },
+        {
+          "type": "nazioartekoa",
+          "title": "Errusiak tropak pilatu ditu Ukrainako mugan",
+          "body": "Mendebaldeko inteligentzia-zerbitzuen arabera, 100.000 soldadu inguru daude mugan. Moskuk dio ez duela erasotzeko asmorik.",
+          "note": {
+            "why": "Gerra-arriskua: oraindik ziurgabea.",
+            "after": "Otsailaren 24an inbaditu zuen Ukraina.",
+            "source": "Garaiko prentsa, 2021eko abendua"
+          }
+        },
+        {
+          "type": "zarata",
+          "title": "Influencer batek: «Burtsa zaharra da, kriptoak dira etorkizuna»",
+          "body": "Milioi bat jarraitzaile dituen influencer batek dio akzioak «iraganekoak» direla eta kriptomonetetan dagoela aberastasuna.",
+          "note": {
+            "why": "Iritzi hutsa, interesatua: zarata.",
+            "after": "Bitcoinak % 60 inguru galdu zuen 2022an.",
+            "source": "Asmatutako berria (zarata)"
+          }
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "reveal": "2022an inflazioa % 10,8ra iritsi zen uztailean, 1984tik altuena. Europako Banku Zentralak interesak igotzen hasi zen uztailean, 11 urtean lehen aldiz. IBEX 35ak urtea 8.229 puntutan amaitu zuen (−% 5,6), baina bankuek % 25 egin zuten gora martxoaren 7tik aurrera: interes altuek haien irabaziak handitzen dituzte.",
+      "news": [
+        {
+          "type": "nazioartekoa",
+          "title": "Errusiaren inbasioa: Mendebaldeak zigor gogorrak ezarri ditu",
+          "body": "Europar Batasunak eta AEBk Errusiako banku batzuk SWIFT sistematik kanpo utzi dituzte eta Errusiako Banku Zentralaren erreserbak izoztu dituzte.",
+          "note": {
+            "why": "Txanda berezia: burtsa % 14 jaitsi da hilabete batean baino gutxiagoan. Saldu ala itxaron?",
+            "after": "Gerrak urteak iraun zuen. Burtsak, ordea, urte amaierarako jaitsieraren erdia inguru berreskuratu zuen.",
+            "source": "Europar Batasuneko Kontseilua, 2022ko otsailaren 26a"
+          }
+        },
+        {
+          "type": "makro",
+          "title": "Petrolioa eta gasa inoizko mailetan",
+          "body": "Brent petrolioa 2008tik izan duen preziorik altuenera iritsi da, eta Europako gasaren prezioa errekor batera. Europak gasaren zati handi bat Errusiatik ekartzen du.",
+          "note": {
+            "why": "Energia garestiak inflazioa igotzen du eta enpresa askoren kostuak.",
+            "after": "Udaren ondoren energia merketzen hasi zen.",
+            "source": "ICE Futures Europe, 2022ko martxoaren 7a"
+          }
+        },
+        {
+          "type": "makro",
+          "title": "Inflazioa % 7,4 otsailean",
+          "body": "INEren aurrerapenaren arabera, prezioak % 7,4 igo dira urtebetean. Erregaiak eta argia dira garestienak.",
+          "note": {
+            "why": "Gordailuak % 0 ematen du; inflazioak % 7 jaten du urtero.",
+            "after": "Uztailean % 10,8ra iritsi zen.",
+            "source": "INE, KPIaren aurrerapena, 2022ko otsaila"
+          }
+        },
+        {
+          "type": "enpresa",
+          "title": "Inditexek Errusiako 502 dendak itxi ditu",
+          "body": "Zararen jabeak aldi baterako itxi ditu bere denda guztiak Errusian. Herrialde horrek bere irabazien % 8,5 inguru ematen dio.",
+          "note": {
+            "why": "Enpresa global batek arrisku globalak ditu.",
+            "after": "Inditexek 2023an saldu zuen bere Errusiako negozioa. 2023an errekorrak hautsi zituen.",
+            "source": "Inditex, 2022ko martxoaren 5eko oharra"
+          }
+        },
+        {
+          "type": "zarata",
+          "title": "Analista anonimo bat: «Hirugarren mundu-gerra hasi da, saldu dena»",
+          "body": "Sare sozialetan zabaldutako ahots-mezu batek dio burtsa «zerora» joango dela eta dena saltzeko berehala.",
+          "note": {
+            "why": "Iturririk gabeko izua: zarata.",
+            "after": "IBEX 35ak % 8 egin zuen gora martxoaren 7tik urte amaierara.",
+            "source": "Asmatutako berria (zarata)"
+          }
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "reveal": "2023an Europako Banku Zentralak interesak % 4ra igo zituen. Martxoan AEBko Silicon Valley Bank eta Suitzako Credit Suisse erori ziren, eta bankuen akzioak egun batzuetan jaitsi ziren, baina urte amaieran IBEX 35ak % 22,8 egin zuen gora. Inditex % 59 igo zen. Inflazioa % 3,1era jaitsi zen.",
+      "news": [
+        {
+          "type": "makro",
+          "title": "Inflazioa % 5,8ra jaitsi da abenduan",
+          "body": "Energia merketu denez, prezioak gutxiago igo dira. Hala ere, elikagaiak % 15 garestiago daude urtebete lehenago baino. Europako Banku Zentralak interesak % 2ra igo ditu eta gehiago igoko dituela dio.",
+          "note": {
+            "why": "Interes altuagoak: gordailua berriro hasi da interesa ematen; bankuek gehiago irabazten dute.",
+            "after": "EBZk % 4ra igo zituen 2023ko irailean.",
+            "source": "INE, KPIaren aurrerapena, 2022ko abendua; EBZ, 2022ko abenduaren 15a"
+          }
+        },
+        {
+          "type": "politika",
+          "title": "Bankuek eta energia-enpresek zerga berezia ordaindu beharko dute",
+          "body": "Gorteek bi urteko zerga berezia onartu dute: bankuek interes- eta komisio-sarreren % 4,8 eta energia-enpresa handiek salmenten % 1,2 ordainduko dute 2023an eta 2024an.",
+          "note": {
+            "why": "Zergak irabaziak murrizten ditu, baina ez du negozioa aldatzen.",
+            "after": "Bankuek, hala ere, irabazi-errekorrak izan zituzten 2023an.",
+            "source": "BOE, 38/2022 Legea, 2022ko abenduaren 27a"
+          }
+        },
+        {
+          "type": "nazioartekoa",
+          "title": "Txinak «COVID zero» politika bertan behera utzi du",
+          "body": "Hiru urteko itxieren ondoren, Txinak mugak irekiko ditu urtarrilean. Txinako turistak eta luxuzko produktuen erosleak itzul daitezke.",
+          "note": {
+            "why": "Turismoarentzat eta saltzaile globalentzat berri ona izan daiteke.",
+            "after": "Txinako ekonomiaren berreskurapena espero baino ahulagoa izan zen.",
+            "source": "Garaiko prentsa, 2022ko abendua"
+          }
+        },
+        {
+          "type": "sektorea",
+          "title": "Gordailuek berriro interesa ematen dute",
+          "body": "Hamarkada bat zeroan egon ondoren, banku batzuk epe finkoko gordailuengatik interesa ordaintzen hasi dira, oraindik % 1etik behera.",
+          "note": {
+            "why": "Gordailua aukera erakargarriagoa da, baina inflazioa altuagoa da oraindik.",
+            "after": "2023 amaieran urtebeterako gordailuek % 2,5 inguru ematen zuten.",
+            "source": "Espainiako Bankua, Boletín Estadístico, 19.7 taula"
+          }
+        },
+        {
+          "type": "zarata",
+          "title": "Aholkulari batek: «Atzeraldia dator, burtsak % 30 galduko du»",
+          "body": "Ezagutzen ez den aholkularitza-etxe batek dio atzeraldi gogorra datorrela eta burtsa saihesteko. Ez du azterketarik argitaratu.",
+          "note": {
+            "why": "Iragarpen bat, daturik gabe: zarata.",
+            "after": "IBEX 35ak % 22,8 egin zuen gora 2023an.",
+            "source": "Asmatutako berria (zarata)"
+          }
+        }
+      ]
+    },
+    {
+      "turn": 7,
+      "reveal": "2024an inflazioa jaitsi egin zen eta Europako Banku Zentralak ekainean hasi zen interesak jaisten. IBEX 35ak % 14,8 egin zuen gora. IAGren akzioa bikoiztu egin zen: jendeak inoiz baino gehiago bidaiatu zuen. Telefónica % 11 igo zen.",
+      "news": [
+        {
+          "type": "makro",
+          "title": "Inflazioa % 3,1ean amaitu da 2023a",
+          "body": "Prezioak poliki igotzen dira orain. Europako Banku Zentralaren gordailu-tasa % 4an dago, euroaren historiako mailarik altuenean. Merkatuek uste dute 2024an jaisten hasiko direla.",
+          "note": {
+            "why": "Interes altuak gordailuarentzat onak dira; jaisten badira, akzioek etekina ateratzen dute.",
+            "after": "EBZ 2024ko ekainean hasi zen interesak jaisten.",
+            "source": "INE, KPIaren aurrerapena, 2023ko abendua; EBZ, 2023ko iraila"
+          }
+        },
+        {
+          "type": "enpresa",
+          "title": "Saudi Telecomek Telefónicaren % 9,9 erosi du; Estatuak % 10 erosiko du",
+          "body": "Saudi Arabiako telekomunikazio-enpresa Telefónicaren akziodun nagusia izango da. Gobernuak erantzun du: SEPIk Telefónicaren % 10 erosiko du, enpresa «estrategikoa» delako.",
+          "note": {
+            "why": "Akziodun handien sarrerak prezioari eutsi diezaioke, baina ez du negozioa aldatzen.",
+            "after": "SEPIk 2024an osatu zuen % 10. Telefónica 2025ean jaitsi egin zen berriro.",
+            "source": "CNMV, 2023ko iraila; Ministro Kontseilua, 2023ko abenduaren 19a"
+          }
+        },
+        {
+          "type": "sektorea",
+          "title": "Turismoak errekorra hautsi du 2023an",
+          "body": "Aurreikuspenen arabera, Espainiak inoiz baino turista gehiago jaso ditu 2023an, 2019koak gaindituz. Hegazkin-konpainiek eta hotelek salmenta-errekorrak dituzte.",
+          "note": {
+            "why": "Pandemiaren ondorengo berreskurapena: turismo-akzioak oraindik 2019koen azpitik daude.",
+            "after": "85 milioi turista izan ziren 2023an, eta gehiago 2024an.",
+            "source": "INE, Frontur, 2023"
+          }
+        },
+        {
+          "type": "politika",
+          "title": "Sánchezek gobernua berritu du amnistia-legearen akordioaren ondoren",
+          "body": "Kongresuak Pedro Sánchez berriro izendatu du azaroan. Gobernuak dio bankuen eta energia-enpresen zerga bereziak mantenduko dituela.",
+          "note": {
+            "why": "Zerga-ziurgabetasuna bankuentzat eta elektrikoentzat.",
+            "after": "Bankuek eta elektrikoek gora egin zuten 2024an hala ere.",
+            "source": "Diputatuen Kongresua, 2023ko azaroaren 16a"
+          }
+        },
+        {
+          "type": "zarata",
+          "title": "Sare sozialetan: «Bitcoin 1.000.000 dolarrera iritsiko da aurten»",
+          "body": "Ezagutzen ez den kontu batek dio bitcoina hamar aldiz biderkatuko dela urte honetan, eta akzioak «zaharkituta» daudela.",
+          "note": {
+            "why": "Iragarpen zoro bat, daturik gabe: zarata.",
+            "after": "Bitcoinak ez zuen 110.000 dolar gainditu 2024an.",
+            "source": "Asmatutako berria (zarata)"
+          }
+        }
+      ]
+    },
+    {
+      "turn": 8,
+      "reveal": "Apirilaren 2an Trumpek muga-zerga orokorrak iragarri zituen eta mundu osoko burtsak erori ziren. Apirilaren 7an IBEX 35a 11.786 puntutan zegoen, martxoaren 25eko goitik % 13 behera. Bankuak % 20 jaitsi ziren bi astean.",
+      "news": [
+        {
+          "type": "makro",
+          "title": "Inflazioa % 2,8 abenduan; EBZk interesak jaitsi ditu",
+          "body": "Prezioak % 2,8 igo dira urtebetean. Europako Banku Zentralak interesak laugarren aldiz jaitsi ditu 2024an, % 3ra.",
+          "note": {
+            "why": "Interesak jaisten ari dira: gordailuek gutxiago emango dute.",
+            "after": "EBZk % 2ra jaitsi zituen 2025eko ekainerako.",
+            "source": "INE, KPIaren aurrerapena, 2024ko abendua; EBZ, 2024ko abenduaren 12a"
+          }
+        },
+        {
+          "type": "nazioartekoa",
+          "title": "Trump urtarrilaren 20an itzuliko da Etxe Zurira",
+          "body": "Donald Trump AEBko presidente berriak muga-zerga altuak iragarri ditu Txina, Mexiko eta Kanadako produktuentzat, eta Europari ere egin dio mehatxu.",
+          "note": {
+            "why": "Merkataritza-gerra bat ekonomia guztiarentzat arriskua da, batez ere esportatzaileentzat.",
+            "after": "Apirilaren 2an muga-zerga orokorrak iragarri zituen.",
+            "source": "Garaiko prentsa, 2024ko azaroa eta abendua"
+          }
+        },
+        {
+          "type": "enpresa",
+          "title": "BBVAk Sabadell erosi nahi du",
+          "body": "BBVAk eskaintza bat egin zuen maiatzean Banco Sabadellen akzio guztiak erosteko. Sabadellen zuzendaritzak eta Gobernuak aurka daude. Lehiaren Batzordeak aztertzen ari da.",
+          "note": {
+            "why": "Erosketa batek erosleari kostua eragin diezaioke; ziurgabetasuna bi bankuentzat.",
+            "after": "Eskaintzak porrot egin zuen 2025eko urrian: akzioen % 25,5ek bakarrik onartu zuten.",
+            "source": "CNMV, 2024ko maiatza"
+          }
+        },
+        {
+          "type": "sektorea",
+          "title": "Bankuak irabazi-errekorretara doaz",
+          "body": "Interes altuei esker, Espainiako banku handiek inoizko irabazirik handienak izango dituzte 2024an, zerga berezia ordainduta ere.",
+          "note": {
+            "why": "Irabazi handiak jada ezagunak dira; galdera da interesak jaisten direnean zer gertatuko den.",
+            "after": "Bankuek % 100 baino gehiago egin zuten gora 2025ean.",
+            "source": "Bankuen hiruhileko emaitzak, 2024"
+          }
+        },
+        {
+          "type": "zarata",
+          "title": "Ikuskari baten iragarpena: «2025ean burtsa erabat hondoratuko da»",
+          "body": "Ikuskaritzat duten pertsona batek bideo batean dio 2025a «hondamendien urtea» izango dela merkatuentzat.",
+          "note": {
+            "why": "Ez du ekonomiarekin zerikusirik: zarata.",
+            "after": "IBEX 35ak % 49 egin zuen gora 2025ean.",
+            "source": "Asmatutako berria (zarata)"
+          }
+        }
+      ]
+    },
+    {
+      "turn": 9,
+      "reveal": "Apirilaren 9an Trumpek muga-zerga gehienak 90 egunez eten zituen, eta burtsak berehala gora egin zuen. IBEX 35ak urtea 17.308 puntutan amaitu zuen: % 49 urtean, 1993tik urterik onena. Bankuek bikoiztu baino gehiago egin zuten. Telefónica, ordea, % 11 jaitsi zen.",
+      "news": [
+        {
+          "type": "nazioartekoa",
+          "title": "Trumpen muga-zergek merkataritza-gerra piztu dute",
+          "body": "AEBk % 10eko muga-zerga orokorra eta herrialde askorentzat handiagoak iragarri ditu: Europar Batasunarentzat % 20. Txinak % 34ko muga-zergekin erantzun du.",
+          "note": {
+            "why": "Txanda berezia: burtsa % 13 jaitsi da bi astean. Saldu ala itxaron?",
+            "after": "Apirilaren 9an muga-zerga gehienak eten zituen; uztailean EBrekin akordio bat lortu zuen.",
+            "source": "Etxe Zuria, 2025eko apirilaren 2a"
+          }
+        },
+        {
+          "type": "makro",
+          "title": "Atzeraldi-arriskua igo da, analisten arabera",
+          "body": "Inbertsio-banku handi batzuek AEBko atzeraldiaren probabilitatea % 50etik gora igo dute. Petrolioa merketu egin da eskaera jaitsiko den beldurrez.",
+          "note": {
+            "why": "Atzeraldi batek enpresen irabaziak murriztuko lituzke.",
+            "after": "Ez zen atzeraldirik izan 2025ean.",
+            "source": "Garaiko prentsa, 2025eko apirila"
+          }
+        },
+        {
+          "type": "sektorea",
+          "title": "Bankuak eta turismo-enpresak gehien jaitsi dira; elektrikoak gutxien",
+          "body": "Martxoaren amaieratik, bankuak % 20 eta turismo-enpresak % 18 jaitsi dira. Elektrikoek, berriz, ia ez dute balioa galdu: haien negozioa Espainian eta Europan dago batez ere.",
+          "note": {
+            "why": "Sektore batzuk besteak baino sentikorragoak dira ekonomiaren zikloarekiko.",
+            "after": "Bankuak izan ziren gehien igo zirenak urtearen amaierara arte.",
+            "source": "Yahoo Finance, eguneko itxierak, 2025eko martxoa eta apirila"
+          }
+        },
+        {
+          "type": "politika",
+          "title": "Europar Batasuna erantzuna prestatzen ari da",
+          "body": "Bruselak dio negoziatu nahi duela, baina AEBko produktuei muga-zergak ezartzeko zerrenda bat prestatzen ari da.",
+          "note": {
+            "why": "Negoziazioak luzaroan iraun dezake.",
+            "after": "Uztailean akordio bat lortu zuten: % 15eko muga-zerga orokorra.",
+            "source": "Europako Batzordea, 2025eko apirila"
+          }
+        },
+        {
+          "type": "zarata",
+          "title": "Sare sozialetako bideo bat: «1929a errepikatuko da»",
+          "body": "Milioi bat aldiz ikusitako bideo batek dio 1929ko krisiaren antzeko hondamendia datorrela eta burtsatik ateratzeko berehala.",
+          "note": {
+            "why": "Konparazio historiko erraz bat, daturik gabe: zarata.",
+            "after": "IBEX 35ak % 47 egin zuen gora apirilaren 7tik urte amaierara.",
+            "source": "Asmatutako berria (zarata)"
+          }
+        }
+      ]
     }
-   ]
-  },
-  {
-   "turn": 2,
-   "reveal": "Ekainean Danimarkak Maastrichteko ituna ukatu zuen erreferendumean eta Europako diru-sistemak tentsio handia jasan zuen. Udan burtsa nabarmen jaitsi zen.",
-   "news": [
-    {
-     "type": "politika",
-     "title": "Maastrichten akordioa: diru bakarra 1999rako",
-     "body": "Europako Erkidegoko buruzagiek diru-batasunerako egutegia adostu dute. Herrialdeek inflazioa, defizita eta zorra murriztu beharko dituzte. Gobernuak dio Espainia lehen taldean egongo dela; ekonomialari batzuek zalantzan jartzen dute.",
-     "note": {
-      "why": "Epe luzeko joera: konbergentziak interes-tasak jaitsiko ditu, baina bidea gogorra izan daiteke.",
-      "after": "Espainia euroan sartu zen 1999an.",
-      "source": "Egiaztatzeko: Maastrichteko Ituna (1992ko otsaila)"
-     }
-    },
-    {
-     "type": "sektorea",
-     "title": "Expo eta Olinpiar Jokoak: obra-urte bizia",
-     "body": "Eraikuntza-enpresek lan handia izan dute Sevillako Expo eta Bartzelonako Jokoak prestatzen. Batzuen ustez, 92 ondoren obra-eskaria jaitsi egingo da.",
-     "note": {
-      "why": "Ekitaldi handien ondorengo hutsunea: eskaria ez da betikoa.",
-      "after": "Eraikuntzak urte zailak izan zituen 1992-1993an.",
-      "source": "Egiaztatzeko: garaiko prentsa"
-     }
-    },
-    {
-     "type": "enpresa",
-     "title": "Burtsak IBEX 35 indize berria aurkeztuko du",
-     "body": "Hilaren erdialdetik aurrera, balio likidoenetako 35ek osatuko dute indize berria. Etorkizuneko produktu finantzarioen erreferentzia izango da.",
-     "note": {
-      "why": "Merkatuaren modernizazioa; ez du prezioen norabidea aldatzen.",
-      "after": "IBEX 35 1992ko urtarrilaren 14an jarri zen martxan ofizialki.",
-      "source": "Egiaztatzeko: BME"
-     }
-    },
-    {
-     "type": "zarata",
-     "title": "1992 «Espainiaren urtea» izango da burtsan?",
-     "body": "Hainbat aholkularik diote 1992 «Espainiaren urtea» izango dela, Expo eta Olinpiar Jokoak direla eta. Ez dute zehaztu zer espero duten.",
-     "note": {
-      "why": "Leloa, ez analisia.",
-      "after": "Burtsa jaitsi egin zen 1992an.",
-      "source": "Asmatutako berria (zarata)"
-     }
-    }
-   ]
-  },
-  {
-   "turn": 3,
-   "reveal": "Frantziak baietz esan zion Maastrichti, oso estu. Pezeta berriro debaluatu zen azaroan, eta burtsa urritik aurrera berreskuratzen hasi zen.",
-   "news": [
-    {
-     "type": "nazioartekoa",
-     "title": "Libera eta lira Europako Diru Sistematik atera dira",
-     "body": "Atzo Erresuma Batuak libera esterlina truke-mekanismotik atera zuen, merkatuen presioaren aurrean. Italiak ere lira atera du. Beldurra zabaldu da Europako merkatuetan.",
-     "note": {
-      "why": "Txanda berezia: jaitsiera gertatu da jada. Saldu ala itxaron?",
-      "after": "Pezeta EDSn geratu zen, debaluatuta.",
-      "source": "Egiaztatzeko: 1992ko irailaren 16-17ko prentsa"
-     }
-    },
-    {
-     "type": "makro",
-     "title": "Pezeta % 5 debaluatu da",
-     "body": "Gobernuak eta Espainiako Bankuak pezeta % 5 debaluatzea onartu dute, baina diru-sisteman jarraituko du. Esportatzaileentzat berri ona da; inportazioak garestituko dira eta inflazioa igo daiteke.",
-     "note": {
-      "why": "Debaluazioak esportatzaileak laguntzen ditu; inflazio-arriskua.",
-      "after": "Azaroan beste debaluazio bat etorri zen (% 6).",
-      "source": "Egiaztatzeko: Espainiako Bankua"
-     }
-    },
-    {
-     "type": "politika",
-     "title": "Frantziak igandean bozkatuko du Maastricht",
-     "body": "Inkestek emaitza estua iragartzen dute. Ezezko batek Europako batasun-proiektua geldiarazi lezake.",
-     "note": {
-      "why": "Gertakari bitarra: emaitzak norabide bat ala bestea eman dezake.",
-      "after": "Baiezkoa irabazi zuen, gutxi gorabehera % 51rekin.",
-      "source": "Egiaztatzeko: 1992ko irailaren 20ko erreferenduma"
-     }
-    },
-    {
-     "type": "zarata",
-     "title": "Faxez zabaldutako ohar batek burtsaren «amaiera» iragartzen du",
-     "body": "Bulego batzuetan faxez zabaltzen ari den ohar anonimo batek dio datozen egunetan burtsa erdira jaitsiko dela. Ez du iturririk aipatzen.",
-     "note": {
-      "why": "Izu-giroan zabaltzen diren mezuak: zarata.",
-      "after": "Ez zen gertatu.",
-      "source": "Asmatutako berria (zarata)"
-     }
-    }
-   ]
-  },
-  {
-   "turn": 4,
-   "reveal": "Pezeta hirugarrenez debaluatu zen maiatzean eta interes-tasak asko jaitsi ziren urtean zehar. Atzeraldia gorabehera, burtsak % 50etik gora egin zuen gora.",
-   "news": [
-    {
-     "type": "makro",
-     "title": "Ekonomia atzeraldian: langabezia % 20tik gora",
-     "body": "Enpresek langileak kaleratzen ari dira eta langabezia-tasa % 20tik gorakoa da. Gobernuak aurreikusten du 1993an ekonomia ia ez dela haziko.",
-     "note": {
-      "why": "Albiste txarra ekonomiarentzat ez da beti albiste txarra burtsarentzat: merkatuak aurrera begiratzen du.",
-      "after": "1993a urte oso ona izan zen burtsan.",
-      "source": "Egiaztatzeko: INE, EPA"
-     }
-    },
-    {
-     "type": "zurrumurrua",
-     "title": "Interes-tasak jaitsiko omen dira",
-     "body": "Diru-merkatuko iturrien arabera, Espainiako Bankua interes-tasak jaisteko prest dago, pezeta debaluatu ondoren. Ofizialki, ez dago ezer erabakita.",
-     "note": {
-      "why": "Zurrumurru hau bete egin zen.",
-      "after": "Tasak lau puntu inguru jaitsi ziren 1993an.",
-      "source": "Egiaztatzeko: Espainiako Bankua"
-     }
-    },
-    {
-     "type": "sektorea",
-     "title": "92ko obrak amaituta, eraikuntzaren kontratazioa jaisten",
-     "body": "Expo eta Olinpiar Jokoen obrak bukatuta, eraikuntza-enpresen kontratu berriak nabarmen jaitsi dira. Etxebizitzen salmenta ere moteldu da.",
-     "note": {
-      "why": "Sektoreko albiste txarra prezioetan islatuta egon daiteke jada.",
-      "after": "Interes-jaitsierak sektorea ere bultzatu zuen.",
-      "source": "Egiaztatzeko: garaiko prentsa"
-     }
-    },
-    {
-     "type": "zarata",
-     "title": "Zutabegile batek dio 1993 «zalantzazkoa» izango dela",
-     "body": "Ekonomia-aldizkari bateko zutabe batek dio 1993 urte zalantzazkoa izango dela eta inbertitzaileek zuhur jokatu behar dutela. Ez du gomendio zehatzik ematen.",
-     "note": {
-      "why": "Edozein emaitzarekin bete daitekeen iragarpena: zarata.",
-      "after": "-",
-      "source": "Asmatutako berria (zarata)"
-     }
-    }
-   ]
-  },
-  {
-   "turn": 5,
-   "reveal": "Otsailean AEBetako Erreserba Federala interes-tasak igotzen hasi zen eta bonuen merkatuak gainbehera handia izan zuen mundu osoan. Espainiako burtsa % 15 inguru jaitsi zen.",
-   "news": [
-    {
-     "type": "enpresa",
-     "title": "Espainiako Bankuak Banesto esku hartu du",
-     "body": "Abenduaren 28an Espainiako Bankuak Banestoko administrazio-kontseilua kendu eta administratzaileak izendatu zituen, balantzean zulo handia aurkitu ondoren. Akzioen kotizazioa eten egin da. Agintariek diote gainerako bankuak sendoak direla.",
-     "note": {
-      "why": "Enpresa bakarreko arriskua: kartera kontzentratua izan zezakeen.",
-      "after": "Santanderrek erosi zuen Banesto 1994an.",
-      "source": "Egiaztatzeko: Espainiako Bankua, 1993ko abenduaren 28a"
-     }
-    },
-    {
-     "type": "makro",
-     "title": "Interes-tasa ofiziala % 9ra jaitsi da",
-     "body": "Urte hasieran % 13tik gora zegoen tasa ofiziala % 9ra jaitsi da. Batzuen ustez, jaitsierak jarraituko du; beste batzuek ohartarazi dute AEBetan tasak igo daitezkeela.",
-     "note": {
-      "why": "Iritzi kontrajarriak; munduko tasek ere eragiten dute.",
-      "after": "Fed-ek tasak igo zituen otsailetik aurrera.",
-      "source": "Egiaztatzeko: Espainiako Bankua"
-     }
-    },
-    {
-     "type": "nazioartekoa",
-     "title": "GATT akordioa: muga-zergak jaitsiko dira",
-     "body": "Uruguaiko Txandako negoziazioak amaitu dira eta muga-zergak jaitsiko dira mundu osoan. Esportatzaileek ondo hartu dute; nekazaritzak eta industria batzuek kezka agertu dute.",
-     "note": {
-      "why": "Epe luzeko berria; eragin txikia urtebetean.",
-      "after": "Munduko Merkataritza Erakundea 1995ean sortu zen.",
-      "source": "Egiaztatzeko: GATT, 1993ko abendua"
-     }
-    },
-    {
-     "type": "zarata",
-     "title": "Jubilatu batek «sistema hutsezina» duela dio",
-     "body": "Irakurleen gutun batean, jubilatu batek dio bere sistemarekin ez duela inoiz galtzen. Ez du sistema azaldu.",
-     "note": {
-      "why": "Egiaztatu ezin den baieztapena: zarata.",
-      "after": "-",
-      "source": "Asmatutako berria (zarata)"
-     }
-    }
-   ]
-  },
-  {
-   "turn": 6,
-   "reveal": "Martxoan pezeta laugarrenez debaluatu zen (% 7). Hala ere, urte amaieran interes-tasak jaisten hasi ziren eta burtsak % 18 inguru egin zuen gora.",
-   "news": [
-    {
-     "type": "nazioartekoa",
-     "title": "Mexikok pesoa debaluatu du: krisia merkatu emergenteetan",
-     "body": "Abenduan Mexikoko Gobernuak pesoa debaluatu zuen eta harrezkero % 40 inguru galdu du dolarraren aurrean. Latinoamerikan inbertitutako enpresek eta bankuek kezka agertu dute.",
-     "note": {
-      "why": "Kutsatze-arriskua: Latinoamerikan dauden enpresak.",
-      "after": "AEBek eta NDFk erreskate-plana onartu zuten.",
-      "source": "Egiaztatzeko: 1994ko abenduaren 20a"
-     }
-    },
-    {
-     "type": "politika",
-     "title": "Eskandaluek Gobernua estutzen dute",
-     "body": "Ustelkeria-kasuek eta GAL auziak presio politikoa areagotu dute. Oposizioak hauteskunde aurreratuak eskatzen ditu. Analista batzuek diote ziurgabetasun politikoak pezeta ahultzen duela.",
-     "note": {
-      "why": "Arrisku politikoa eta moneta.",
-      "after": "Hauteskundeak 1996ko martxoan egin ziren.",
-      "source": "Egiaztatzeko: garaiko prentsa"
-     }
-    },
-    {
-     "type": "makro",
-     "title": "Estatuko bonuek % 11tik gorako interesa ematen dute",
-     "body": "Hamar urteko bonuen interesa % 11tik gora dago, urtebete lehenago baino hiru puntu gehiago. Batzuek diote akzioak ez direla merezi bonuek hainbeste ematen dutenean.",
-     "note": {
-      "why": "Akzioen eta errenta finkoaren arteko lehia.",
-      "after": "Bonuen interesak 1995 amaieran jaisten hasi ziren.",
-      "source": "Egiaztatzeko: Espainiako Bankua"
-     }
-    },
-    {
-     "type": "zarata",
-     "title": "Aholkulari batek dio urrea dela «beti» inbertsiorik onena",
-     "body": "Irrati-saio batean, aholkulari batek dio urrea dela inbertsiorik seguruena, garai guztietan. Ez du daturik eman.",
-     "note": {
-      "why": "Orokortze hutsa: zarata.",
-      "after": "-",
-      "source": "Asmatutako berria (zarata)"
-     }
-    }
-   ]
-  },
-  {
-   "turn": 7,
-   "reveal": "Alderdi Popularrak irabazi zituen hauteskundeak eta gobernu berriak defizita murrizteko plana jarri zuen martxan. Interes-tasak jaisten jarraitu zuten eta burtsak % 25 inguru egin zuen gora.",
-   "news": [
-    {
-     "type": "politika",
-     "title": "Hauteskunde orokorrak martxoaren 3an",
-     "body": "Gorteak desegin dira eta hauteskundeak martxoaren 3an izango dira. Inkestek aldaketa iragartzen dute. Batzuen ustez, gobernu berriak defizita murriztuko du; beste batzuek ezegonkortasuna aurreikusten dute gehiengorik ez badago.",
-     "note": {
-      "why": "Gertakari politikoaren aurrean, iritzi kontrajarriak.",
-      "after": "PPk irabazi zuen, gehiengo osorik gabe, eta itunak egin zituen.",
-      "source": "Egiaztatzeko: 1996ko martxoaren 3ko hauteskundeak"
-     }
-    },
-    {
-     "type": "makro",
-     "title": "Inflazioa % 4,3ra jaitsi da",
-     "body": "1995ean prezioak % 4,3 igo dira, azken hamarkadetako tasa baxuenetakoa. Espainiako Bankua interes-tasak jaisten hasi da. Maastrichteko irizpideak betetzeko, ordea, defizita murriztu beharko da.",
-     "note": {
-      "why": "Inflazio txikiagoa = interes txikiagoak = akzioentzat ona.",
-      "after": "Tasak nabarmen jaitsi ziren 1996an.",
-      "source": "Egiaztatzeko: INE, KPI 1995"
-     }
-    },
-    {
-     "type": "enpresa",
-     "title": "Telefonica Latinoamerikan hedatzen ari da",
-     "body": "Telefonica dagoeneko Txilen, Argentinan eta Perun dago. Batzuek hazkunde-iturri ikusten dute; beste batzuek, Mexikoko krisiaren ondoren, arriskua.",
-     "note": {
-      "why": "Enpresa bakarraren estrategia: hazkundea ala arriskua.",
-      "after": "Telefonica hamarkadako akzio onenetako bat izan zen.",
-      "source": "Egiaztatzeko: Telefonicaren urteko txostenak"
-     }
-    },
-    {
-     "type": "zarata",
-     "title": "«Taxi-gidariek burtsaz hitz egiten dutenean, saldu»",
-     "body": "Inbertitzaile ezagun bati egotzitako esaera bat zabaltzen ari da: taxi-gidariak burtsaz hitz egiten hasten direnean saldu behar da. Gaur ez da daturik argitaratu horren inguruan.",
-     "note": {
-      "why": "Esaera zaharra, ez analisia.",
-      "after": "-",
-      "source": "Asmatutako berria (zarata)"
-     }
-    }
-   ]
-  },
-  {
-   "turn": 8,
-   "reveal": "Pribatizazioek milaka aurreztaile txiki ekarri zituzten burtsara eta interes-tasak jaisten jarraitu zuten. Urrian Asiako krisiak ikara eragin zuen, baina burtsak % 59 inguru egin zuen gora urtean.",
-   "news": [
-    {
-     "type": "enpresa",
-     "title": "Estatuak Telefonicaren gainerako akzioak salduko ditu",
-     "body": "Gobernuak iragarri du otsailean Telefonican duen partaidetza osoa salduko duela, eta zati handi bat herritar txikientzat gordeko dela. «Herri-kapitalismoa» deitzen diote.",
-     "note": {
-      "why": "Pribatizazioak eta aurreztaile txikien etorrera.",
-      "after": "Eskaria eskaintza baino askoz handiagoa izan zen.",
-      "source": "Egiaztatzeko: 1997ko otsaileko eskaintza publikoa"
-     }
-    },
-    {
-     "type": "makro",
-     "title": "Tasa ofiziala % 6,25era jaitsi da",
-     "body": "Espainiako Bankuak tasa ofiziala jaisten jarraitzen du. Gordailuek gero eta gutxiago ematen dute eta aurreztaile asko inbertsio-funtsetara eta burtsara pasatzen ari dira.",
-     "note": {
-      "why": "Gordailuaren aukera-kostua jaisten da: dirua burtsara doa.",
-      "after": "Tasak jaisten jarraitu zuten 1997an.",
-      "source": "Egiaztatzeko: Espainiako Bankua"
-     }
-    },
-    {
-     "type": "sektorea",
-     "title": "Elektrizitate-merkatua lehiara irekiko da",
-     "body": "Gobernuak eta enpresa elektrikoek akordioa sinatu dute merkatua liberalizatzeko eta tarifak jaisteko. Enpresek kalte-ordainak jasoko dituzte trantsiziorako.",
-     "note": {
-      "why": "Erregulazio-aldaketak sektore oso bati eragiten dio.",
-      "after": "Elektrikoak ondo ibili ziren 1997an; 1999an atzean geratu ziren.",
-      "source": "Egiaztatzeko: Protokolo elektrikoa, 1996ko abendua"
-     }
-    },
-    {
-     "type": "zarata",
-     "title": "Burtsa «garestiegi» ala «merke»?",
-     "body": "Analista anonimo batek dio burtsa garestiegi dagoela, urtean % 25 igo baita. Beste batek dio oraindik merke dagoela. Inork ez du zenbakirik eman.",
-     "note": {
-      "why": "Iritzi hutsak, daturik gabe: zarata.",
-      "after": "-",
-      "source": "Asmatutako berria (zarata)"
-     }
-    }
-   ]
-  },
-  {
-   "turn": 9,
-   "reveal": "Maiatzean erabaki zen Espainia euroan sartuko zela eta burtsak uztailean jo zuen goia. Abuztuan Errusiak zorra ordaintzeari utzi zion eta urrirako burtsak udako irabazien zati handia galdu zuen.",
-   "news": [
-    {
-     "type": "nazioartekoa",
-     "title": "Asiako krisia Koreara eta Indonesiara zabaldu da",
-     "body": "Thailandian udan hasitako diru-krisia Hego Koreara eta Indonesiara zabaldu da. Nazioarteko Diru Funtsak laguntza-programa handiak onartu ditu. Batzuek kutsatzea iragartzen dute; beste batzuek, Europak ez duela kalterik izango.",
-     "note": {
-      "why": "Krisi urrunak gertuko burtsetara irits daitezke.",
-      "after": "1998an Errusia eta Brasil ere krisian sartu ziren.",
-      "source": "Egiaztatzeko: NDF, 1997ko abendua"
-     }
-    },
-    {
-     "type": "makro",
-     "title": "Espainiak euroaren baldintzak betetzen ditu",
-     "body": "1997ko datuen arabera, defizita % 3tik behera dago eta inflazioa % 2ren inguruan. Maiatzean erabakiko da zein herrialde sartuko diren euroan.",
-     "note": {
-      "why": "Konbergentzia: interes-tasak Alemaniakoetara hurbiltzen.",
-      "after": "1998ko maiatzaren 2an Espainia sartzea erabaki zen.",
-      "source": "Egiaztatzeko: INE eta Eurostat"
-     }
-    },
-    {
-     "type": "enpresa",
-     "title": "Endesa pribatizatzeko azken fasea",
-     "body": "Gobernuak iragarri du udaberrian Endesan geratzen zaion partaidetza salduko duela. Aurreko eskaintza publikoan eskaria eskaintza baino askoz handiagoa izan zen.",
-     "note": {
-      "why": "Pribatizazio handiak eta herri-kapitalismoa.",
-      "after": "1998ko ekainean amaitu zen pribatizazioa.",
-      "source": "Egiaztatzeko: SEPI"
-     }
-    },
-    {
-     "type": "zarata",
-     "title": "Liburu batek dio burtsak «beti» egiten duela gora",
-     "body": "Salmenta handiko liburu batek dio burtsak epe luzean beti egiten duela gora eta orain erostea dela «sekretua». Egileak ez du beheranzko urterik aipatzen.",
-     "note": {
-      "why": "Euforia-garaiko mezuak: zarata.",
-      "after": "-",
-      "source": "Asmatutako berria (zarata)"
-     }
-    }
-   ]
-  },
-  {
-   "turn": 10,
-   "reveal": "Urriaren 15ean Erreserba Federalak ezustean jaitsi zituen tasak, eta abenduan Europako banku zentralek ere bai, batera. Burtsak galera gehienak berreskuratu zituen urte amaierarako.",
-   "news": [
-    {
-     "type": "nazioartekoa",
-     "title": "Errusiaren ondoren, beldurra Latinoamerikara zabaldu da",
-     "body": "Abuztuan Errusiak zorra ordaintzeari utzi zion. Orain inbertitzaileek Brasilgo arriskuaz hitz egiten dute. Espainiako bankuek eta Telefonicak inbertsio handiak dituzte Latinoamerikan, eta haien akzioak gogor zigortu dituzte. Burtsa uztaileko goitik % 30 inguru jaitsi da.",
-     "note": {
-      "why": "Txanda berezia: jaitsiera gertatu da jada. Izuz saldu ala itxaron?",
-      "after": "Burtsa azkar berreskuratu zen hiru hilabetetan.",
-      "source": "Egiaztatzeko: BME, 1998ko urriaren 8a"
-     }
-    },
-    {
-     "type": "nazioartekoa",
-     "title": "Erreserba Federalak interes-tasak jaitsi ditu",
-     "body": "AEBetako banku zentralak tasa laurden puntu jaitsi du irailaren amaieran, eta ez du beste jaitsiera bat baztertzen. Inbertsio-funts handi baten erreskatearen ondoren, kezka dago finantza-sistemaren egonkortasunaz.",
-     "note": {
-      "why": "Banku zentralen erantzuna: merkatuen euskarria.",
-      "after": "Fed-ek tasak bi aldiz gehiago jaitsi zituen urte amaierarako.",
-      "source": "Egiaztatzeko: Erreserba Federala, 1998ko iraila-azaroa"
-     }
-    },
-    {
-     "type": "zurrumurrua",
-     "title": "Banku zentralek jaitsiera koordinatua prestatzen omen dute",
-     "body": "Merkatuko iturriek diote banku zentralak interes-tasak batera jaisteko prest daudela. Inork ez du baieztatu.",
-     "note": {
-      "why": "Zurrumurru hau bete egin zen.",
-      "after": "Abenduaren 3an Europako banku zentralek batera jaitsi zituzten tasak.",
-      "source": "Egiaztatzeko: 1998ko abenduaren 3a"
-     }
-    },
-    {
-     "type": "zarata",
-     "title": "Iragarle batek dio munduko burtsak erdira jaitsiko direla",
-     "body": "Hitzaldi batean, iragarle ezezagun batek dio datozen hilabeteetan munduko burtsa guztiak erdira jaitsiko direla. Ez du azaldu nola dakien.",
-     "note": {
-      "why": "Izu-garaiko iragarpena: zarata.",
-      "after": "Ez zen gertatu.",
-      "source": "Asmatutako berria (zarata)"
-     }
-    }
-   ]
-  },
-  {
-   "turn": 11,
-   "reveal": "Teknologia- eta telekomunikazio-enpresek gidatu zuten igoera: Terra azaroan burtsaratu zen eta egun gutxian bere prezioa ia hirukoiztu zuen. Elektrikoak, aldiz, atzean geratu ziren.",
-   "news": [
-    {
-     "type": "makro",
-     "title": "Euroa jaio da: euro bat = 166,386 pezeta",
-     "body": "Urtarrilaren 1etik aurrera euroa da Espainiako moneta ofiziala, 166,386 pezetako truke-tasa finkoarekin. Txanponak eta billeteak 2002an iritsiko dira; bitartean, burtsak eurotan kotizatuko du. Interes-tasak Europako Banku Zentralak ezarriko ditu: % 3.",
-     "note": {
-      "why": "Moneta-aldaketa: hemendik aurrera zenbakiak eurotan ikusiko dituzu. Balioa ez da aldatzen, unitatea baizik.",
-      "after": "Euro fisikoa 2002ko urtarrilean iritsi zen.",
-      "source": "Egiaztatzeko: EBZ, 1999ko urtarrilaren 1a"
-     }
-    },
-    {
-     "type": "zurrumurrua",
-     "title": "Bi banku handiren arteko fusioa omen dago",
-     "body": "Hainbat iturriren arabera, Espainiako banku handienetako bi bat egiteko negoziatzen ari dira, Europan lehiatzeko. Bankuek ez dute ezer baieztatu.",
-     "note": {
-      "why": "Zurrumurru hau bete egin zen.",
-      "after": "Santanderren eta Central Hispanoren fusioa urtarrilaren 15ean iragarri zen.",
-      "source": "Egiaztatzeko: 1999ko urtarrilaren 15a"
-     }
-    },
-    {
-     "type": "enpresa",
-     "title": "Telefonicak Internet-negozioa enpresa berri batean bildu du",
-     "body": "Telefonicak bere Internet-zerbitzuak enpresa berri batean bildu ditu, eta etorkizunean burtsan sar daitekeela aipatu da. AEBetan Internet-enpresen akzioak bikoiztu egin dira urtebetean.",
-     "note": {
-      "why": "Teknologia-euforiaren hasiera.",
-      "after": "Terra 1999ko azaroan burtsaratu zen.",
-      "source": "Egiaztatzeko: CNMV, Terraren eskaintza-orria"
-     }
-    },
-    {
-     "type": "zarata",
-     "title": "«2000. urteko efektuak» ordenagailuak geldituko ditu?",
-     "body": "Aditu batzuen ustez, 2000. urtean ordenagailu askok hutsegiteak izango dituzte data-arazo baten ondorioz. Beste batzuek diote kezka puztuta dagoela.",
-     "note": {
-      "why": "Albiste ezaguna, baina eraginik gabea burtsan: zarata.",
-      "after": "Ez zen arazo handirik izan.",
-      "source": "Egiaztatzeko: garaiko prentsa"
-     }
-    }
-   ]
-  }
- ],
- "2020": [
-  {
-   "turn": 0,
-   "reveal": "Koronabirusa Txinatik mundu osora zabaldu zen. Otsailaren 19an IBEX 35ak 10.084 puntu zituen; lau aste geroago, martxoaren 16an, 6.107. Martxoaren 14an Gobernuak alarma-egoera ezarri zuen eta herritarrak etxean itxi zituen.",
-   "news": [
-    {
-     "type": "makro",
-     "title": "Prezioak % 0,8 igo dira 2019an",
-     "body": "Inflazioa oso baxua da. Europako Banku Zentralak interesak zeroaren azpitik ditu (−% 0,5) ekonomia bultzatzeko, eta bankuek ia ez dute ezer ordaintzen gordailuengatik.",
-     "note": {
-      "why": "Interesak zeroan: gordailuak ez du ia ezer ematen, eta bankuek irabazteko zailtasunak dituzte.",
-      "after": "Interesak zeroan egon ziren 2022ko udara arte.",
-      "source": "INE, KPIaren aurrerapena, 2019ko abendua; EBZ, 2019ko iraileko erabakia"
-     }
-    },
-    {
-     "type": "nazioartekoa",
-     "title": "Txinan pneumonia-kasu arraro batzuk detektatu dituzte",
-     "body": "Wuhan hiriko osasun-agintariek jakinarazi dute zenbait pertsona ospitaleratu dituztela jatorri ezezaguneko pneumonia batekin. Kasuak animalia-merkatu batekin lotuta daude. Ez da hildakorik izan.",
-     "note": {
-      "why": "Barneko orrialdeetako albiste txiki bat. Inork ez zekien zer zetorren.",
-      "after": "COVID-19aren pandemia bihurtu zen. Martxoan burtsak mundu osoan erori ziren.",
-      "source": "OME, 2019ko abenduaren 31ko jakinarazpena"
-     }
-    },
-    {
-     "type": "politika",
-     "title": "Sánchezen inbestidura-saioa larunbatean hasiko da",
-     "body": "PSOEk eta Unidas Podemosek koalizio-gobernua osatzea adostu dute. Inbestidura bozketa estua izango da. Enpresa-elkarte batzuek kezka agertu dute zerga-igoerengatik.",
-     "note": {
-      "why": "Gobernu berri batek zergak alda ditzake; ziurgabetasun politikoa.",
-      "after": "Sánchez urtarrilaren 7an izendatu zuten, 167 botorekin 165en aurka.",
-      "source": "Diputatuen Kongresua, 2020ko urtarrila"
-     }
-    },
-    {
-     "type": "nazioartekoa",
-     "title": "AEBk eta Txinak merkataritza-akordio baten lehen fasea adostu dute",
-     "body": "Bi urteko merkataritza-gerraren ondoren, Washingtonek eta Pekinek muga-zerga batzuk jaistea adostu dute. Akordioa urtarrilean sinatuko dute.",
-     "note": {
-      "why": "Tentsioa jaisteak ziurgabetasuna murrizten du.",
-      "after": "Urtarrilaren 15ean sinatu zuten, baina pandemiak berehala itzali zuen.",
-      "source": "Garaiko prentsa, 2019ko abenduaren 13a"
-     }
-    },
-    {
-     "type": "zarata",
-     "title": "Astrologo baten arabera, «Arratoiaren urtea» burtsarentzat ona izango da",
-     "body": "Txinako horoskopoan urtarrilaren 25ean hasiko da Arratoiaren urtea. Astrologo batek telebistan esan du urte oparoa izango dela inbertitzaileentzat.",
-     "note": {
-      "why": "Ez du zerikusirik ekonomiarekin: zarata.",
-      "after": "Burtsa % 15 jaitsi zen 2020an.",
-      "source": "Asmatutako berria (zarata)"
-     }
-    }
-   ]
-  },
-  {
-   "turn": 1,
-   "reveal": "Martxoaren 18an Europako Banku Zentralak 750.000 milioi euroko erosketa-programa iragarri zuen, eta gobernuek laguntza-plan handiak onartu zituzten. Burtsa udaberrian berreskuratzen hasi zen, baina udazkenean bigarren olatuak berriro geldiarazi zuen. Azaroaren 6an IBEX 35a 6.870 puntutan zegoen: martxoko gutxienekotik % 12 gora, baina otsaileko goitik % 32 behera.",
-   "news": [
-    {
-     "type": "politika",
-     "title": "Alarma-egoera: herritarrak etxean geratu behar dira",
-     "body": "Gobernuak alarma-egoera ezarri du larunbatean. Funtsezkoak ez diren denda, taberna eta jatetxe guztiak itxi dira, eta lanera, osasun-zentrora edo erosketak egitera bakarrik atera daiteke.",
-     "note": {
-      "why": "Txanda berezia: burtsa % 39 jaitsi da hilabete batean baino gutxiagoan. Saldu ala itxaron?",
-      "after": "Konfinamendua ekainera arte luzatu zen. Ekonomia % 11 inguru uzkurtu zen 2020an.",
-      "source": "BOE, 463/2020 Errege Dekretua, 2020ko martxoaren 14a"
-     }
-    },
-    {
-     "type": "nazioartekoa",
-     "title": "AEBetako Erreserba Federalak interesak zerora jaitsi ditu",
-     "body": "Igandean, larrialdiko bilera batean, Erreserba Federalak interesak % 0 eta % 0,25 artean utzi ditu eta 700.000 milioi dolarreko bonu-erosketak iragarri ditu.",
-     "note": {
-      "why": "Banku zentralak merkatuei laguntzeko prest daude.",
-      "after": "Europako Banku Zentralak ere programa handi bat iragarri zuen martxoaren 18an.",
-      "source": "Erreserba Federala, 2020ko martxoaren 15eko oharra"
-     }
-    },
-    {
-     "type": "sektorea",
-     "title": "IAGk hegaldien % 75 bertan behera utziko ditu",
-     "body": "Iberiaren eta British Airwaysen jabeak dio apirilean eta maiatzean gutxienez % 75 murriztuko duela hegaldi-eskaintza. Hotelak ixten ari dira eta bidaia-erreserbak desagertu dira.",
-     "note": {
-      "why": "Turismoa da kolpe gogorrena jasotzen ari den sektorea.",
-      "after": "Turismo-enpresen akzioak 2020ko azarora arte ez ziren berreskuratu.",
-      "source": "IAG, CNMVri jakinarazpena, 2020ko martxoaren 16a"
-     }
-    },
-    {
-     "type": "enpresa",
-     "title": "Inditexek Espainiako denda guztiak itxi ditu",
-     "body": "Zararen jabeak bere denda guztiak itxi ditu Espainian eta beste hainbat herrialdetan. Online salmentak mantenduko ditu.",
-     "note": {
-      "why": "Saltzaileek ez dute dirurik sartzen dendak itxita daudenean; online salmentak salbuespena dira.",
-      "after": "Dendak ekainean ireki ziren berriro. Online salmentak asko hazi ziren.",
-      "source": "Inditex, 2020ko martxoko oharra"
-     }
-    },
-    {
-     "type": "zarata",
-     "title": "Sare sozialetan: «Burtsak ez du inoiz berreskuratuko»",
-     "body": "Milaka aldiz partekatutako mezu batek dio burtsa «betiko» hondoratu dela eta dirua koltxoi azpian gordetzeko.",
-     "note": {
-      "why": "Iturririk gabeko mezu bat, beldurrak bultzatua: zarata.",
-      "after": "Bost urte geroago IBEX 35ak 2020ko goia oso gainditua zuen.",
-      "source": "Asmatutako berria (zarata)"
-     }
-    }
-   ]
-  },
-  {
-   "turn": 2,
-   "reveal": "Hurrengo astelehenean, azaroaren 9an, Pfizerrek eta BioNTechek iragarri zuten haien txertoa % 90 baino eraginkorragoa zela. IBEX 35ak % 8,6 egin zuen gora egun bakar batean, bere igoera handienetako bat; IAG % 26 eta Meliá % 37 igo ziren. Abenduaren 27an hasi zen txertaketa Espainian. IBEX 35ak urtea 8.074 puntutan amaitu zuen (−% 15,5).",
-   "news": [
-    {
-     "type": "nazioartekoa",
-     "title": "AEBko hauteskundeak: Bidenek abantaila du zenbaketan",
-     "body": "Asteartean bozkatu zuten, baina oraindik ez dago irabazlerik. Joe Biden aurretik dago estatu erabakigarrietan. Trumpek iruzurra salatu du, frogarik gabe.",
-     "note": {
-      "why": "Ziurgabetasun politikoa. Hala ere, merkatuak lasaitu egin dira aste honetan.",
-      "after": "Biden irabazletzat jo zuten larunbatean, azaroaren 7an.",
-      "source": "Garaiko prentsa, 2020ko azaroaren 6a"
-     }
-    },
-    {
-     "type": "politika",
-     "title": "Alarma-egoera berria maiatzera arte",
-     "body": "Bigarren olatuaren aurrean, Kongresuak alarma-egoera 2021eko maiatzaren 9ra arte luzatzea onartu du. Gaueko mugikortasuna mugatuta dago eta erkidego askok mugak itxi dituzte.",
-     "note": {
-      "why": "Mugak eta itxierak: turismoak eta tabernek berriro sufrituko dute.",
-      "after": "Murrizketek 2021eko udaberrira arte iraun zuten.",
-      "source": "BOE, 926/2020 Errege Dekretua; Kongresuaren 2020ko urriaren 29ko bozketa"
-     }
-    },
-    {
-     "type": "enpresa",
-     "title": "Pfizerrek dio txertoaren lehen emaitzak azaroan izan ditzakeela",
-     "body": "Hainbat konpainia txertoaren azken fasean daude. Pfizerren buruak esan du emaitzak hilabete honetan bertan izan daitezkeela, baina ez du datarik eman.",
-     "note": {
-      "why": "Gertakari bitarra: txertoak funtzionatzen badu, dena alda daiteke; bestela, itxierak luzatuko dira.",
-      "after": "Hiru egun geroago iragarri zuten: % 90 baino eraginkorragoa.",
-      "source": "Pfizer, 2020ko urriko emaitzen aurkezpena"
-     }
-    },
-    {
-     "type": "sektorea",
-     "title": "Atzerriko turistak ia desagertu dira aurten",
-     "body": "Udan atzerriko bisitarien etorrera erabat erori da. Hotel askok ez dute ireki, eta hegazkin-konpainiak dirua galtzen ari dira hilero.",
-     "note": {
-      "why": "Turismo-akzioak oso merke daude, baina arriskua handia da.",
-      "after": "2020an Espainiak % 77 turista gutxiago jaso zituen 2019an baino.",
-      "source": "INE, Frontur 2020"
-     }
-    },
-    {
-     "type": "zarata",
-     "title": "Aholkulari batek: «Erosi urrea, dena eroriko da»",
-     "body": "Bideo-kanal bateko aholkulari batek dio burtsak erdia galduko duela urte amaierarako eta urrea dela aukera bakarra.",
-     "note": {
-      "why": "Iturririk eta daturik gabeko iragarpena: zarata.",
-      "after": "IBEX 35ak % 18 egin zuen gora azaroaren 6tik urte amaierara.",
-      "source": "Asmatutako berria (zarata)"
-     }
-    }
-   ]
-  },
-  {
-   "turn": 3,
-   "reveal": "2021ean txertoek ekonomia ireki zuten. IBEX 35ak % 7,9 egin zuen gora eta bankuek % 20. Baina urte amaieran prezioak bizkor igotzen hasi ziren, energiaren garestitzeak bultzatuta: abenduan inflazioa % 6,5 zen, 1992tik altuena.",
-   "news": [
-    {
-     "type": "makro",
-     "title": "Espainiako Bankua: ekonomia % 11 uzkurtu da 2020an",
-     "body": "Espainiako Bankuaren aurreikuspenen arabera, barne-produktu gordina % 11 inguru jaitsi da 2020an, gerra zibiletik izan den jaitsierarik handiena. 2021ean hazkunde handia espero da, txertoei esker.",
-     "note": {
-      "why": "Datu txarrak jada ezagunak dira; merkatuek etorkizunari begiratzen diote.",
-      "after": "INEk % 11,2ko jaitsiera argitaratu zuen. 2021ean ekonomia % 6 hazi zen.",
-      "source": "Espainiako Bankua, 2020ko abenduko proiekzioak"
-     }
-    },
-    {
-     "type": "politika",
-     "title": "Europak 750.000 milioi euroko berreskuratze-funtsa onartu du",
-     "body": "Next Generation EU funtsetik Espainiak 140.000 milioi euro inguru jaso ditzake. Dirua energia berriztagarrietara eta digitalizaziora bideratuko da.",
-     "note": {
-      "why": "Inbertsio publikoak sektore batzuk bultzatuko ditu, adibidez energia berriztagarriak.",
-      "after": "Funtsak 2021etik aurrera iritsi ziren, poliki.",
-      "source": "Europar Batasuneko Kontseilua, 2020ko abendua"
-     }
-    },
-    {
-     "type": "nazioartekoa",
-     "title": "Erresuma Batua Europar Batasunetik atera da behin betiko",
-     "body": "Urtarrilaren 1ean amaitu da trantsizio-aldia. Gabon bezperan merkataritza-akordio bat lortu zuten, muga-zergarik gabe.",
-     "note": {
-      "why": "Akordioak «Brexit gogor» baten beldurra kendu du. British Airways (IAG) zuzenean dago tartean.",
-      "after": "Merkataritza-oztopo berriak egon ziren, baina kaos handirik ez.",
-      "source": "Europar Batasuna eta Erresuma Batua, 2020ko abenduaren 24ko akordioa"
-     }
-    },
-    {
-     "type": "sektorea",
-     "title": "Txertaketa hasi da adinekoen egoitzetan",
-     "body": "Abenduaren 27an jarri zituzten lehen dosiak Espainian. Gobernuak dio udarako biztanleen % 70 txertatuta egongo dela.",
-     "note": {
-      "why": "Txertoak ekonomia irekitzeko giltza dira, batez ere turismoarentzat.",
-      "after": "Abuztuaren amaieran lortu zen helburua.",
-      "source": "Osasun Ministerioa, 2020ko abendua"
-     }
-    },
-    {
-     "type": "zarata",
-     "title": "Telebistako tertulia batean: «2021ean dena bikoiztuko da»",
-     "body": "Telebistako eztabaida-saio batean parte-hartzaile batek ziurtatu du burtsak bikoiztu egingo duela urte honetan. Ez du daturik eman.",
-     "note": {
-      "why": "Iritzi hutsa, daturik gabe: zarata.",
-      "after": "IBEX 35ak % 7,9 egin zuen gora.",
-      "source": "Asmatutako berria (zarata)"
-     }
-    }
-   ]
-  },
-  {
-   "turn": 4,
-   "reveal": "Otsailaren 24an Errusiak Ukraina inbaditu zuen. Gasaren eta petrolioaren prezioak gora egin zuten eta burtsak behera: martxoaren 7an IBEX 35a 7.645 puntutan zegoen, otsailaren 10eko goitik % 14 behera. Bankuak eta turismo-enpresak % 24-25 jaitsi ziren.",
-   "news": [
-    {
-     "type": "makro",
-     "title": "Inflazioa % 6,7ra igo da, 1992tik altuena",
-     "body": "INEren aurrerapenaren arabera, prezioak % 6,7 igo dira urtebetean, batez ere argiaren eta erregaien garestitzeagatik. Soldatak ez dira hainbeste igo.",
-     "note": {
-      "why": "Inflazio altuak diruaren balio erreala jaten du. Gordailuak ia ez du ezer ematen.",
-      "after": "Inflazioak gora jarraitu zuen: % 10,8 uztailean.",
-      "source": "INE, KPIaren aurrerapena, 2021eko abendua"
-     }
-    },
-    {
-     "type": "makro",
-     "title": "Europako Banku Zentrala: inflazioa aldi baterakoa da",
-     "body": "Christine Lagarde EBZko presidenteak dio oso zaila dela 2022an interesak igotzea. Inflazioa bere kabuz jaitsiko dela uste du.",
-     "note": {
-      "why": "Interesak zeroan jarraitzen badute, gordailua ez da aukera ona inflazioaren aurrean.",
-      "after": "EBZk uztailean hasi zen interesak igotzen, eta 2023an % 4ra iritsi ziren.",
-      "source": "EBZ, 2021eko abenduaren 16ko prentsaurrekoa"
-     }
-    },
-    {
-     "type": "sektorea",
-     "title": "Argiaren prezioa errekorretan",
-     "body": "Elektrizitatearen handizkako merkatuak inoizko preziorik altuenak izan ditu abenduan, gasa garestitu delako. Gobernuak elektrikoen «zerutik erorritako irabaziak» murrizteko neurriak hartu ditu.",
-     "note": {
-      "why": "Elektrikoek irabazi handiak izan ditzakete, baina Gobernuak esku har dezake.",
-      "after": "2022an zerga bereziak ezarri zitzaizkien energia-enpresei.",
-      "source": "OMIE, 2021eko abendua; BOE, 17/2021 Errege Lege-dekretua"
-     }
-    },
-    {
-     "type": "nazioartekoa",
-     "title": "Errusiak tropak pilatu ditu Ukrainako mugan",
-     "body": "Mendebaldeko inteligentzia-zerbitzuen arabera, 100.000 soldadu inguru daude mugan. Moskuk dio ez duela erasotzeko asmorik.",
-     "note": {
-      "why": "Gerra-arriskua: oraindik ziurgabea.",
-      "after": "Otsailaren 24an inbaditu zuen Ukraina.",
-      "source": "Garaiko prentsa, 2021eko abendua"
-     }
-    },
-    {
-     "type": "zarata",
-     "title": "Influencer batek: «Burtsa zaharra da, kriptoak dira etorkizuna»",
-     "body": "Milioi bat jarraitzaile dituen influencer batek dio akzioak «iraganekoak» direla eta kriptomonetetan dagoela aberastasuna.",
-     "note": {
-      "why": "Iritzi hutsa, interesatua: zarata.",
-      "after": "Bitcoinak % 60 inguru galdu zuen 2022an.",
-      "source": "Asmatutako berria (zarata)"
-     }
-    }
-   ]
-  },
-  {
-   "turn": 5,
-   "reveal": "2022an inflazioa % 10,8ra iritsi zen uztailean, 1984tik altuena. Europako Banku Zentralak interesak igotzen hasi zen uztailean, 11 urtean lehen aldiz. IBEX 35ak urtea 8.229 puntutan amaitu zuen (−% 5,6), baina bankuek % 25 egin zuten gora martxoaren 7tik aurrera: interes altuek haien irabaziak handitzen dituzte.",
-   "news": [
-    {
-     "type": "nazioartekoa",
-     "title": "Errusiaren inbasioa: Mendebaldeak zigor gogorrak ezarri ditu",
-     "body": "Europar Batasunak eta AEBk Errusiako banku batzuk SWIFT sistematik kanpo utzi dituzte eta Errusiako Banku Zentralaren erreserbak izoztu dituzte.",
-     "note": {
-      "why": "Txanda berezia: burtsa % 14 jaitsi da hilabete batean baino gutxiagoan. Saldu ala itxaron?",
-      "after": "Gerrak urteak iraun zuen. Burtsak, ordea, urte amaierarako berreskuratu zuen jaitsieraren zati handi bat.",
-      "source": "Europar Batasuneko Kontseilua, 2022ko otsailaren 26a"
-     }
-    },
-    {
-     "type": "makro",
-     "title": "Petrolioa eta gasa inoizko mailetan",
-     "body": "Brent petrolioa 2008tik izan duen preziorik altuenera iritsi da, eta Europako gasaren prezioa errekor batera. Europak gasaren zati handi bat Errusiatik ekartzen du.",
-     "note": {
-      "why": "Energia garestiak inflazioa igotzen du eta enpresa askoren kostuak.",
-      "after": "Udaren ondoren energia merketzen hasi zen.",
-      "source": "ICE Futures Europe, 2022ko martxoaren 7a"
-     }
-    },
-    {
-     "type": "makro",
-     "title": "Inflazioa % 7,4 otsailean",
-     "body": "INEren aurrerapenaren arabera, prezioak % 7,4 igo dira urtebetean. Erregaiak eta argia dira garestienak.",
-     "note": {
-      "why": "Gordailuak % 0 ematen du; inflazioak % 7 jaten du urtero.",
-      "after": "Uztailean % 10,8ra iritsi zen.",
-      "source": "INE, KPIaren aurrerapena, 2022ko otsaila"
-     }
-    },
-    {
-     "type": "enpresa",
-     "title": "Inditexek Errusiako 502 dendak itxi ditu",
-     "body": "Zararen jabeak aldi baterako itxi ditu bere denda guztiak Errusian. Herrialde horrek bere irabazien % 8,5 inguru ematen dio.",
-     "note": {
-      "why": "Enpresa global batek arrisku globalak ditu.",
-      "after": "Inditexek 2023an saldu zuen bere Errusiako negozioa. 2023an errekorrak hautsi zituen.",
-      "source": "Inditex, 2022ko martxoaren 5eko oharra"
-     }
-    },
-    {
-     "type": "zarata",
-     "title": "Analista anonimo bat: «Hirugarren mundu-gerra hasi da, saldu dena»",
-     "body": "Sare sozialetan zabaldutako ahots-mezu batek dio burtsa «zerora» joango dela eta dena saltzeko berehala.",
-     "note": {
-      "why": "Iturririk gabeko izua: zarata.",
-      "after": "IBEX 35ak % 8 egin zuen gora martxoaren 7tik urte amaierara.",
-      "source": "Asmatutako berria (zarata)"
-     }
-    }
-   ]
-  },
-  {
-   "turn": 6,
-   "reveal": "2023an Europako Banku Zentralak interesak % 4ra igo zituen. Martxoan AEBko Silicon Valley Bank eta Suitzako Credit Suisse erori ziren, eta bankuen akzioak egun batzuetan jaitsi ziren, baina urte amaieran IBEX 35ak % 22,8 egin zuen gora. Inditex % 59 igo zen. Inflazioa % 3,1era jaitsi zen.",
-   "news": [
-    {
-     "type": "makro",
-     "title": "Inflazioa % 5,8ra jaitsi da abenduan",
-     "body": "Energia merketu denez, prezioak gutxiago igo dira. Hala ere, elikagaiak % 15 garestiago daude urtebete lehenago baino. Europako Banku Zentralak interesak % 2ra igo ditu eta gehiago igoko dituela dio.",
-     "note": {
-      "why": "Interes altuagoak: gordailua berriro hasi da interesa ematen; bankuek gehiago irabazten dute.",
-      "after": "EBZk % 4ra igo zituen 2023ko irailean.",
-      "source": "INE, KPIaren aurrerapena, 2022ko abendua; EBZ, 2022ko abenduaren 15a"
-     }
-    },
-    {
-     "type": "politika",
-     "title": "Bankuek eta energia-enpresek zerga berezia ordaindu beharko dute",
-     "body": "Gorteek bi urteko zerga berezia onartu dute: bankuek interes- eta komisio-sarreren % 4,8 eta energia-enpresa handiek salmenten % 1,2 ordainduko dute 2023an eta 2024an.",
-     "note": {
-      "why": "Zergak irabaziak murrizten ditu, baina ez du negozioa aldatzen.",
-      "after": "Bankuek, hala ere, irabazi-errekorrak izan zituzten 2023an.",
-      "source": "BOE, 38/2022 Legea, 2022ko abenduaren 27a"
-     }
-    },
-    {
-     "type": "nazioartekoa",
-     "title": "Txinak «COVID zero» politika bertan behera utzi du",
-     "body": "Hiru urteko itxieren ondoren, Txinak mugak irekiko ditu urtarrilean. Txinako turistak eta luxuzko produktuen erosleak itzul daitezke.",
-     "note": {
-      "why": "Turismoarentzat eta saltzaile globalentzat berri ona izan daiteke.",
-      "after": "Txinako ekonomiaren berreskurapena espero baino ahulagoa izan zen.",
-      "source": "Garaiko prentsa, 2022ko abendua"
-     }
-    },
-    {
-     "type": "sektorea",
-     "title": "Gordailuek berriro interesa ematen dute",
-     "body": "Hamarkada bat zeroan egon ondoren, banku batzuk epe finkoko gordailuengatik interesa ordaintzen hasi dira, oraindik % 1etik behera.",
-     "note": {
-      "why": "Gordailua aukera erakargarriagoa da, baina inflazioa altuagoa da oraindik.",
-      "after": "2023 amaieran urtebeterako gordailuek % 2,5 inguru ematen zuten.",
-      "source": "Espainiako Bankua, Boletín Estadístico, 19.7 taula"
-     }
-    },
-    {
-     "type": "zarata",
-     "title": "Aholkulari batek: «Atzeraldia dator, burtsak % 30 galduko du»",
-     "body": "Ezagutzen ez den aholkularitza-etxe batek dio atzeraldi gogorra datorrela eta burtsa saihesteko. Ez du azterketarik argitaratu.",
-     "note": {
-      "why": "Iragarpen bat, daturik gabe: zarata.",
-      "after": "IBEX 35ak % 22,8 egin zuen gora 2023an.",
-      "source": "Asmatutako berria (zarata)"
-     }
-    }
-   ]
-  },
-  {
-   "turn": 7,
-   "reveal": "2024an inflazioa jaitsi egin zen eta Europako Banku Zentralak ekainean hasi zen interesak jaisten. IBEX 35ak % 14,8 egin zuen gora. IAGren akzioa bikoiztu egin zen: jendeak inoiz baino gehiago bidaiatu zuen. Telefónica % 11 igo zen.",
-   "news": [
-    {
-     "type": "makro",
-     "title": "Inflazioa % 3,1ean amaitu da 2023a",
-     "body": "Prezioak poliki igotzen dira orain. Europako Banku Zentralak interesak % 4an ditu, euroaren historiako mailarik altuenean. Merkatuek uste dute 2024an jaisten hasiko direla.",
-     "note": {
-      "why": "Interes altuak gordailuarentzat onak dira; jaisten badira, akzioek etekina ateratzen dute.",
-      "after": "EBZ 2024ko ekainean hasi zen interesak jaisten.",
-      "source": "INE, KPIaren aurrerapena, 2023ko abendua; EBZ, 2023ko iraila"
-     }
-    },
-    {
-     "type": "enpresa",
-     "title": "Saudi Telecomek Telefónicaren % 9,9 erosi du; Estatuak % 10 erosiko du",
-     "body": "Saudi Arabiako telekomunikazio-enpresa Telefónicaren akziodun nagusia izango da. Gobernuak erantzun du: SEPIk Telefónicaren % 10 erosiko du, enpresa «estrategikoa» delako.",
-     "note": {
-      "why": "Akziodun handien sarrerak prezioari eutsi diezaioke, baina ez du negozioa aldatzen.",
-      "after": "SEPIk 2024an osatu zuen % 10. Telefónica 2025ean jaitsi egin zen berriro.",
-      "source": "CNMV, 2023ko iraila; Ministro Kontseilua, 2023ko abenduaren 19a"
-     }
-    },
-    {
-     "type": "sektorea",
-     "title": "Turismoak errekorra hautsiko du 2023an",
-     "body": "Espainiak inoiz baino turista gehiago jasoko ditu aurten, 2019koak gaindituz. Hegazkin-konpainiek eta hotelek salmenta-errekorrak dituzte.",
-     "note": {
-      "why": "Pandemiaren ondorengo berreskurapena: turismo-akzioak oraindik 2019koen azpitik daude.",
-      "after": "85 milioi turista izan ziren 2023an, eta gehiago 2024an.",
-      "source": "INE, Frontur, 2023"
-     }
-    },
-    {
-     "type": "politika",
-     "title": "Sánchezek gobernua berritu du amnistia-legearen akordioaren ondoren",
-     "body": "Kongresuak Pedro Sánchez berriro izendatu du azaroan. Gobernuak dio bankuen eta energia-enpresen zerga bereziak mantenduko dituela.",
-     "note": {
-      "why": "Zerga-ziurgabetasuna bankuentzat eta elektrikoentzat.",
-      "after": "Bankuek eta elektrikoek gora egin zuten 2024an hala ere.",
-      "source": "Diputatuen Kongresua, 2023ko azaroaren 16a"
-     }
-    },
-    {
-     "type": "zarata",
-     "title": "Sare sozialetan: «Bitcoin 1.000.000 dolarrera iritsiko da aurten»",
-     "body": "Ezagutzen ez den kontu batek dio bitcoina hamar aldiz biderkatuko dela urte honetan, eta akzioak «zaharkituta» daudela.",
-     "note": {
-      "why": "Iragarpen zoro bat, daturik gabe: zarata.",
-      "after": "Bitcoinak ez zuen 110.000 dolar gainditu 2024an.",
-      "source": "Asmatutako berria (zarata)"
-     }
-    }
-   ]
-  },
-  {
-   "turn": 8,
-   "reveal": "Apirilaren 2an Trumpek muga-zerga orokorrak iragarri zituen eta mundu osoko burtsak erori ziren. Apirilaren 7an IBEX 35a 11.786 puntutan zegoen, martxoaren 25eko goitik % 13 behera. Bankuak % 20 jaitsi ziren bi astean.",
-   "news": [
-    {
-     "type": "makro",
-     "title": "Inflazioa % 2,8 abenduan; EBZk interesak jaitsi ditu",
-     "body": "Prezioak % 2,8 igo dira urtebetean. Europako Banku Zentralak interesak laugarren aldiz jaitsi ditu 2024an, % 3ra.",
-     "note": {
-      "why": "Interesak jaisten ari dira: gordailuek gutxiago emango dute.",
-      "after": "EBZk % 2ra jaitsi zituen 2025eko ekainerako.",
-      "source": "INE, KPIaren aurrerapena, 2024ko abendua; EBZ, 2024ko abenduaren 12a"
-     }
-    },
-    {
-     "type": "nazioartekoa",
-     "title": "Trump urtarrilaren 20an itzuliko da Etxe Zurira",
-     "body": "Donald Trump AEBko presidente berriak muga-zerga altuak iragarri ditu Txina, Mexiko eta Kanadako produktuentzat, eta Europari ere egin dio mehatxu.",
-     "note": {
-      "why": "Merkataritza-gerra bat ekonomia guztiarentzat arriskua da, batez ere esportatzaileentzat.",
-      "after": "Apirilaren 2an muga-zerga orokorrak iragarri zituen.",
-      "source": "Garaiko prentsa, 2024ko azaroa eta abendua"
-     }
-    },
-    {
-     "type": "enpresa",
-     "title": "BBVAk Sabadell erosi nahi du",
-     "body": "BBVAk eskaintza bat egin zuen maiatzean Banco Sabadellen akzio guztiak erosteko. Sabadellen zuzendaritzak eta Gobernuak aurka daude. Lehiaren Batzordeak aztertzen ari da.",
-     "note": {
-      "why": "Erosketa batek erosleari kostua eragin diezaioke; ziurgabetasuna bi bankuentzat.",
-      "after": "Eskaintzak porrot egin zuen 2025eko urrian: akziodunen % 26k bakarrik onartu zuten.",
-      "source": "CNMV, 2024ko maiatza"
-     }
-    },
-    {
-     "type": "sektorea",
-     "title": "Bankuak irabazi-errekorretara doaz",
-     "body": "Interes altuei esker, Espainiako banku handiek inoizko irabazirik handienak izango dituzte 2024an, zerga berezia ordainduta ere.",
-     "note": {
-      "why": "Irabazi handiak jada ezagunak dira; galdera da interesak jaisten direnean zer gertatuko den.",
-      "after": "Bankuek % 100 baino gehiago egin zuten gora 2025ean.",
-      "source": "Bankuen hiruhileko emaitzak, 2024"
-     }
-    },
-    {
-     "type": "zarata",
-     "title": "Ikuskari baten iragarpena: «2025ean burtsa erabat hondoratuko da»",
-     "body": "Ikuskaritzat duten pertsona batek bideo batean dio 2025a «hondamendien urtea» izango dela merkatuentzat.",
-     "note": {
-      "why": "Ez du ekonomiarekin zerikusirik: zarata.",
-      "after": "IBEX 35ak % 49 egin zuen gora 2025ean.",
-      "source": "Asmatutako berria (zarata)"
-     }
-    }
-   ]
-  },
-  {
-   "turn": 9,
-   "reveal": "Apirilaren 9an Trumpek muga-zerga gehienak 90 egunez eten zituen, eta burtsak berehala gora egin zuen. IBEX 35ak urtea 17.308 puntutan amaitu zuen: % 49 urtean, 1993tik urterik onena. Bankuek bikoiztu baino gehiago egin zuten. Telefónica, ordea, % 11 jaitsi zen.",
-   "news": [
-    {
-     "type": "nazioartekoa",
-     "title": "Trumpen muga-zergek merkataritza-gerra piztu dute",
-     "body": "AEBk % 10eko muga-zerga orokorra eta herrialde askorentzat handiagoak iragarri ditu: Europar Batasunarentzat % 20. Txinak % 34ko muga-zergekin erantzun du.",
-     "note": {
-      "why": "Txanda berezia: burtsa % 13 jaitsi da bi astean. Saldu ala itxaron?",
-      "after": "Apirilaren 9an muga-zerga gehienak eten zituen; uztailean EBrekin akordio bat lortu zuen.",
-      "source": "Etxe Zuria, 2025eko apirilaren 2a"
-     }
-    },
-    {
-     "type": "makro",
-     "title": "Atzeraldi-arriskua igo da, analisten arabera",
-     "body": "Inbertsio-banku handi batzuek AEBko atzeraldiaren probabilitatea % 50etik gora igo dute. Petrolioa merketu egin da eskaera jaitsiko den beldurrez.",
-     "note": {
-      "why": "Atzeraldi batek enpresen irabaziak murriztuko lituzke.",
-      "after": "Ez zen atzeraldirik izan 2025ean.",
-      "source": "Garaiko prentsa, 2025eko apirila"
-     }
-    },
-    {
-     "type": "sektorea",
-     "title": "Bankuak eta turismo-enpresak gehien jaitsi dira; elektrikoak gutxien",
-     "body": "Martxoaren amaieratik, bankuak % 20 eta turismo-enpresak % 18 jaitsi dira. Elektrikoek, berriz, ia ez dute balioa galdu: haien negozioa Espainian eta Europan dago batez ere.",
-     "note": {
-      "why": "Sektore batzuk besteak baino sentikorragoak dira ekonomiaren zikloarekiko.",
-      "after": "Bankuak izan ziren gehien igo zirenak urtearen amaierara arte.",
-      "source": "Yahoo Finance, eguneko itxierak, 2025eko martxoa eta apirila"
-     }
-    },
-    {
-     "type": "politika",
-     "title": "Europar Batasuna erantzuna prestatzen ari da",
-     "body": "Bruselak dio negoziatu nahi duela, baina AEBko produktuei muga-zergak ezartzeko zerrenda bat prestatzen ari da.",
-     "note": {
-      "why": "Negoziazioak luzaroan iraun dezake.",
-      "after": "Uztailean akordio bat lortu zuten: % 15eko muga-zerga orokorra.",
-      "source": "Europako Batzordea, 2025eko apirila"
-     }
-    },
-    {
-     "type": "zarata",
-     "title": "Sare sozialetako bideo bat: «1929a errepikatuko da»",
-     "body": "Milioi bat aldiz ikusitako bideo batek dio 1929ko krisiaren antzeko hondamendia datorrela eta burtsatik ateratzeko berehala.",
-     "note": {
-      "why": "Konparazio historiko erraz bat, daturik gabe: zarata.",
-      "after": "IBEX 35ak % 47 egin zuen gora apirilaren 7tik urte amaierara.",
-      "source": "Asmatutako berria (zarata)"
-     }
-    }
-   ]
-  }
- ]
+  ]
 }
