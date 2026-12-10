@@ -676,9 +676,12 @@ body.proj .news h3 { font-size: 24px; }
 .sh-rubric td, .sh-rubric th { height: auto; vertical-align: top; font-size: 12.5px; line-height: 1.35; }
 .sh-table.sh-rubric tbody th { font-weight: 700; }
 .sh-total { display: flex; gap: 10px; align-items: flex-end; max-width: 260px; }
-.lesson-sw { display: flex; gap: 6px; flex-wrap: wrap; margin: var(--s4) 0 0; }
+.lesson-sw { display: flex; gap: 8px 20px; flex-wrap: wrap; margin: var(--s4) 0 0; }
+.lesson-sw-g { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.lesson-sw-g > span { font-size: 13px; font-weight: 700; color: var(--muted); margin-right: 2px; }
 .lesson-sw a { padding: 8px 16px; border-radius: 99px; border: 1.5px solid var(--line); background: var(--card); font-weight: 650; color: var(--navy-2); text-decoration: none; }
 .lesson-sw a[aria-current] { background: var(--navy); border-color: var(--navy); color: #fff; }
+@media (max-width: 480px) { .lesson-sw-g { gap: 4px; } .lesson-sw-g > span { flex-basis: 100%; } .lesson-sw a { padding: 6px 12px; font-size: 14px; } }
 .sh-q { font-weight: 700; margin-top: 12px !important; }
 .sh-lines i { display: block; height: 30px; border-bottom: 1px solid #a7b2c2; }
 .sh-lines { margin-bottom: 10px; }

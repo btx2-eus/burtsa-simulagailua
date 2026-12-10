@@ -28,8 +28,15 @@ const errors = E.validate({ scenarios: catalog.scenarios, assets: catalog.assets
 for (const L of guide.lessons || []) {
   const sc = catalog.scenarios.find((x) => x.id === L.scenario);
   if (!sc || (L.plan.until !== 'end' && sc.turns.length <= L.plan.until)) { errors.push(`guide.json: ${L.route} eszenatokia (${L.scenario}) ez dago edo txanda gutxiegi ditu`); continue; }
-  for (const [a] of [...L.plan.alloc, ...Object.values(L.plan.options).flat()]) if (!sc.assets.includes(a)) errors.push(`guide.json: ${L.route} ${a} aktiboa ez dago`);
-  for (const R of L.refs || []) for (const c of R.cols) for (const i of [c.t, ...(c.d || []), c.m?.[0], c.dm?.[0], c.dm?.[1]]) if (i != null && L.plan.until !== 'end' && i > L.plan.until) errors.push(`guide.json: ${L.route} ${i}. txanda ez da kalkulatzen`);
+  for (const [a] of [...L.plan.alloc, ...Object.values(L.plan.options).flat(), ...Object.values(L.plan.fixed || {}).flat()]) if (!sc.assets.includes(a)) errors.push(`guide.json: ${L.route} ${a} aktiboa ez dago`);
+  const lastT = L.plan.until === 'end' ? sc.turns.length - 1 : L.plan.until;
+  if ((L.plan.at ?? 1) >= lastT) errors.push(`guide.json: ${L.route} aukeraren txanda (${L.plan.at ?? 1}) planaren barruan egon behar da`);
+  for (const R of L.refs || []) for (const c of R.cols) for (const i of [c.t, ...(c.d || []), c.m?.[0], c.dm?.[0], c.dm?.[1], c.a?.[1]]) if (i != null && i > lastT) errors.push(`guide.json: ${L.route} ${i}. txanda ez da kalkulatzen`);
+  for (const c of (L.refs || []).flatMap((R) => R.cols)) if (c.a && !sc.assets.includes(c.a[0])) errors.push(`guide.json: ${L.route} ${c.a[0]} aktiboa ez dago`);
+  for (const [k, d] of Object.entries(L.vars || {})) {
+    const tt = d.v ? [d.v[1]] : d.av ? [d.av[1]] : (d.chg || d.trchg || d.cpi || []).filter((x) => typeof x === 'number');
+    if (tt.some((i) => i > sc.turns.length - 1 || ((d.v || d.av) && i > lastT))) errors.push(`guide.json: ${L.route} {${k}} aldagaiaren txanda`);
+  }
 }
 for (const [sid, ex] of Object.entries(guide.examples)) {
   const sc = catalog.scenarios.find((x) => x.id === sid);

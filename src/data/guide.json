@@ -1422,6 +1422,1035 @@
           }
         ]
       }
+    },
+    {
+      "route": "saioa-2010",
+      "scenario": "2010",
+      "short": "1. saioa",
+      "kicker": "1. saioa · 50 minutu · 2010-2019",
+      "title": "Krisiaren erdian: saldu, mantendu ala erosi?",
+      "question": "Burtsa asko jaitsi denean, saltzea babestea da ala galera finkatzea?",
+      "lead": "Bikote guztiek zorro berarekin hasten dira 2010eko urtarrilean. 2012ko uztailean, arrisku-prima 600 puntutik gora dagoenean, bankuei buruz erabaki desberdinak hartzen dituzte; 2013ko urtarrilera iristean, emaitzak alderatzen dituzte eta erabaki aurretik idatzitakoa berriro irakurtzen dute.",
+      "sheetNote": "Ikasleen fitxa euskaraz dago, orrialde bikoitzean inprimatzeko: bat bikote bakoitzeko.",
+      "optHead": "2012ko uztaileko aukera",
+      "optLabels": {
+        "A": "A · Bankuak mantendu",
+        "B": "B · Bankuen erdia saldu",
+        "C": "C · Banku gehiago erosi"
+      },
+      "plan": {
+        "alloc": [
+          [
+            "indizea",
+            30
+          ],
+          [
+            "bankuak",
+            20
+          ],
+          [
+            "popular",
+            10
+          ],
+          [
+            "elektrikoak",
+            20
+          ]
+        ],
+        "at": 3,
+        "options": {
+          "A": [],
+          "B": [
+            [
+              "bankuak",
+              "sell",
+              50
+            ]
+          ],
+          "C": [
+            [
+              "bankuak",
+              "buy",
+              20
+            ]
+          ]
+        },
+        "until": 4
+      },
+      "vars": {
+        "jul": {
+          "v": [
+            "A",
+            3
+          ]
+        },
+        "idx": {
+          "chg": [
+            "indizea",
+            0,
+            3
+          ],
+          "abs": true
+        },
+        "bnk": {
+          "chg": [
+            "bankuak",
+            0,
+            3
+          ],
+          "abs": true
+        },
+        "idx2": {
+          "chg": [
+            "indizea",
+            3,
+            4
+          ]
+        },
+        "bnk2": {
+          "chg": [
+            "bankuak",
+            3,
+            4
+          ]
+        },
+        "pop2": {
+          "chg": [
+            "popular",
+            3,
+            4
+          ]
+        }
+      },
+      "before": [
+        "Gailu bat bikote bakoitzeko. Simulagailuan, aukeratu 2010-2019, «Erraza» maila eta «Bakarka, norberaren erritmoan» modua.",
+        "«Aukera aurreratuak» atalean, aktibatu «Hasierako eszena», «Lehen txanda gidatua» eta «Erabakiak arrazoitu behar dira». Utzi desaktibatuta «Atzerako kontaketa txanda berezietan» eta «Dibidenduak berrinbertitu».",
+        "Bikote bakoitzean, batek albisteak irakurtzen ditu eta besteak simulagailua erabiltzen du. 2012ko uztailean rolak trukatzen dituzte."
+      ],
+      "steps": [
+        [
+          "0–4",
+          "Planteatu saioaren galdera. Aurkeztu abiapuntuko zorroa: indizea, bankuen saskia, Banco Popular, elektrikoen saskia eta gordailua. Azaldu bankuen saskian Santander, BBVA eta Sabadell daudela, eta Popular aparteko aktiboa dela."
+        ],
+        [
+          "4–10",
+          "Bikoteek «Burtsa bost minututan» ataleko bost galderei erantzuten diete. Amaitzean, galdetu: inbertitzaile batek akzio bat beste bati saltzen dionean, nork jasotzen du dirua?"
+        ],
+        [
+          "10–17",
+          "2010eko urtarrilaren 4a. Bi titular gutxienez irakurtzen dituzte, Greziari buruzkoa barne, eta iragarpenak jasotzen dituzte. Bikote guztiek 10.000 €-ak berdin banatzen dituzte: % 30 indizean, % 20 bankuetan, % 10 Popularren, % 20 elektrikoetan eta % 20 gordailuan."
+        ],
+        [
+          "17–24",
+          "Lehen txanda ixten dute. 2011ko eta 2012ko urtarrileko txandetan ez dute eragiketarik egiten: arrazoi labur bat idatzi eta txanda itxi. 2012ko uztailaren 24ra iristean, zorroak {jul} balio du. 2010etik, indizea {idx} jaitsi da eta bankuen saskia {bnk}. Eskatu azaltzeko zergatik jaitsi den zorroa bankuak baino gutxiago."
+        ],
+        [
+          "24–33",
+          "2012ko uztailaren 24a, txanda berezia. Bikote bakoitzak erabakitzen du bankuen saskia mantendu (A), bankuetan inbertitutakoaren erdia saldu (B) edo gordailuko diruaren % 20rekin banku gehiago erosi (C). Gainerako inbertsioak, Popular barne, ez dira aldatzen. Berretsi aurretik, erabakia babesten duen datu bat eta onartzen duen arrisku bat idazten dituzte. Saiatu gutxienez bi aukera ordezkatuta egon daitezen."
+        ],
+        [
+          "33–39",
+          "2013ko urtarrilaren 2a. Bosgarren txanda irekitzean gelditzen dira, eragiketarik egin aurretik. Zorroaren balioa idazten dute eta uztailean beste aukera bat hautatu zuen bikote batenarekin alderatzen dute."
+        ],
+        [
+          "39–47",
+          "Eztabaida, beheko galderekin. Eskatu lehenik uztailean zuten datua, eta gero urtarrilean ikusi duten emaitza."
+        ],
+        [
+          "47–50",
+          "Bikote bakoitzak irteera-esaldi bat idazten du: erabakia errepikatuko luketen, eta uztailean eskura zegoen zein datutan oinarritzen diren."
+        ]
+      ],
+      "debateTitle": "Urtarrileko eztabaidarako galderak",
+      "debate": [
+        [
+          "Uztailean, zein datuk babesten zuen zuen erabakia?",
+          "Eskatu bikote bakoitzari beste bikotearen aukerarentzat ere arrazoi defendagarri bat aurkitzeko. Uztaileko albisteetan badaude bi aldeetarako datuak: arrisku-prima eta doikuntza-plana, baina baita Europaren laguntza eta auditoreen txostena ere (Santanderrek eta BBVAk ez dute kapital gehiagorik behar)."
+        ],
+        [
+          "Zerk azal dezake emaitzen arteko aldea?",
+          "Bi egun geroago, uztailaren 26an, Mario Draghik (EBZ) esan zuen euroa salbatzeko behar zen guztia egingo zuela. Uztailetik urtarrilera, indizearen aldaketa {idx2} izan zen eta bankuen saskiarena {bnk2}. Uztailaren 24an inork ezin zuen hori jakin: krisiak okerrera egin izan balu, zein aukerak galduko zukeen gutxien?"
+        ],
+        [
+          "Popular ere banku bat da. Zergatik ez zen igo?",
+          "Aldi berean, Popularren aldaketa {pop2} izan zen: 2.500 milioi euroko kapital-handitzea egin behar izan zuen, akzio berriak oso merke salduta. Galdetu: bankuen saskiak gora egin badu, banku guztiek egin dute gora? Hurrengo saioan Popularren bilakaerari jarraituko diote."
+        ]
+      ],
+      "collect": "Fitxa jasotzean, begiratu hiru gauzari: datu zehatz bat aipatzen duten, zer atera zitekeen gaizki azaltzen duten, eta uztaileko arrazoibidea urtarrileko emaitzatik bereizten duten. Bi bikotek erabaki desberdinak har ditzakete eta biak zorroztasunez arrazoitu.",
+      "refs": [
+        {
+          "title": "Erreferentziako balioak",
+          "lead": "Simulagailuaren datuekin kalkulatuta, dibidenduak kobratuta. Ez erakutsi eztabaida amaitu arte: emaitza ez da ebaluatzen. Hamarren batzuk alda daitezke ehunekoak zehatz sartzen ez badira.",
+          "cols": [
+            {
+              "l": "Uztaila",
+              "t": 3
+            },
+            {
+              "l": "Urtarrila",
+              "t": 4
+            },
+            {
+              "l": "Aldaketa",
+              "d": [
+                3,
+                4
+              ]
+            }
+          ],
+          "note": "Uztailetik urtarrilera, indizearen aldaketa {idx2} izan zen eta bankuen saskiarena {bnk2}: bankuetan diru gehien zuen aukerak (C) lortu zuen igoera handiena, eta gutxien zuenak (B) txikiena. Bankuek jaisten jarraitu izan balute, ordena alderantzizkoa izango zen."
+        }
+      ],
+      "sources": [],
+      "sheet": {
+        "brand": "BURTSA LAB / 2010-2019",
+        "url": "btx2-eus.github.io/burtsa-simulagailua/",
+        "pages": [
+          {
+            "title": "Krisiaren erdian, zer egin?",
+            "blocks": [
+              {
+                "sub": "Binakako lan-fitxa"
+              },
+              {
+                "names": [
+                  "Ezizenak",
+                  "Taldea"
+                ]
+              },
+              {
+                "p": "Batek albisteak irakurri eta datuak aukeratuko ditu. Besteak simulagailua erabiliko du. 2012ko uztailean trukatu rolak."
+              },
+              {
+                "h": "2010eko urtarrilaren 4a  /  Abiapuntu bera"
+              },
+              {
+                "p": "Egin hasierako bost galderak. Irakurri bi titular gutxienez, eta jaso simulagailuan indizeari eta erosteko ahalmenari buruzko iragarpenak."
+              },
+              {
+                "alloc": [
+                  [
+                    "Burtsa-indizea",
+                    "% 30 erosi",
+                    "3.000 €"
+                  ],
+                  [
+                    "Bankuak",
+                    "% 20 erosi",
+                    "2.000 €"
+                  ],
+                  [
+                    "Banco Popular",
+                    "% 10 erosi",
+                    "1.000 €"
+                  ],
+                  [
+                    "Elektrikoak",
+                    "% 20 erosi",
+                    "2.000 €"
+                  ],
+                  [
+                    "Gordailua",
+                    "% 20 bertan utzi",
+                    "2.000 €"
+                  ]
+                ]
+              },
+              {
+                "small": "Aplikatu banaketa bera bikote guztiek. Erosketen zenbatekoek komisioak barne hartzen dituzte. Bankuen saskian ez dago Popular."
+              },
+              {
+                "q": "Zein titularrek eragin du zuen iragarpenean? Zergatik?",
+                "n": 1
+              },
+              {
+                "h": "2011 eta 2012  /  Eragiketarik gabe"
+              },
+              {
+                "p": "Itxi lehen txanda eta irakurri ebazpena. 2011ko eta 2012ko urtarrilean, ez egin eragiketarik: idatzi arrazoi labur bat eta itxi txanda."
+              },
+              {
+                "h": "2012ko uztailaren 24a  /  Erabakia hartu"
+              },
+              {
+                "p": "Txanda berezia da. Jaso hiru datu erabakia berretsi aurretik."
+              },
+              {
+                "data": [
+                  "Zorroaren balioa (€)",
+                  "Indizea 2010etik (%)",
+                  "Bankuen saskia 2010etik (%)"
+                ]
+              },
+              {
+                "q": "Markatu aukera bat. Mantendu gainerako inbertsioak, Popular barne.",
+                "n": 0
+              },
+              {
+                "opts": [
+                  "A. Mantendu bankuen saskia.",
+                  "B. Saldu daukazuen bankuen saskiaren % 50.",
+                  "C. Erosi banku gehiago gordailuko diruaren % 20rekin."
+                ]
+              },
+              {
+                "q": "Zein datuk babesten du zuen erabakia?",
+                "n": 1
+              },
+              {
+                "q": "Zer gertatuz gero aterako litzateke gaizki zuen erabakia?",
+                "n": 1
+              },
+              {
+                "small": "Idatzi arrazoia simulagailuan ere, eta berretsi erabakia."
+              }
+            ]
+          },
+          {
+            "title": "Zer dakigu 2013ko urtarrilean?",
+            "blocks": [
+              {
+                "h": "2013ko urtarrilaren 2a  /  Gelditu 5. txandan"
+              },
+              {
+                "p": "Jaso zuen zorroaren balioa eragiketarik egin aurretik. Alderatu zuen emaitza uztailean beste aukera bat hartu duen bikote batenarekin."
+              },
+              {
+                "p": "Aldaketa kalkulatzeko, kendu uztaileko balioa urtarrilekoari. Erabili uztailean eragiketa berretsi aurretik idatzitako balioa."
+              },
+              {
+                "table": {
+                  "cols": [
+                    "Bikotea",
+                    "Aukera (A/B/C)",
+                    "Uztaila (€)",
+                    "Urtarrila (€)",
+                    "Aldaketa (€)"
+                  ],
+                  "rows": [
+                    "Gure bikotea",
+                    "Beste bikotea"
+                  ]
+                }
+              },
+              {
+                "h": "Eztabaidatu uztaileko erabakiak"
+              },
+              {
+                "q": "1. Uztailean, zer zen arrazoizkoa?",
+                "d": "Zein datuk babesten zuen zuen aukera? Eman beste bikotearen aukera babesten zuen arrazoi bat ere."
+              },
+              {
+                "q": "2. Zerk azal dezake emaitzen arteko aldea?",
+                "d": "Irakurri ebazpena: zer gertatu zen bi egun geroago? Krisiak okerrera egin izan balu, zein aukerak galduko zukeen gutxien?"
+              },
+              {
+                "q": "3. Popular ere banku bat da. Zer gertatu zaio?",
+                "d": "Begiratu Popularren balioa zuen zorroan eta irakurri haren albistea. Bankuen saskiak gora egin du; banku guztiek egin dute gora?"
+              },
+              {
+                "h": "Amaierako esaldia"
+              },
+              {
+                "p": "Uztaileko erabakia mantenduko zenukete? Erantzun esaldi batean, uztailean eskura zenuten datu bat aipatuta."
+              },
+              {
+                "lines": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "route": "saioa-2010-2",
+      "scenario": "2010",
+      "short": "2. saioa",
+      "kicker": "2. saioa · 50 minutu · 2010-2019",
+      "title": "Merke ala arriskutsu? Popularren kasua",
+      "question": "Akzio baten prezioa asko jaitsi denean, merke dago ala arrazoi bat dago?",
+      "lead": "Bikoteek 2013ko urtarrilaren 2ko partidarekin jarraitzen dute. Popularrek zorroan duen balioa urtez urte jasotzen dute, 2017ko ekaineko txanda berezian erabaki bat hartzen dute, eta kalkulatzen dute zenbat galdu zuten bankua desagertu zenean, zorro osoarekin alderatuta.",
+      "sheetNote": "Ikasleen fitxa euskaraz dago, orrialde bikoitzean inprimatzeko: bat bikote bakoitzeko.",
+      "optHead": "2017ko ekaineko aukera",
+      "optLabels": {
+        "A": "A · Popular mantendu",
+        "B": "B · Popular saldu",
+        "C": "C · Popular gehiago erosi"
+      },
+      "plan": {
+        "alloc": [
+          [
+            "indizea",
+            30
+          ],
+          [
+            "bankuak",
+            20
+          ],
+          [
+            "popular",
+            10
+          ],
+          [
+            "elektrikoak",
+            20
+          ]
+        ],
+        "at": 9,
+        "options": {
+          "A": [],
+          "B": [
+            [
+              "popular",
+              "sell",
+              100
+            ]
+          ],
+          "C": [
+            [
+              "popular",
+              "buy",
+              10
+            ]
+          ]
+        },
+        "until": 10
+      },
+      "vars": {
+        "p4": {
+          "av": [
+            "A",
+            4,
+            "popular"
+          ]
+        },
+        "p5": {
+          "av": [
+            "A",
+            5,
+            "popular"
+          ]
+        },
+        "p6": {
+          "av": [
+            "A",
+            6,
+            "popular"
+          ]
+        },
+        "p7": {
+          "av": [
+            "A",
+            7,
+            "popular"
+          ]
+        },
+        "p8": {
+          "av": [
+            "A",
+            8,
+            "popular"
+          ]
+        },
+        "p9": {
+          "av": [
+            "A",
+            9,
+            "popular"
+          ]
+        },
+        "pall": {
+          "chg": [
+            "popular",
+            0,
+            9
+          ],
+          "abs": true
+        },
+        "p89": {
+          "chg": [
+            "popular",
+            8,
+            9
+          ],
+          "abs": true
+        },
+        "t10": {
+          "v": [
+            "A",
+            10
+          ]
+        }
+      },
+      "before": [
+        "Bikote bakoitzak aurreko fitxak eta gailu bera behar ditu: partida gailu horretako nabigatzailean gordetzen da.",
+        "Partida galdu duen bikoteak beste bikote baten datuekin lan egin dezake."
+      ],
+      "steps": [
+        [
+          "0–5",
+          "Berrekin partida 2013ko urtarrilaren 2an, 5. txandan. Bikote bakoitzak uztaileko erabakia, idatzi zuen arriskua eta urtarrileko zorroaren balioa berreskuratzen ditu."
+        ],
+        [
+          "5–9",
+          "Galdetu: «2010ean Popularren 1.000 € jarri zenituzten. Zenbat balio du orain? Zer gertatu beharko litzateke akzio batek zero balio izateko?» Bikote bakoitzak bere hipotesia idazten du."
+        ],
+        [
+          "9–21",
+          "Aurrera egin eragiketarik egin gabe 2013tik 2017ko urtarrilera arte. Txanda bakoitza irekitzean, Popularrek zorroan duen balioa idazten dute fitxako taulan, bankuari buruzko albiste batekin. 2017ko urtarrilean, eztabaidatu sare sozialetako mezu bat: «Popular erosteko unea da, inoiz ez da hain merke egon». Zer erantzungo liokete, taulako datuekin?"
+        ],
+        [
+          "21–29",
+          "2017ko ekainaren 2a, txanda berezia: Popular % 51 jaitsi da hiru astean. Bikote bakoitzak erabakitzen du Popular mantendu (A), Popular osoa saldu (B) edo gordailuko diruaren % 10ekin Popular gehiago erosi (C). Berretsi aurretik, erabakia babesten duen datu bat eta onartzen duen arrisku bat idazten dituzte."
+        ],
+        [
+          "29–35",
+          "Txanda itxi eta 2018ko urtarrilaren 2a irekitzen dute. Ebazpenean irakurtzen dute ekainaren 7an Popular bideraezintzat jo zutela: Santanderrek euro bakarrean erosi zuen, akziodunek dena galdu zuten eta bezeroen gordailuak salbu geratu ziren. Zorroaren balioa idazten dute."
+        ],
+        [
+          "35–44",
+          "Kalkulu-ariketa: Popularrengatik galdutakoa, eurotan eta hasierako 10.000 €-en aldean. Gero, alderatu zorroaren balioa dena Popularren jarri izan balute izango zuketenarekin (0 €)."
+        ],
+        [
+          "44–50",
+          "Itxi saioaren galderarekin: «Akzio baten prezioa asko jaitsi denean, merke dago ala arrazoi bat dago?» Bikote bakoitzak esaldi batean erantzuten du, fitxako zifra batekin. Utzi partida 2018ko urtarrilean."
+        ]
+      ],
+      "debateTitle": "Bateratzeko gakoak",
+      "debate": [
+        [
+          "Popularren bidea.",
+          "Simulagailuaren datuekin, Popularren 1.000 €-ek {p4} balio zuten 2013ko urtarrilean eta {p8} 2017ko urtarrilean. Ekainaren 2an, erabakiaren aurretik, {p9} geratzen ziren: 2010etik {pall} galdua zegoen. Galera gehiena ez zen azken asteetan gertatu, urteetan baizik. Prezio baxua ez zen merkealdi baten seinale: galerak eta kapital-handitzeak islatzen zituen."
+        ],
+        [
+          "Dibertsifikazioa.",
+          "Popular zero izan arren, 2012an bankuak eta 2017an Popular mantendu zituen zorroak {t10} balio zuen 2018ko urtarrilean. Popularrek hasierako kapitalaren % 10 kendu zion; dena Popularren jarri zuenak dena galdu zuen. Hori da dibertsifikazioaren funtzioa: akats bat jasan ahal izatea."
+        ],
+        [
+          "Akziodunak eta gordailuak.",
+          "Ebazpenean akziodunek dena galdu zuten, baina bezeroen gordailuak salbu geratu ziren. Lotu hiztegiko «Akzioa» eta «Epe finkoko gordailua» sarrerekin: bankuaren jabe izatea eta bankuari dirua uztea ez dira arrisku bera."
+        ]
+      ],
+      "collect": "Ekainaren 2an Popular urtarrileko txandan baino {p89} merkeago zegoen, eta hurrengo txandan zero balio zuen. Ebaluatu ea bikoteek erabakia albiste zehatzekin arrazoitzen duten (galerak, kapital-handitzeak, kontuen zuzenketa, bezeroen irteerak) ala prezioarekin bakarrik. B aukerak ia ez zuen ezer gorde: kaltea lehenago egina zegoen.",
+      "refs": [
+        {
+          "title": "Erreferentziako balioak: 2017ko ekaina",
+          "lead": "Simulagailuaren datuekin kalkulatuta, dibidenduak kobratuta, 2012ko uztailean bankuak mantenduta (A) eta 2017ko ekainera arte eragiketarik egin gabe. 2012an B edo C hautatu zuten bikoteen zorroak beste balio batzuk ditu, baina Popularren zatia berdina da.",
+          "cols": [
+            {
+              "l": "Ekainaren 2a",
+              "t": 9
+            },
+            {
+              "l": "2018ko urtarrila",
+              "t": 10
+            },
+            {
+              "l": "Aldaketa",
+              "d": [
+                9,
+                10
+              ]
+            }
+          ],
+          "note": "Popularrek zorroan zuen balioa: {p4} (2013), {p5} (2014), {p6} (2015), {p7} (2016), {p8} (2017ko urtarrila) eta {p9} (2017ko ekainaren 2a). 2018ko urtarrilean, 0 € hiru aukeretan. B aukerak ekaineko balioa gorde zuen, komisioa kenduta; C aukerak gordailutik erositakoa galdu zuen."
+        }
+      ],
+      "sources": [],
+      "sheet": {
+        "brand": "BURTSA LAB / 2010-2019",
+        "url": "btx2-eus.github.io/burtsa-simulagailua/",
+        "pages": [
+          {
+            "title": "Popularren bidea",
+            "blocks": [
+              {
+                "sub": "2. saioa / Binakako lan-fitxa"
+              },
+              {
+                "names": [
+                  "Ezizenak",
+                  "2012ko aukera (A/B/C)"
+                ]
+              },
+              {
+                "h": "2013ko urtarrilaren 2a  /  5. txanda"
+              },
+              {
+                "p": "Jarraitu aurreko partidarekin. Irakurri lehen fitxan uztailean idatzitako arrazoia eta arriskua."
+              },
+              {
+                "q": "2010ean Popularren 1.000 € jarri zenituzten. Zenbat balio du orain? Zer gertatu beharko litzateke akzio batek zero balio izateko?"
+              },
+              {
+                "h": "2013tik 2017ra  /  Eragiketarik gabe"
+              },
+              {
+                "p": "Mantendu zorroa eta itxi txandak, arrazoi labur batekin. Txanda bakoitza irekitzean, idatzi Popularrek zuen zorroan duen balioa eta bankuari buruzko albiste bat."
+              },
+              {
+                "table": {
+                  "cols": [
+                    "Data",
+                    "Popular zorroan (€)",
+                    "Popularri buruzko albistea, laburki"
+                  ],
+                  "rows": [
+                    "2013ko urtarrila",
+                    "2014ko urtarrila",
+                    "2015eko urtarrila",
+                    "2016ko urtarrila",
+                    "2017ko urtarrila"
+                  ]
+                }
+              },
+              {
+                "q": "2017ko urtarrilean, sare sozialetako mezu batek dio: «Popular erosteko unea da, inoiz ez da hain merke egon». Zer erantzungo zenukete? Erabili taulako datu bat."
+              }
+            ]
+          },
+          {
+            "title": "Merke ala arriskutsu?",
+            "blocks": [
+              {
+                "h": "2017ko ekainaren 2a  /  Txanda berezia"
+              },
+              {
+                "p": "Popular % 51 jaitsi da hiru astean. Irakurri albisteak eta jaso bi datu eragiketarik egin aurretik."
+              },
+              {
+                "data": [
+                  "Zorroaren balioa (€)",
+                  "Popular zorroan (€)"
+                ]
+              },
+              {
+                "q": "Markatu aukera bat. Mantendu gainerako inbertsioak.",
+                "n": 0
+              },
+              {
+                "opts": [
+                  "A. Mantendu Popular.",
+                  "B. Saldu Popular osoa.",
+                  "C. Erosi Popular gehiago gordailuko diruaren % 10ekin."
+                ]
+              },
+              {
+                "q": "Zein datuk babesten du zuen erabakia?",
+                "n": 1
+              },
+              {
+                "q": "Zer gertatuz gero aterako litzateke gaizki zuen erabakia?",
+                "n": 1
+              },
+              {
+                "h": "2018ko urtarrilaren 2a  /  Kalkulatu galera"
+              },
+              {
+                "p": "Irakurri ebazpena eta jaso zorroaren balioa. Popularrengatik galdutakoa: 2010ean jarritako 1.000 €, gehi ekainean erosi baduzue."
+              },
+              {
+                "data": [
+                  "Zorroaren balioa (€)",
+                  "Popularrengatik galdutakoa (€)",
+                  "Galera, hasierako 10.000 €-en aldean (%)"
+                ]
+              },
+              {
+                "q": "10.000 €-ak Popularren jarri izan bazenituzte, zenbat izango zenukete? Alderatu zuen zorroarekin.",
+                "n": 1
+              },
+              {
+                "h": "Amaierako esaldia"
+              },
+              {
+                "q": "Akzio baten prezioa asko jaitsi denean, merke dago ala arrazoi bat dago? Erabili fitxako zifra bat."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "route": "saioa-2010-3",
+      "scenario": "2010",
+      "short": "3. saioa",
+      "kicker": "3. saioa · 50 minutu · 2010-2019",
+      "title": "Hamarkadaren txostena",
+      "lead": "Saioa 2018ko urtarrilaren 2an hasten da. Bikoteek azken erabaki bat hartzen dute 2019ko urtarrilean, eta klasearen bigarren erdia txostena interpretatzeko erabiltzen dute: errentagarritasun erreala, jaitsierarik handiena, dibidenduak eta zorro dibertsifikatua.",
+      "sheetNote": "Ikasleen fitxa euskaraz dago, orrialde bikoitzean inprimatzeko: bat bikote bakoitzeko. 0-6 puntuko errubrika barne hartzen du.",
+      "optHead": "2012ko uztaileko aukera",
+      "optLabels": {
+        "A": "A · Bankuak mantendu",
+        "B": "B · Bankuen erdia saldu",
+        "C": "C · Banku gehiago erosi"
+      },
+      "plan": {
+        "alloc": [
+          [
+            "indizea",
+            30
+          ],
+          [
+            "bankuak",
+            20
+          ],
+          [
+            "popular",
+            10
+          ],
+          [
+            "elektrikoak",
+            20
+          ]
+        ],
+        "at": 3,
+        "options": {
+          "A": [],
+          "B": [
+            [
+              "bankuak",
+              "sell",
+              50
+            ]
+          ],
+          "C": [
+            [
+              "bankuak",
+              "buy",
+              20
+            ]
+          ]
+        },
+        "until": "end"
+      },
+      "vars": {
+        "dep": {
+          "bench": [
+            "deposit",
+            "final"
+          ]
+        },
+        "inf": {
+          "bench": [
+            "inflation",
+            "final"
+          ]
+        },
+        "bh": {
+          "bench": [
+            "buyHold",
+            "final"
+          ]
+        },
+        "idxp": {
+          "chg": [
+            "indizea",
+            0,
+            12
+          ]
+        },
+        "idxtr": {
+          "trchg": [
+            "indizea",
+            0,
+            12
+          ]
+        }
+      },
+      "before": [
+        "Bikote bakoitzak aurreko fitxak eta gailu bera behar ditu: partida gailu horretako nabigatzailean gordetzen da.",
+        "Partida galdu duen bikoteak beste bikote baten datuekin lan egin dezake."
+      ],
+      "steps": [
+        [
+          "0–5",
+          "Berrekin partida 11. txandan (2018ko urtarrilaren 2a). Berreskuratu aurreko saioko ondorioa: zenbat kendu zion Popularrek zorroari?"
+        ],
+        [
+          "5–10",
+          "Itxi 2018ko txanda eragiketarik egin gabe, arrazoi labur batekin. Gelditu 2019ko urtarrilaren 2an."
+        ],
+        [
+          "10–19",
+          "Irakurri 2019ko urtarrileko albisteak: Inditex % 23 jaitsi da 2018an, eta inbertitzaile ezagun batek dio «saldu dena». Bikote bakoitzak erabakitzen du zorroa mantendu ala eragiketa bakarra egin. Berretsi aurretik, erabakia babesten duen datu bat eta onartzen duen arrisku bat idazten ditu."
+        ],
+        [
+          "19–24",
+          "Itxi azken txanda eta sakatu «Txostena ikusi». Bilatu azken saldoa, urteko errentagarritasun erreala eta baliorik altuenetik izandako jaitsierarik handiena."
+        ],
+        [
+          "24–33",
+          "Alderatu zuen zorroa «Zorro dibertsifikatua»rekin eta «Indizea erosi eta mantendu» lerroarekin. Gero, alderatu gordailuaren azken saldoa inflazioaren atalasearekin, erosteko ahalmena mantendu zuen jakiteko."
+        ],
+        [
+          "33–43",
+          "«Aztertu berriro zure bi erabaki» atalean, aukeratu 2012ko uztaila eta 2017ko ekaina. Erabaki bakoitzerako, idatzi zer gertatu zen eta erantzun: «Une hartan zenuten informazioa kontuan hartuta, berdin erabakiko zenukete?». Arrazoitu erantzuna txanda hartan eskura zegoen datu batekin."
+        ],
+        [
+          "43–50",
+          "Bikote bakoitzak arrisku-arau bat idazten du hurrengo partidarako, txosteneko zifra bati lotzen dio eta fitxa ematen du."
+        ]
+      ],
+      "debateTitle": "Bateratzeko datuak",
+      "debate": [
+        [
+          "Dibidenduak.",
+          "Hamarkadan IBEX 35aren puntuen aldaketa {idxp} izan zen, baina dibidenduak barne {idxtr}. Horregatik amaitu zuen «Indizea erosi eta mantendu» lerroak {bh}-rekin. Galdetu: burtsa igo ala jaitsi zen hamarkada honetan? Erantzuna zer neurtzen den araberakoa da."
+        ],
+        [
+          "Gordailua.",
+          "Gordailua {dep}-rekin amaitu zen, hasierako erosteko ahalmena mantentzeko behar ziren {inf}-en azpitik: 2014tik aurrera gordailuen interesak % 1etik behera egon ziren. Datu hau berdina da bikote guztientzat (txostenean, «Dena gordailuan» eta «Inflazioa (atalasea)» lerroak)."
+        ]
+      ],
+      "collect": "Fitxa jasotzean, erabili beheko errubrika. Arrazoibidearen irizpidean, begiratu ea erabakiak orduko datu batekin arrazoitzen dituzten eta arrazoia emaitzatik bereizten duten.",
+      "rubric": {
+        "title": "Errubrika laburra · 6 puntu",
+        "cols": [
+          "Irizpidea",
+          "0 puntu",
+          "1 puntu",
+          "2 puntu"
+        ],
+        "rows": [
+          [
+            "Errentagarritasuna eta arriskua",
+            "Datuak falta dira edo nahasi ditu.",
+            "Adierazle bat zuzen alderatu du.",
+            "Urteko errentagarritasun erreala eta jaitsierarik handiena zuzen alderatu ditu."
+          ],
+          [
+            "Erosteko ahalmena",
+            "Saldoa eta erosteko ahalmena nahasi ditu edo ez du azaldu.",
+            "Inflazioaren atalasea identifikatu du.",
+            "Gordailua atalasearekin alderatu du eta ondorioa azaldu du."
+          ],
+          [
+            "Erabakien arrazoibidea",
+            "Emaitzaren arabera soilik epaitu ditu edo ez ditu azaldu.",
+            "Erabaki bat orduko datu batekin arrazoitu du.",
+            "Bi erabakiak orduko datuekin arrazoitu ditu eta arrazoia emaitzatik bereizi du."
+          ]
+        ]
+      },
+      "refs": [
+        {
+          "title": "Erreferentziako balioak: zuen zorroa eta zorro dibertsifikatua",
+          "lead": "Simulagailuaren datuekin kalkulatuta, dibidenduak kobratuta, 2012ko uztailaren ondoren eragiketarik egin gabe (2017ko ekainean eta 2019ko urtarrilean ere ez). Beste eragiketa batzuk egin dituzten bikoteen zifrak desberdinak izango dira.",
+          "cols": [
+            {
+              "l": "Azken balioa",
+              "r": "final"
+            },
+            {
+              "l": "Erreala/urte",
+              "r": "realAnnual"
+            },
+            {
+              "l": "Jaitsiera max.",
+              "r": "drawdown"
+            },
+            {
+              "l": "Dibertsif.: azken balioa",
+              "dv": "final"
+            },
+            {
+              "l": "Dibertsif.: erreala/urte",
+              "dv": "realAnnual"
+            },
+            {
+              "l": "Dibertsif.: jaitsiera max.",
+              "dv": "drawdown"
+            }
+          ],
+          "note": "Dibertsif.: zorro dibertsifikatua. Erreala/urte: urteko errentagarritasun erreala. Jaitsiera max.: baliorik altuenetik izandako jaitsierarik handiena. Gordailua: {dep}. Inflazioaren atalasea: {inf}."
+        }
+      ],
+      "sources": [],
+      "sheet": {
+        "brand": "BURTSA LAB / 2010-2019",
+        "url": "btx2-eus.github.io/burtsa-simulagailua/",
+        "pages": [
+          {
+            "title": "Zer dio hamarkadaren txostenak?",
+            "blocks": [
+              {
+                "sub": "3. saioa / Binakako lan-fitxa"
+              },
+              {
+                "names": [
+                  "Ezizenak",
+                  "Taldea"
+                ]
+              },
+              {
+                "h": "2018ko urtarrilaren 2a  /  11. txanda"
+              },
+              {
+                "p": "Jarraitu aurreko partidarekin. Mantendu zorroa 2018ko txandan, idatzi arrazoia eta gelditu 2019ko urtarrilean."
+              },
+              {
+                "h": "2019ko urtarrilaren 2a  /  Azken erabakia"
+              },
+              {
+                "p": "Irakurri Inditexi buruzko albistea eta «saldu dena» dioen mezua. Gero, mantendu zorroa edo egin eragiketa bakarra."
+              },
+              {
+                "checks": [
+                  "Mantendu",
+                  "Saldu",
+                  "Erosi"
+                ]
+              },
+              {
+                "fields": [
+                  "Aktiboa eta ehunekoa, eragiketarik egin baduzue"
+                ]
+              },
+              {
+                "q": "Zein datuk babesten du zuen erabakia?",
+                "n": 1
+              },
+              {
+                "q": "Zer gertatuz gero aterako litzateke gaizki zuen erabakia?",
+                "n": 1
+              },
+              {
+                "small": "Idatzi arrazoia simulagailuan, berretsi erabakia eta ireki azken txostena."
+              },
+              {
+                "h": "Bi zorro alderatu"
+              },
+              {
+                "p": "Bilatu «Eta dirua banatu izan bazenu?» atala. Jaso bi zorroen emaitzak."
+              },
+              {
+                "table": {
+                  "cols": [
+                    "Zorroa",
+                    "Azken balioa (€)",
+                    "Urteko errentagarritasun erreala (%)",
+                    "Jaitsierarik handiena (%)"
+                  ],
+                  "rows": [
+                    "Zuen zorroa",
+                    "Zorro dibertsifikatua"
+                  ]
+                }
+              },
+              {
+                "small": "Zorro dibertsifikatuak zuen zorroaren burtsako pisu bera du txanda bakoitzean. Burtsan jarritako dirua berdin banatzen da aktiboen artean, eta komisioak ez dira kontuan hartzen."
+              },
+              {
+                "q": "Zein zorro izan da errentagarriagoa? Zeinek izan du jaitsierarik handiena? Erabili txosteneko ehunekoak."
+              },
+              {
+                "q": "Gordailuak erosteko ahalmena mantendu al du?",
+                "n": 0
+              },
+              {
+                "fields": [
+                  "Azken balioa (€)",
+                  "Inflazioaren atalasea (€)"
+                ]
+              },
+              {
+                "fields": [
+                  "Ondorioa"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Bi erabaki, bi une",
+            "blocks": [
+              {
+                "p": "Txostenean, ireki «Aztertu berriro zure bi erabaki». Hautatu 2012ko uztaila eta 2017ko ekaina. Bete hausnarketa simulagailuan ere."
+              },
+              {
+                "h": "2012ko uztaila"
+              },
+              {
+                "fields": [
+                  "Erabakia eta hurrengo aldiko emaitza"
+                ]
+              },
+              {
+                "q": "Une hartan zenuten informazioa kontuan hartuta, berdin erabakiko zenukete? Aipatu garai hartako datu bat."
+              },
+              {
+                "h": "2017ko ekaina"
+              },
+              {
+                "fields": [
+                  "Erabakia eta hurrengo aldiko emaitza"
+                ]
+              },
+              {
+                "q": "Une hartan zenuten informazioa kontuan hartuta, berdin erabakiko zenukete? Aipatu garai hartako datu bat."
+              },
+              {
+                "h": "Dibidenduak"
+              },
+              {
+                "q": "IBEX 35aren puntuak jaitsi egin ziren hamarkadan. Nola amaitu zuen «Indizea erosi eta mantendu» lerroak 10.000 € baino gehiagorekin?",
+                "n": 1
+              },
+              {
+                "h": "Hurrengo partidarako araua"
+              },
+              {
+                "p": "Zer arau jarriko zeniokete zeuen buruari arriskua kudeatzeko? Lotu araua txosteneko datu bati."
+              },
+              {
+                "lines": 2
+              },
+              {
+                "h": "Errubrika laburra"
+              },
+              {
+                "small": "Markatu maila bat irizpide bakoitzeko."
+              },
+              {
+                "rubric": {
+                  "cols": [
+                    "Irizpidea",
+                    "0 puntu",
+                    "1 puntu",
+                    "2 puntu"
+                  ],
+                  "rows": [
+                    [
+                      "Errentagarritasuna eta arriskua",
+                      "Datuak falta dira edo nahasi ditu.",
+                      "Adierazle bat zuzen alderatu du.",
+                      "Urteko errentagarritasun erreala eta jaitsierarik handiena zuzen alderatu ditu."
+                    ],
+                    [
+                      "Erosteko ahalmena",
+                      "Saldoa eta erosteko ahalmena nahasi ditu edo ez du azaldu.",
+                      "Inflazioaren atalasea identifikatu du.",
+                      "Gordailua atalasearekin alderatu du eta ondorioa azaldu du."
+                    ],
+                    [
+                      "Erabakien arrazoibidea",
+                      "Emaitzaren arabera soilik epaitu ditu edo ez ditu azaldu.",
+                      "Erabaki bat orduko datu batekin arrazoitu du.",
+                      "Bi erabakiak orduko datuekin arrazoitu ditu eta arrazoia emaitzatik bereizi du."
+                    ]
+                  ]
+                }
+              },
+              {
+                "total": [
+                  "Guztira",
+                  "/ 6"
+                ]
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

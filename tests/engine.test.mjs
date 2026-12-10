@@ -119,6 +119,8 @@ test('euskarazko datak eta ehunekoak', () => {
   assert.equal(E.formatDate('1990-01-02', 'month', months), '1990eko urtarrila');
   assert.equal(E.formatPct(0.2, 0), '% 20');
   assert.equal(E.formatPct(-0.043, 1, true), '−% 4,3');
+  assert.equal(E.formatPct(-0.0001, 1, true), '% 0,0');
+  assert.equal(E.formatPct(-0.0004, 0), '% 0');
   assert.equal(E.formatNumber(1234567), '1.234.567');
 });
 

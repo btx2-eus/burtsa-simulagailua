@@ -479,7 +479,9 @@
     const v = ratio * 100;
     const d = decimals == null ? 1 : decimals;
     const body = formatNumber(Math.abs(v), d);
-    const sign = signed ? (v > 0.0000001 ? '+' : v < -0.0000001 ? '−' : '') : (v < 0 ? '−' : '');
+    // Zerora biribiltzen den balioak ez du zeinurik: «% 0,0», ez «−% 0,0».
+    const zero = +Math.abs(v).toFixed(d) === 0;
+    const sign = zero ? '' : signed ? (v > 0 ? '+' : '−') : (v < 0 ? '−' : '');
     return `${sign}% ${body}`;
   }
 
