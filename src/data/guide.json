@@ -497,5 +497,181 @@
         ]
       }
     }
+  },
+  "lesson2020": {
+    "scenario": "2020",
+    "kicker": "1. saioa · 50 minutu · 2020-2025",
+    "title": "Saldu, mantendu ala erosi?",
+    "question": "Nola jakin dezakegu erabaki bat arrazoizkoa izan zen, emaitza oraindik ezagutzen ez dugunean?",
+    "lead": "Bikote guztiek zorro berarekin hasten dira. Martxoan, turismoari buruz erabaki desberdinak hartzen dituzte; azaroaren 6ra iristean, gertatutakoa alderatzen dute eta erabaki aurretik idatzitakoa berriro irakurtzen dute.",
+    "sheetNote": "Ikasleen fitxa euskaraz dago, orrialde bikoitzean inprimatzeko: bat bikote bakoitzeko.",
+    "plan": {
+      "alloc": [
+        [
+          "indizea",
+          40
+        ],
+        [
+          "turismoa",
+          30
+        ]
+      ],
+      "options": {
+        "A": [],
+        "B": [
+          [
+            "turismoa",
+            "sell",
+            50
+          ]
+        ],
+        "C": [
+          [
+            "turismoa",
+            "buy",
+            20
+          ]
+        ]
+      }
+    },
+    "before": [
+      "Gailu bat bikote bakoitzeko. Simulagailuan, aukeratu 2020-2025, «Erraza» maila eta «Bakarka, librea» modua.",
+      "«Aukera aurreratuak» atalean, aktibatu «Hasierako eszena», «Lehen txanda gidatua» eta «Arrazoia derrigorrezkoa». Utzi desaktibatuta «Kontu atzera txanda berezietan» eta «Dibidenduak berrinbertitu».",
+      "Bikote bakoitzean, batek berriak irakurtzen ditu eta besteak simulagailua erabiltzen du. Martxoan rolak trukatzen dituzte."
+    ],
+    "steps": [
+      [
+        "0–4",
+        "Planteatu saioaren galdera. Aurkeztu abiapuntuko hiru aukerak: indizea, turismo-saskia eta gordailua."
+      ],
+      [
+        "4–10",
+        "Bikoteek «Burtsa bost minututan» ataleko bost galderei erantzuten diete. Amaitzean, galdetu: inbertitzaile batek akzio bat beste bati saltzen dionean, nork jasotzen du dirua?"
+      ],
+      [
+        "10–18",
+        "Urtarrilaren 2a. Bi titular gutxienez irakurtzen dituzte eta iragarpenak jasotzen dituzte. Bikote guztiek 10.000 €-ak berdin banatzen dituzte: % 40 indizean, % 30 turismoan eta % 30 gordailuan."
+      ],
+      [
+        "18–24",
+        "Lehen txanda ixten dute. Banaketa horrekin, zorroa {mar}-rekin iristen da martxora. Urtarriletik, indizea {idx} jaitsi da eta turismoa {tur}. Eskatu azaltzeko zorroaren zein zati jaitsi den gehien eta zergatik leundu duen galera eskudiruak."
+      ],
+      [
+        "24–33",
+        "Martxoaren 16a. Bikote bakoitzak erabakitzen du turismo-saskia mantendu (A), bere posizioaren erdia saldu (B) edo gordailuko diruaren % 20rekin gehiago erosi (C). Berretsi aurretik, erabakia babesten duen datu bat eta onartzen duen arrisku bat idazten dituzte. Saiatu gutxienez bi aukera ordezkatuta egon daitezen."
+      ],
+      [
+        "33–39",
+        "Azaroaren 6a. Hirugarren txanda irekitzean gelditzen dira, eragiketarik egin aurretik. Zorroaren balioa idazten dute eta martxoan beste aukera bat hautatu zuen bikote batenarekin alderatzen dute."
+      ],
+      [
+        "39–47",
+        "Eztabaida, beheko galderekin. Eskatu lehenik martxoan zuten datua, eta gero azaroan ikusi duten emaitza."
+      ],
+      [
+        "47–50",
+        "Bikote bakoitzak irteera-esaldi bat idazten du: erabakia errepikatuko luketen, eta martxoan eskura zegoen zein datutan oinarritzen diren."
+      ]
+    ],
+    "debate": [
+      [
+        "Martxoan, zein datuk babesten zuen zuen erabakia?",
+        "Eskatu bikote bakoitzari beste bikotearen aukerarentzat ere arrazoi defendagarri bat aurkitzeko."
+      ],
+      [
+        "Zerk azal dezake emaitzen arteko aldea?",
+        "Turismo-saskiak azaroa baino lehen gora egin izan balu, zein aukeraren alde egingo zukeen? Zer arrisku hartzen zuen aukera hori hautatu zuen bikoteak?"
+      ],
+      [
+        "Zer dakigu txertoaz azaroaren 6an? Zer dago baieztatzeko?",
+        "Irakurri Pfizerri buruzko titularra eta galdetu zein datu berrik aldaraziko liekeen iritzia. Saioa egun hartan eskura zegoen informazioarekin amaitzen da."
+      ]
+    ],
+    "collect": "Fitxa jasotzean, begiratu hiru gauzari: datu zehatz bat aipatzen duten, zer atera zitekeen gaizki azaltzen duten, eta martxoko arrazoiketa azaroko emaitzatik bereizten duten. Bi bikotek erabaki desberdinak har ditzakete eta biak zorroztasunez justifikatu.",
+    "refTitle": "Erreferentziako balioak",
+    "refLead": "Simulagailuaren datuekin kalkulatuta, dibidenduak kobratuta. Ez erakutsi eztabaida amaitu arte: emaitza ez da ebaluatzen. Hamarren batzuk alda daitezke ehunekoak zehatz sartzen ez badira.",
+    "refNote": "Martxotik azarora, indizearen aldaketa {idx2} izan zen eta turismo-saskiarena {tur2}: turismo-saski gutxien zuen aukerak (B) lortu zuen igoera handiena, eta gehien zuenak (C) txikiena. Turismoak gora egin izan balu, ordena alderantzizkoa izango zen.",
+    "sheet": {
+      "brand": "BURTSA LAB / 2020-2025",
+      "url": "btx2-eus.github.io/burtsa-simulagailua/",
+      "p1": {
+        "title": "Saldu, mantendu ala erosi?",
+        "sub": "Binakako lan-fitxa",
+        "names": "Ezizenak",
+        "group": "Taldea",
+        "roles": "Batek berriak irakurri eta datuak aukeratuko ditu. Besteak simulagailua erabiliko du. Martxoan trukatu rolak.",
+        "jan": "Urtarrilaren 2a  /  Abiapuntu bera",
+        "janText": "Egin hasierako bost galderak. Irakurri bi titular gutxienez, eta jaso simulagailuan indizeari eta erosteko ahalmenari buruzko iragarpenak.",
+        "alloc": [
+          [
+            "Burtsa-indizea",
+            "% 40 erosi",
+            "4.000 €"
+          ],
+          [
+            "Turismoa eta bidaiak",
+            "% 30 erosi",
+            "3.000 €"
+          ],
+          [
+            "Gordailua",
+            "% 30 bertan utzi",
+            "3.000 €"
+          ]
+        ],
+        "allocNote": "Aplikatu banaketa bera bikote guztiek. Erosketen zenbatekoek komisioak barne hartzen dituzte.",
+        "janQ": "Zein titularrek eragin du zuen iragarpenean? Zergatik?",
+        "mar": "Martxoaren 16a  /  Erabakia hartu",
+        "marText": "Itxi urtarrileko txanda eta azaldu emaitza zuen hitzekin. Martxoko txandan, jaso hiru datu erabakia berretsi aurretik.",
+        "marData": [
+          "Zorroaren balioa (€)",
+          "Indizea urtarriletik (%)",
+          "Turismo-saskia urtarriletik (%)"
+        ],
+        "marChoose": "Markatu aukera bat. Mantendu indizeko posizioa.",
+        "marOpts": [
+          "A. Mantendu turismo-saskia.",
+          "B. Saldu daukazuen turismo-saskiaren % 50.",
+          "C. Erosi turismo-saski gehiago gordailuko diruaren % 20rekin."
+        ],
+        "marQ1": "Zein datuk babesten du zuen erabakia?",
+        "marQ2": "Zer gertatuz gero aterako litzateke gaizki zuen erabakia?",
+        "marEnd": "Idatzi arrazoia simulagailuan ere, eta berretsi erabakia."
+      },
+      "p2": {
+        "title": "Zer dakigu azaroan?",
+        "nov": "Azaroaren 6a  /  Gelditu 3. txandan",
+        "novText": "Jaso zuen zorroaren balioa azaroko eragiketak egin aurretik. Alderatu zuen emaitza martxoan beste aukera bat hartu duen bikote batenarekin.",
+        "novCalc": "Aldaketa kalkulatzeko, kendu martxoko balioa azarokoari. Erabili martxoan eragiketa berretsi aurretik idatzitako balioa.",
+        "cols": [
+          "Bikotea",
+          "Aukera (A/B/C)",
+          "Martxoa (€)",
+          "Azaroa (€)",
+          "Aldaketa (€)"
+        ],
+        "rows": [
+          "Gure bikotea",
+          "Beste bikotea"
+        ],
+        "debate": "Eztabaidatu martxoko erabakiak",
+        "qs": [
+          [
+            "1. Martxoan, zer zen arrazoizkoa?",
+            "Zein datuk babesten zuen zuen aukera? Eman beste bikotearen aukera babesten zuen arrazoi bat ere."
+          ],
+          [
+            "2. Zerk azal dezake emaitzen arteko aldea?",
+            "Azarora arte turismo-saskiak gora egin izan balu, zein aukerak irabaziko zukeen gehien? Zer arrisku hartu zuen aukera hori hautatu zuenak?"
+          ],
+          [
+            "3. Zer dakigu txertoaz azaroaren 6an?",
+            "Irakurri Pfizerri buruzko berria. Zer dago baieztatuta eta zer dago baieztatzeko? Zein datuk eragingo lizueke martxoko erabakia berrikustea?"
+          ]
+        ],
+        "exit": "Amaierako esaldia",
+        "exitText": "Martxoko erabakia mantenduko zenukete? Erantzun esaldi batean, martxoan eskura zenuten datu bat aipatuta."
+      }
+    }
   }
 }

@@ -187,7 +187,7 @@
     if (h) return { glosarioa: 'hiztegia' }[h] || h;
     return !G || atHome || G.view === 'hasiera' ? 'hasiera' : 'simulazioa';
   }
-  const TEACHER_ROUTES = ['irakaslea', 'gida', 'nola-egin-dugu'];
+  const TEACHER_ROUTES = ['irakaslea', 'gida', 'saioa-2020', 'nola-egin-dugu'];
   function shell(inner, opts) {
     opts = opts || {};
     const r = route();
@@ -221,7 +221,7 @@
   function teacherBar(r) {
     const cur = (k) => (r === k ? ' aria-current="page"' : '');
     return `<div class="tzone-bar"><div class="in"><strong>${esc(t('nav.teacher'))}</strong>
-      <nav aria-label="${esc(t('nav.teacher'))}"><a href="#irakaslea"${cur('irakaslea')}>${esc(t('teach.nav.panel'))}</a><a href="#gida"${cur('gida')}>${esc(t('nav.guide'))}</a><a href="#nola-egin-dugu"${cur('nola-egin-dugu')}>${esc(t('nav.how'))}</a></nav>
+      <nav aria-label="${esc(t('nav.teacher'))}"><a href="#irakaslea"${cur('irakaslea')}>${esc(t('teach.nav.panel'))}</a><a href="#gida"${cur('gida')}>${esc(t('nav.guide'))}</a><a href="#saioa-2020"${cur('saioa-2020')}>${esc(t('nav.lesson'))}</a><a href="#nola-egin-dugu"${cur('nola-egin-dugu')}>${esc(t('nav.how'))}</a></nav>
       <span class="local">${esc(t('teach.local'))}</span></div></div>`;
   }
 
@@ -265,12 +265,14 @@
     const r = route();
     document.body.classList.toggle('proj', G?.state?.mode === 'proiektorea' && r === 'simulazioa');
     document.body.classList.toggle('tzone', TEACHER_ROUTES.includes(r));
+    document.body.classList.remove('print-sheet', 'print-guide');
     let html;
     if (r === 'irakaslea') html = renderTeacher();
     else if (r === 'hiztegia') html = renderGlossary();
     else if (r === 'laguntza') html = renderHelp();
     else if (r === 'nola-egin-dugu') html = renderHow();
     else if (r === 'gida') html = renderGuide();
+    else if (r === 'saioa-2020') html = renderLesson();
     else if (r === 'hasiera') html = renderHome();
     else html = { eszena: renderScene, sarrera: renderIntro, blokeoa: renderLock, txanda: renderTurn, ebazpena: renderResolution, txostena: renderReport }[G.view]();
     app.innerHTML = html;
@@ -1341,6 +1343,7 @@
       <h2>${esc(t('guide.before'))}</h2>
       <ul class="beh">${G0.before.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
       <h2>${esc(t('guide.sessions'))}</h2>
+      <p class="lesson-link no-print"><a class="btn" href="#saioa-2020">${esc(t('guide.lesson.link'))} →</a></p>
       <div class="sessions">${G0.sessions.map((x) => `<div class="session"><h3>${esc(x.title)} <small class="muted">${esc(x.time)}</small></h3><ol>${x.steps.map((y) => `<li>${esc(y)}</li>`).join('')}</ol></div>`).join('')}</div>
       <h2>${esc(t('guide.moments'))}</h2>
       <p class="note">${esc(t('guide.moments.lead'))}</p>
@@ -1355,6 +1358,101 @@
       <h2>${esc(t('guide.practical'))}</h2>
       <ul class="beh">${G0.practical.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     </section>`, { sub: t('nav.guide') });
+  }
+
+  // ---------- Saio zehatza: 2020-2025, lehen saioa (irakaslearen gida eta ikasleen fitxa) ----------
+  // «% 40»: ehuneko ikurra eta zenbakia lerro berean (zuriune zatiezina).
+  const nb = (str) => String(str).replace(/% (?=[\d−+-])/g, '%\u00a0');
+  const fill = (str, v) => nb(String(str).replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m)));
+  /** Saioaren erreferentziako balioak, motorrarekin kalkulatuta (datuak aldatzen badira, zenbakiak ere bai). */
+  function lessonRef(L, sc) {
+    const data = dataFor(sc);
+    const run = (opt) => {
+      let s = E.newGame(sc, data, { reinvest: false });
+      s = E.applyDecisions(s, sc, data, L.plan.alloc.map(([asset, p]) => ({ asset, side: 'buy', pct: p })), '');
+      s = E.closeTurn(s, sc, data);
+      const mar = s.history[s.history.length - 1].total;
+      s = E.applyDecisions(s, sc, data, (L.plan.options[opt] || []).map(([asset, side, p]) => ({ asset, side, pct: p })), '');
+      s = E.closeTurn(s, sc, data);
+      return { mar, nov: s.history[s.history.length - 1].total };
+    };
+    const opts = Object.keys(L.plan.options).map((k) => Object.assign({ k }, run(k)));
+    const P = data.price;
+    const ch = (a, i, j) => P[a][j] / P[a][i] - 1;
+    return { opts, mar: opts[0].mar, idx: ch('indizea', 0, 1), tur: ch('turismoa', 0, 1), idx2: ch('indizea', 1, 2), tur2: ch('turismoa', 1, 2) };
+  }
+  function sheetHTML(S) {
+    const lines = (n) => `<div class="sh-lines" aria-hidden="true">${'<i></i>'.repeat(n)}</div>`;
+    const foot = (n) => `<footer class="sh-foot"><span>${esc(S.url)}</span><b>${n} / 2</b></footer>`;
+    const a = S.p1, b = S.p2;
+    return `<article class="sheet-page">
+        <p class="sh-brand">${esc(S.brand)}</p><h3 class="sh-title">${esc(a.title)}</h3>
+        <p class="sh-sub">${esc(a.sub)}</p>
+        <div class="sh-names"><span>${esc(a.names)}</span><i></i><span>${esc(a.group)}</span><i></i></div>
+        <p>${esc(a.roles)}</p>
+        <h4>${esc(a.jan)}</h4><p>${esc(a.janText)}</p>
+        <div class="sh-alloc">${a.alloc.map(([n, w, v]) => `<div><b>${esc(n)}</b><span>${esc(nb(w))}</span><strong>${esc(v)}</strong></div>`).join('')}</div>
+        <p class="sh-small">${esc(a.allocNote)}</p>
+        <p class="sh-q">${esc(a.janQ)}</p>${lines(2)}
+        <h4>${esc(a.mar)}</h4><p>${esc(a.marText)}</p>
+        <div class="sh-data">${a.marData.map((x) => `<div><b>${esc(x)}</b><i></i></div>`).join('')}</div>
+        <p class="sh-q">${esc(a.marChoose)}</p>
+        <ul class="sh-opts">${a.marOpts.map((x) => `<li><span class="sh-box" aria-hidden="true"></span>${esc(nb(x))}</li>`).join('')}</ul>
+        <p class="sh-q">${esc(a.marQ1)}</p>${lines(2)}
+        <p class="sh-q">${esc(a.marQ2)}</p>${lines(2)}
+        <p class="sh-small">${esc(a.marEnd)}</p>
+        ${foot(1)}
+      </article>
+      <article class="sheet-page">
+        <p class="sh-brand">${esc(S.brand)}</p><h3 class="sh-title">${esc(b.title)}</h3>
+        <h4>${esc(b.nov)}</h4><p>${esc(b.novText)}</p><p>${esc(b.novCalc)}</p>
+        <table class="sh-table"><thead><tr>${b.cols.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead>
+          <tbody>${b.rows.map((r) => `<tr><th scope="row">${esc(r)}</th>${'<td></td>'.repeat(b.cols.length - 1)}</tr>`).join('')}</tbody></table>
+        <h4>${esc(b.debate)}</h4>
+        ${b.qs.map(([q, d]) => `<p class="sh-q">${esc(q)}</p><p>${esc(d)}</p>${lines(2)}`).join('')}
+        <h4>${esc(b.exit)}</h4><p>${esc(b.exitText)}</p>${lines(2)}
+        ${foot(2)}
+      </article>`;
+  }
+  function renderLesson() {
+    const L = D.guide.lesson2020;
+    const sc = scenario(L.scenario);
+    const R = lessonRef(L, sc);
+    const m = (v) => money(v, sc.turns[2].date, sc);
+    const v = { mar: m(R.mar), idx: pctU(-R.idx), tur: pctU(-R.tur), idx2: pct(R.idx2), tur2: pct(R.tur2) };
+    const ref = `<div class="scroll"><table class="ref-t"><thead><tr><th scope="col">${esc(t('lesson.ref.opt'))}</th><th scope="col" class="num">${esc(t('lesson.ref.mar'))}</th><th scope="col" class="num">${esc(t('lesson.ref.nov'))}</th><th scope="col" class="num">${esc(t('lesson.ref.diff'))}</th></tr></thead><tbody>
+      ${R.opts.map((o) => `<tr><th scope="row">${esc(t('lesson.opt.' + o.k))}</th><td class="num">${esc(m(o.mar))}</td><td class="num">${esc(m(o.nov))}</td><td class="num ${sgnCls(o.nov - o.mar)}">${esc((o.nov > o.mar ? '+' : '') + m(o.nov - o.mar))}</td></tr>`).join('')}
+      </tbody></table></div>`;
+    return shell(`<section class="band doc guide-doc lesson">
+      <div class="no-print row">
+        <a class="btn" href="#gida">${esc(t('nav.guide'))}</a>
+        <button class="btn primary" data-act="print-part" data-part="sheet">${esc(t('lesson.print.sheet'))}</button>
+        <button class="btn" data-act="print-part" data-part="guide">${esc(t('lesson.print.guide'))}</button></div>
+      <div class="lesson-guide">
+        <p class="kicker">${esc(L.kicker)}</p>
+        <h1>${esc(L.title)}</h1>
+        <p class="lesson-q"><span>${esc(t('lesson.question'))}</span> ${esc(L.question)}</p>
+        <p class="lead">${esc(L.lead)}</p>
+        <p class="note">${esc(L.sheetNote)}</p>
+        <h2>${esc(t('guide.before'))}</h2>
+        <ul class="beh">${L.before.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+        <h2>${esc(t('lesson.plan'))}</h2>
+        <div class="scroll"><table class="stack moments lesson-steps"><thead><tr><th scope="col">${esc(t('lesson.min'))}</th><th scope="col">${esc(t('lesson.do'))}</th></tr></thead>
+          <tbody>${L.steps.map(([mn, x]) => `<tr><td class="m-date">${esc(mn)}</td><td>${esc(fill(x, v))}</td></tr>`).join('')}</tbody></table></div>
+        <h2>${esc(t('lesson.debate'))}</h2>
+        <ol class="lesson-debate">${L.debate.map(([q, d]) => `<li><strong>${esc(q)}</strong> ${esc(d)}</li>`).join('')}</ol>
+        <p class="principle-s">${esc(L.collect)}</p>
+        <div class="ref-block"><h2>${esc(L.refTitle)}</h2>
+        <p class="note">${esc(L.refLead)}</p>
+        ${ref}
+        <p class="note">${esc(fill(L.refNote, v))}</p></div>
+      </div>
+      <div class="sheet">
+        <h2 class="no-print">${esc(t('lesson.sheet'))}</h2>
+        <p class="note no-print">${esc(t('lesson.sheet.lead'))}</p>
+        ${sheetHTML(L.sheet)}
+      </div>
+    </section>`, { sub: t('nav.lesson') });
   }
 
   function simulateClass(sc, count) {
@@ -1590,6 +1688,14 @@
       catch { document.getElementById('export-text').select(); msg.textContent = t('export.copyManual'); }
     },
     print() { try { window.print(); } catch { /* */ } },
+    // Saioaren orria: gida edo ikasleen fitxa bakarrik inprimatu.
+    'print-part'(el) {
+      const cls = 'print-' + el.dataset.part;
+      document.body.classList.remove('print-sheet', 'print-guide');
+      document.body.classList.add(cls);
+      window.addEventListener('afterprint', () => document.body.classList.remove(cls), { once: true });
+      try { window.print(); } catch { document.body.classList.remove(cls); }
+    },
     // Partida berria: amaitutako partida ez da ezabatzen; hasierako pantailan, berria hasteak baieztapena eskatzen du.
     new() { homeSel = null; goHome(); },
     'add-examples'() {
