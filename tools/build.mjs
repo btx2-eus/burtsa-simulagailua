@@ -28,8 +28,15 @@ const errors = E.validate({ scenarios: catalog.scenarios, assets: catalog.assets
 for (const L of guide.lessons || []) {
   const sc = catalog.scenarios.find((x) => x.id === L.scenario);
   if (!sc || (L.plan.until !== 'end' && sc.turns.length <= L.plan.until)) { errors.push(`guide.json: ${L.route} eszenatokia (${L.scenario}) ez dago edo txanda gutxiegi ditu`); continue; }
-  for (const [a] of [...L.plan.alloc, ...Object.values(L.plan.options).flat()]) if (!sc.assets.includes(a)) errors.push(`guide.json: ${L.route} ${a} aktiboa ez dago`);
-  for (const R of L.refs || []) for (const c of R.cols) for (const i of [c.t, ...(c.d || []), c.m?.[0], c.dm?.[0], c.dm?.[1]]) if (i != null && L.plan.until !== 'end' && i > L.plan.until) errors.push(`guide.json: ${L.route} ${i}. txanda ez da kalkulatzen`);
+  for (const [a] of [...L.plan.alloc, ...Object.values(L.plan.options).flat(), ...Object.values(L.plan.fixed || {}).flat()]) if (!sc.assets.includes(a)) errors.push(`guide.json: ${L.route} ${a} aktiboa ez dago`);
+  const lastT = L.plan.until === 'end' ? sc.turns.length - 1 : L.plan.until;
+  if ((L.plan.at ?? 1) >= lastT) errors.push(`guide.json: ${L.route} aukeraren txanda (${L.plan.at ?? 1}) planaren barruan egon behar da`);
+  for (const R of L.refs || []) for (const c of R.cols) for (const i of [c.t, ...(c.d || []), c.m?.[0], c.dm?.[0], c.dm?.[1], c.a?.[1]]) if (i != null && i > lastT) errors.push(`guide.json: ${L.route} ${i}. txanda ez da kalkulatzen`);
+  for (const c of (L.refs || []).flatMap((R) => R.cols)) if (c.a && !sc.assets.includes(c.a[0])) errors.push(`guide.json: ${L.route} ${c.a[0]} aktiboa ez dago`);
+  for (const [k, d] of Object.entries(L.vars || {})) {
+    const tt = d.v ? [d.v[1]] : d.av ? [d.av[1]] : (d.chg || d.trchg || d.cpi || []).filter((x) => typeof x === 'number');
+    if (tt.some((i) => i > sc.turns.length - 1 || ((d.v || d.av) && i > lastT))) errors.push(`guide.json: ${L.route} {${k}} aldagaiaren txanda`);
+  }
 }
 for (const [sid, ex] of Object.entries(guide.examples)) {
   const sc = catalog.scenarios.find((x) => x.id === sid);
@@ -56,9 +63,15 @@ if (errors.length) {
 // Inter (OFL 1.1), latindar azpimultzoa, lineaz kanpo erabiltzeko txertatuta.
 const fontFace = `@font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap; src: url(data:font/woff2;base64,${readFileSync(join(root, 'src/fonts/inter-latin.woff2')).toString('base64')}) format("woff2"); }`;
 const logo = 'data:image/png;base64,' + readFileSync(join(root, 'src/img/lasalle-donostia.png')).toString('base64');
+// Fabikonoa: SVG nabigatzaile berrientzat, PNG (180 px) Safarirentzat, eta ertz zuzeneko PNG iPhoneko hasierako pantailarentzat.
+const favSvg = 'data:image/svg+xml,' + encodeURIComponent(src('img/favicon.svg').trim());
+const favPng = 'data:image/png;base64,' + readFileSync(join(root, 'src/img/favicon-180.png')).toString('base64');
+const favApple = 'data:image/png;base64,' + readFileSync(join(root, 'src/img/apple-touch-icon.png')).toString('base64');
+const favicon = `<link rel="icon" type="image/svg+xml" href="${favSvg}">\n<link rel="icon" type="image/png" sizes="180x180" href="${favPng}">\n<link rel="apple-touch-icon" href="${favApple}">`;
 const data = { catalog, series, macro, news, sources, glossary, eu, guide, logo, testData: series.some((r) => r.reliability === 'proba' || r.reliability === 'hurbilekoa') };
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
 const html = src('index.template.html')
+  .replace('<!--FAVICON-->', () => favicon)
   .replace('/*STYLE*/', () => src('style.css').replace('/*FONT*/', () => fontFace))
   .replace('/*DATA*/', () => json)
   .replace('/*ENGINE*/', () => src('engine.js'))

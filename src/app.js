@@ -187,7 +187,7 @@
     if (h) return { glosarioa: 'hiztegia' }[h] || h;
     return !G || atHome || G.view === 'hasiera' ? 'hasiera' : 'simulazioa';
   }
-  const TEACHER_ROUTES = ['irakaslea', 'gida', 'saioa-2020', 'saioa-2020-2', 'saioa-2020-3', 'nola-egin-dugu'];
+  const TEACHER_ROUTES = ['irakaslea', 'gida', ...(D.guide.lessons || []).map((l) => l.route), 'nola-egin-dugu'];
   function shell(inner, opts) {
     opts = opts || {};
     const r = route();
@@ -1344,7 +1344,7 @@
       <h2>${esc(t('guide.before'))}</h2>
       <ul class="beh">${G0.before.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
       <h2>${esc(t('guide.sessions'))}</h2>
-      <p class="lesson-link no-print"><a class="btn" href="#saioa-2020">${esc(t('guide.lesson.link'))} →</a></p>
+      <p class="lesson-link no-print">${lessonGroups().map((g) => `<a class="btn" href="#${esc(g.lessons[0].route)}">${esc(t('guide.lesson.link', { label: g.sc.label }))} →</a>`).join(' ')}</p>
       <div class="sessions">${G0.sessions.map((x) => `<div class="session"><h3>${esc(x.title)} <small class="muted">${esc(x.time)}</small></h3><ol>${x.steps.map((y) => `<li>${esc(y)}</li>`).join('')}</ol></div>`).join('')}</div>
       <h2>${esc(t('guide.moments'))}</h2>
       <p class="note">${esc(t('guide.moments.lead'))}</p>
@@ -1366,19 +1366,31 @@
   const nb = (str) => String(str).replace(/% (?=[\d−+-])/g, '% ');
   const fill = (str, v) => nb(String(str).replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m)));
   const lessonByRoute = (r) => (D.guide.lessons || []).find((l) => l.route === r);
-  /** Erreferentziako balioak motorrarekin: hasierako banaketa, martxoko aukera (A/B/C) eta gero posizioak mantendu. */
+  /** Saioak garai historikoaren arabera, katalogoko ordenan (berrienetik zaharrenera). */
+  function lessonGroups() {
+    const all = D.guide.lessons || [];
+    return [...new Set(all.map((l) => l.scenario))].map((id) => ({ sc: scenario(id), lessons: all.filter((l) => l.scenario === id) }));
+  }
+  /**
+   * Erreferentziako balioak motorrarekin: hasierako banaketa, aukera (A/B/C) plan.at txandan (lehenetsia 1),
+   * plan.fixed-eko aginduak aukera guztietan, eta gainerako txandetan eragiketarik gabe.
+   */
   function lessonRef(L, sc) {
     const data = dataFor(sc);
     const run = (opt) => {
       let s = E.newGame(sc, data, { reinvest: false });
       const vals = [s.history.length ? s.history[s.history.length - 1].total : null];
+      vals.h = [s.history[s.history.length - 1]];
+      const at = L.plan.at ?? 1;
+      const ord = (xs) => (xs || []).map(([asset, side, p]) => ({ asset, side, pct: p }));
       const orders = (i) => i === 0 ? L.plan.alloc.map(([asset, p]) => ({ asset, side: 'buy', pct: p }))
-        : i === 1 ? (L.plan.options[opt] || []).map(([asset, side, p]) => ({ asset, side, pct: p })) : [];
+        : i === at ? ord(L.plan.options[opt]) : ord((L.plan.fixed || {})[i]);
       const lim = L.plan.until === 'end' ? Infinity : L.plan.until;
       while (!s.finished && s.turn < lim) {
         const i = s.turn;
         s = E.closeTurn(E.applyDecisions(s, sc, data, orders(i), ''), sc, data);
         vals[i + 1] = s.history[s.history.length - 1].total;
+        vals.h[i + 1] = s.history[s.history.length - 1];
       }
       if (s.finished) { vals.rep = E.report(s, sc, data); vals.dv = E.diversification(s, sc, data).spread; }
       return vals;
@@ -1390,12 +1402,14 @@
     const v = {};
     for (const [k, d] of Object.entries(L.vars || {})) {
       if (d.v) v[k] = m(opts.find((o) => o.k === d.v[0]).vals[d.v[1]]);
-      else if (d.chg) { const r = data.price[d.chg[0]][d.chg[2]] / data.price[d.chg[0]][d.chg[1]] - 1; v[k] = d.abs ? pctU(Math.abs(r)) : pct(r); }
+      else if (d.av) v[k] = m(opts.find((o) => o.k === d.av[0]).vals.h[d.av[1]].values[d.av[2]] || 0);
+      else if (d.chg || d.trchg) { const c = d.chg || d.trchg, ser = d.chg ? data.price : data.tr; const r = ser[c[0]][c[2]] / ser[c[0]][c[1]] - 1; v[k] = d.abs ? pctU(Math.abs(r)) : pct(r); }
       else if (d.bench) v[k] = m(opts[0].vals.rep.benchmarks[d.bench[0]][d.bench[1]]);
       else if (d.cpi) v[k] = pctU(data.cpi[d.cpi[1]] / data.cpi[d.cpi[0]] - 1, 1);
     }
     const cell = (c, vals) => {
       if (c.t != null) return { s: m(vals[c.t]) };
+      if (c.a) return { s: m(vals.h[c.a[1]].values[c.a[0]] || 0) };
       if (c.r || c.dv) {
         const o = c.r ? vals.rep : vals.dv, f = c.r || c.dv;
         if (f === 'final') return { s: m(o.final) };
@@ -1409,8 +1423,8 @@
     };
     const tables = (L.refs || []).map((R) => `<div class="ref-block"><h2>${esc(R.title)}</h2>
       ${R.lead ? `<p class="note">${esc(nb(R.lead))}</p>` : ''}
-      <div class="scroll"><table class="ref-t"><thead><tr><th scope="col">${esc(t('lesson.ref.opt'))}</th>${R.cols.map((c) => `<th scope="col" class="num">${esc(c.l)}</th>`).join('')}</tr></thead><tbody>
-      ${opts.map((o) => `<tr><th scope="row">${esc(t('lesson.opt.' + o.k))}</th>${R.cols.map((c) => { const q = cell(c, o.vals); return `<td class="num${q.x != null ? ' ' + sgnCls(q.x) : ''}">${esc(q.s)}</td>`; }).join('')}</tr>`).join('')}
+      <div class="scroll"><table class="ref-t"><thead><tr><th scope="col">${esc(L.optHead || t('lesson.ref.opt'))}</th>${R.cols.map((c) => `<th scope="col" class="num">${esc(c.l)}</th>`).join('')}</tr></thead><tbody>
+      ${opts.map((o) => `<tr><th scope="row">${esc(L.optLabels?.[o.k] || t('lesson.opt.' + o.k))}</th>${R.cols.map((c) => { const q = cell(c, o.vals); return `<td class="num${q.x != null ? ' ' + sgnCls(q.x) : ''}">${esc(q.s)}</td>`; }).join('')}</tr>`).join('')}
       </tbody></table></div>
       ${R.note ? `<p class="note">${esc(fill(R.note, v))}</p>` : ''}</div>`).join('');
     return { v, tables };
@@ -1431,7 +1445,7 @@
       if (b.rubric) return `<table class="sh-table sh-rubric"><thead><tr>${b.rubric.cols.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead>
           <tbody>${b.rubric.rows.map(([c, ...lv]) => `<tr><th scope="row">${esc(c)}</th>${lv.map((x) => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
       if (b.total) return `<p class="sh-total"><b>${esc(b.total[0])}</b><i></i><b>${esc(b.total[1])}</b></p>`;
-      if (b.alloc) return `<div class="sh-alloc">${b.alloc.map(([n, w, x]) => `<div><b>${esc(n)}</b><span>${esc(nb(w))}</span><strong>${esc(x)}</strong></div>`).join('')}</div>`;
+      if (b.alloc) return `<div class="sh-alloc" style="--n:${b.alloc.length}">${b.alloc.map(([n, w, x]) => `<div><b>${esc(n)}</b><span>${esc(nb(w))}</span><strong>${esc(x)}</strong></div>`).join('')}</div>`;
       if (b.data) return `<div class="sh-data" style="--n:${b.data.length}">${b.data.map((x) => `<div><b>${esc(x)}</b><i></i></div>`).join('')}</div>`;
       if (b.opts) return `<ul class="sh-opts">${b.opts.map((x) => `<li><span class="sh-box" aria-hidden="true"></span>${esc(nb(x))}</li>`).join('')}</ul>`;
       if (b.table) return `<table class="sh-table"><thead><tr>${b.table.cols.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead>
@@ -1448,8 +1462,8 @@
   function renderLesson(L) {
     const sc = scenario(L.scenario);
     const R = lessonRef(L, sc);
-    const all = D.guide.lessons || [];
-    const sw = all.length > 1 ? `<nav class="lesson-sw no-print" aria-label="${esc(t('lesson.sw'))}">${all.map((x) => `<a href="#${esc(x.route)}"${x === L ? ' aria-current="page"' : ''}>${esc(x.short)}</a>`).join('')}</nav>` : '';
+    const groups = lessonGroups();
+    const sw = (D.guide.lessons || []).length > 1 ? `<nav class="lesson-sw no-print" aria-label="${esc(t('lesson.sw'))}">${groups.map((g) => `<div class="lesson-sw-g"><span>${esc(g.sc.label)}</span>${g.lessons.map((x) => `<a href="#${esc(x.route)}"${x === L ? ' aria-current="page"' : ''}>${esc(x.short)}</a>`).join('')}</div>`).join('')}</nav>` : '';
     return shell(`<section class="band doc guide-doc lesson">
       <div class="no-print row">
         <a class="btn" href="#gida">${esc(t('nav.guide'))}</a>
