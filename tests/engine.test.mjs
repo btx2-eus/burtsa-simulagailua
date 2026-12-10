@@ -244,3 +244,19 @@ test('hausnarketa: emaitzarik onena eta txarrena proposatzen dira', () => {
   assert.equal(E.reflectionsDone(s), 1);
   assert.equal(E.summary(s, sc0, data).reflections, 1);
 });
+
+test('dibertsifikazioa: zorro banatua eta aktibo bakarreko muturrak', () => {
+  // Dena gordailuan: zorro banatua = gordailua.
+  let s = E.simulate(sc0, data, []);
+  let dv = E.diversification(s, sc0, data);
+  const dep = E.report(s, sc0, data).benchmarks.deposit.final;
+  assert.ok(Math.abs(dv.spread.final / dep - 1) < 0.002, `${dv.spread.final} vs ${dep}`);
+  assert.equal(dv.avgEquity, 0);
+  // Dena burtsan: aktibo guztien batez bestekoa, eta muturrak ordenatuta.
+  s = E.simulate(sc0, data, [{ asset: 'telefonica', side: 'buy', pct: 100 }]);
+  dv = E.diversification(s, sc0, data);
+  assert.ok(dv.avgEquity > 0.97);
+  assert.ok(dv.best.final >= dv.spread.final && dv.spread.final >= dv.worst.final);
+  assert.equal(dv.best.asset, 'telefonica');
+  assert.ok(dv.spread.drawdown.value > dv.best.drawdown.value - 0.5);
+});

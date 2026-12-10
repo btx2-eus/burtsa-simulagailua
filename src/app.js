@@ -585,6 +585,7 @@
     return t(o.side === 'buy' ? 'order.buy' : 'order.sell', { asset: assetName(o.asset), pct: pctU(o.pct / 100), amount: money(o.amount, date) });
   }
 
+  const SPREAD_COLOR = '#0ea5c6';
   /** Ebaluazio-errubrika: irizpide bakoitzeko hiru maila eta non begiratu. */
   function rubricTable() {
     const crit = ['data', 'infl', 'risk', 'refl'];
@@ -599,6 +600,7 @@
     const r = E.report(state, sc, data);
     const n = data.dates.length - 1;
     const end = data.dates[n];
+    const dv = E.diversification(state, sc, data);
     const rows = [
       { k: 'you', name: t('rep.you'), v: r.final, real: r.realAnnual, nom: r.nominalAnnual, color: 'var(--ink)' },
       { k: 'bh', name: t('rep.buyhold'), v: r.benchmarks.buyHold.final, real: r.benchmarks.buyHold.realAnnual, nom: r.benchmarks.buyHold.nominalAnnual, color: assetColor(sc.assets[0]) },
@@ -613,8 +615,31 @@
       { name: t('rep.buyhold'), color: assetColor(sc.assets[0]), values: r.series.buyHold.map((v) => v / sc.capital * 100), width: 2 },
       { name: t('rep.deposit'), color: assetColor('gordailua'), values: r.series.deposit.map((v) => v / sc.capital * 100), width: 2 },
       { name: t('rep.inflation'), color: 'var(--down)', values: r.series.inflation.map((v) => v / sc.capital * 100), width: 2, dash: true },
+      { name: t('div.spread'), color: SPREAD_COLOR, values: dv.spread.series.map((v) => v / sc.capital * 100), width: 2, dash: true },
       { name: t('rep.you'), color: 'var(--ink)', values: r.series.portfolio.map((v) => v / sc.capital * 100), width: 3.5 }
     ], { base: 100, extra: sc.turns.map((x) => !!x.extra) });
+
+    // Eta dirua banatu izan bazenu? Zure zorroa, zorro banatua eta aktibo bakarreko muturrak.
+    const pp = (x) => t('div.pp', { n: E.formatNumber(Math.abs(x) * 100, 1) });
+    const ddRow = (name, x, cls) => `<tr class="${cls || ''}"><td>${name}</td><td class="num">${esc(money(x.final, end))}</td><td class="num ${x.realAnnual >= 0 ? 'up' : 'down'}">${esc(pct(x.realAnnual))}</td><td class="num down">${esc(pct(x.drawdown.value))}</td></tr>`;
+    const me = { final: r.final, realAnnual: r.realAnnual, drawdown: r.drawdown };
+    const divRows = ddRow(esc(t('rep.you')), me, 'me')
+      + ddRow(`<span class="dot" style="background:${SPREAD_COLOR}"></span> ${esc(t('div.spread'))}`, dv.spread)
+      + ddRow(`<span class="dot" style="background:${assetColor(dv.best.asset)}"></span> ${esc(t('div.best', { asset: assetName(dv.best.asset) }))}`, dv.best)
+      + ddRow(`<span class="dot" style="background:${assetColor(dv.worst.asset)}"></span> ${esc(t('div.worst', { asset: assetName(dv.worst.asset) }))}`, dv.worst);
+    const noStocks = dv.avgEquity < 0.01;
+    const concl = [];
+    if (!noStocks) {
+      const dDD = r.drawdown.value - dv.spread.drawdown.value, dR = r.realAnnual - dv.spread.realAnnual;
+      concl.push(t(dDD < -0.02 ? 'div.dd.worse' : dDD > 0.02 ? 'div.dd.better' : 'div.dd.same', { you: pct(r.drawdown.value), spread: pct(dv.spread.drawdown.value) }));
+      concl.push(t(dR > 0.005 ? 'div.ret.better' : dR < -0.005 ? 'div.ret.worse' : 'div.ret.same', { diff: pp(dR) }));
+    }
+    concl.push(t('div.extremes', { best: assetName(dv.best.asset), bestReal: pct(dv.best.realAnnual), worst: assetName(dv.worst.asset), worstReal: pct(dv.worst.realAnnual), worstDD: pct(dv.worst.drawdown.value) }));
+    const divHTML = `<h2>${esc(t('div.title'))}</h2>
+      <p class="lead small">${esc(noStocks ? t('div.lead.none') : t('div.lead', { eq: pctU(dv.avgEquity) }))}</p>
+      <div class="scroll"><table class="stack div-t"><thead><tr><th>${esc(t('div.col.port'))}</th><th class="num">${esc(t('rep.col.final'))}</th><th class="num">${esc(t('rep.col.real'))}</th><th class="num">${esc(t('div.col.dd'))}</th></tr></thead><tbody>${divRows}</tbody></table></div>
+      <ul class="beh">${concl.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+      <p class="note">${esc(t('div.note'))}</p>`;
 
     const b = r.behaviour;
     const beh = [];
@@ -686,6 +711,7 @@
           <p class="note">${esc(t('rep.inflation.note'))}</p>
         </div>
       </div>
+      ${divHTML}
       <h2>${esc(t('rep.behaviour'))}</h2>
       <ul class="beh">${beh.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
       <h2>${esc(t('rep.just'))}</h2>

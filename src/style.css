@@ -261,6 +261,10 @@ details.writing ul { margin: 2px 0 6px; padding-left: 18px; }
 details.writing p { margin: 6px 0 2px; }
 @media print { .rubric-d { display: none; } .refl select { appearance: none; border: 0; } }
 
+/* Dibertsifikazioa */
+.div-t tr.me td { font-weight: 750; }
+.div-t .dot { vertical-align: middle; margin-right: 4px; }
+
 /* Txostena */
 .rep-head { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px; align-items: end; }
 .rep-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }

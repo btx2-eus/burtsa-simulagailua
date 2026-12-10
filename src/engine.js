@@ -248,6 +248,31 @@
     };
   }
 
+  // ---------- Dibertsifikazioa: zorro banatua eta muturrak ----------
+  /**
+   * Zorro banatua: txanda bakoitzean ikasleak burtsan zuen zati bera, aktibo guztien artean berdin banatuta
+   * (dibidenduekin), eta gainerakoa gordailuan. Komisiorik gabe. Gainera, dena aktibo bakarrean: onena eta txarrena.
+   */
+  function diversification(state, sc, data) {
+    const n = data.dates.length - 1;
+    const years = yearFrac(data.dates[0], data.dates[n]);
+    const cap = sc.capital;
+    const stats = (series) => ({ series, final: series[n], realAnnual: annualized(cap, realValue(series[n], data, n), years), drawdown: maxDrawdown(series) });
+    const V = [cap];
+    let w = 0, wSum = 0;
+    for (let i = 0; i < n; i++) {
+      const d = state.decisions.find((x) => x.turn === i);
+      if (d && d.after.total > 0) w = (d.after.total - d.after.cash) / d.after.total;
+      wSum += w;
+      const gEq = sc.assets.reduce((x, a) => x + data.tr[a][i + 1] / data.tr[a][i], 0) / sc.assets.length;
+      const gCash = 1 + data.rate[i] / 100 * yearFrac(data.dates[i], data.dates[i + 1]);
+      V.push(V[i] * (w * gEq + (1 - w) * gCash));
+    }
+    const single = sc.assets.map((a) => Object.assign({ asset: a }, stats(data.tr[a].map((v) => cap * v / data.tr[a][0]))));
+    single.sort((a, b) => b.final - a.final);
+    return { spread: stats(V), best: single[0], worst: single[single.length - 1], avgEquity: n ? wSum / n : 0 };
+  }
+
   // ---------- Txostena ----------
   function annualized(v0, v1, years) {
     if (!(years > 0) || v0 <= 0) return 0;
@@ -514,6 +539,6 @@
   return {
     EUR_PTA, NEWS_TYPES, parseCSV, buildData, yearFrac, commissionFor, assetValues, totalValue, realValue,
     isEuro, ptaToEur, newGame, previewOrders, applyDecisions, closeTurn, simulate, benchmarks, annualized,
-    maxDrawdown, report, summary, direction, checkPrediction, periodBreakdown, gameBreakdown, suggestReflection, reflectionsDone, unlockCode, dataFingerprint, yearSuffix, formatNumber, formatPct, formatDate, validate
+    maxDrawdown, report, summary, direction, checkPrediction, periodBreakdown, gameBreakdown, suggestReflection, reflectionsDone, diversification, unlockCode, dataFingerprint, yearSuffix, formatNumber, formatPct, formatDate, validate
   };
 });
