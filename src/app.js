@@ -165,6 +165,7 @@
     if (h === 'irakaslea') html = renderTeacher();
     else if (h === 'glosarioa') html = renderGlossary();
     else if (h === 'nola-egin-dugu') html = renderHow();
+    else if (h === 'gida') html = renderGuide();
     else if (!G || G.view === 'hasiera') html = renderHome();
     else html = { eszena: renderScene, sarrera: renderIntro, blokeoa: renderLock, txanda: renderTurn, ebazpena: renderResolution, txostena: renderReport }[G.view]();
     app.innerHTML = html;
@@ -229,7 +230,7 @@
           <button class="btn primary big" type="submit">${esc(t('home.start'))}</button>
         </div>
       </form>
-      <p class="foot"><a href="#irakaslea">${esc(t('nav.teacher'))}</a> · ${esc(t('home.privacy'))}</p>
+      <p class="foot"><a href="#irakaslea">${esc(t('nav.teacher'))}</a> · <a href="#gida">${esc(t('nav.guide'))}</a> · ${esc(t('home.privacy'))}</p>
     </section>`, { sub: '' });
   }
 
@@ -835,7 +836,7 @@
       if (!sc?.available) { bad++; continue; }
       let sum = o.summary;
       try { if (o.state.finished) sum = E.summary(o.state, sc, dataFor(sc)); } catch { /* fitxategiaren laburpena erabili */ }
-      const row = { id: `${o.alias}|${o.savedAt || ''}`, alias: String(o.alias || '?').slice(0, 30), scenarioId: o.scenarioId, finished: !!o.state.finished, sim: !!o.sim, summary: sum, scene: Array.isArray(o.state.scene?.answers) ? o.state.scene.answers.slice(0, SCENE_N).map((x) => (Number.isInteger(x) ? x : null)) : null,
+      const row = { id: `${o.alias}|${o.savedAt || ''}`, alias: String(o.alias || '?').slice(0, 30), scenarioId: o.scenarioId, finished: !!o.state.finished, sim: !!o.sim, example: !!o.example, summary: sum, scene: Array.isArray(o.state.scene?.answers) ? o.state.scene.answers.slice(0, SCENE_N).map((x) => (Number.isInteger(x) ? x : null)) : null,
         decisions: (o.state.decisions || []).map((d) => ({ turn: d.turn, date: d.date, reason: String(d.reason || '').slice(0, 400), prediction: d.prediction || null, explanation: String(d.explanation || '').slice(0, 400) })),
         reflection: (o.state.reflection || []).map((x) => ({ turn: x.turn, verdict: x.verdict === 'keep' || x.verdict === 'change' ? x.verdict : '', why: String(x.why || '').slice(0, 500) })) };
       classRows = classRows.filter((r) => r.id !== row.id).concat(row);
@@ -843,6 +844,66 @@
     }
     store.set(CLASS_KEY, classRows);
     return { added, bad };
+  }
+
+  /** Gidako adibide-partida: ikasle baten partida osoa, idatziekin, errubrikarekin ebaluatzeko praktikatzeko. */
+  function exampleGame(sc) {
+    const ex = D.guide.examples[sc.id];
+    if (!ex) return null;
+    const data = dataFor(sc);
+    let s = E.newGame(sc, data, { alias: ex.alias });
+    s.scene = { step: 4, answers: ex.scene.slice() };
+    for (const tu of ex.turns) {
+      s = E.applyDecisions(s, sc, data, tu.orders.map(([asset, side, pct]) => ({ asset, side, pct })), tu.reason);
+      if (s.turn === 0) { const d = s.decisions[s.decisions.length - 1]; d.prediction = Object.assign({}, ex.prediction); d.explanation = ex.explanation; }
+      s = E.closeTurn(s, sc, data);
+    }
+    s.reflection = ex.reflection.map((x) => Object.assign({}, x));
+    return { format: 'burtsa-sim/1', scenarioId: sc.id, alias: ex.alias, savedAt: 'adibidea', example: true, state: s };
+  }
+  function addExamples() {
+    const objs = CAT.scenarios.filter((x) => x.available && D.guide.examples[x.id]).map(exampleGame);
+    return addImported(objs);
+  }
+
+  // ---------- Irakaslearen gida ----------
+  function renderGuide() {
+    const G0 = D.guide;
+    const scs = CAT.scenarios.filter((x) => x.available);
+    const lv = (n) => esc(t('rub.lv.' + n));
+    const moments = scs.map((sc) => `<h3>${esc(sc.label)} · ${esc(sc.title)}</h3>
+      <div class="scroll"><table class="stack moments"><tbody>${(G0.moments[sc.id] || []).map((m) => `<tr><td class="m-date">${esc(fdate(sc.turns[m.turn].date, 'month'))}${sc.turns[m.turn].extra ? ` <span class="tag">${esc(t('extra.badge'))}</span>` : ''}</td><td>${esc(m.text)}</td></tr>`).join('')}</tbody></table></div>`).join('');
+    const examples = scs.filter((sc) => G0.examples[sc.id]).map((sc) => {
+      const ex = G0.examples[sc.id];
+      return `<h3>${esc(ex.alias)} · ${esc(sc.label)}</h3>
+      <details class="rubric-d ex-d"><summary>${esc(t('guide.ex.show'))}</summary>
+      <div class="scroll"><table class="stack rubric"><thead><tr><th>${esc(t('rub.col.crit'))}</th><th>${esc(t('guide.ex.level'))}</th><th>${esc(t('guide.ex.why'))}</th></tr></thead><tbody>
+        ${['data', 'infl', 'risk', 'refl'].map((c) => `<tr><td><strong>${esc(t('rub.' + c))}</strong></td><td><span class="lvl l${ex.grading[c][0]}">${lv(ex.grading[c][0])}</span></td><td>${esc(ex.grading[c][1])}</td></tr>`).join('')}
+      </tbody></table></div></details>`;
+    }).join('');
+    return shell(`<section class="band doc guide-doc">
+      <div class="no-print row"><button class="btn ghost back" data-act="back">${esc(t('nav.back'))}</button>
+        <a class="btn" href="#irakaslea">${esc(t('nav.teacher'))}</a>
+        <button class="btn" data-act="print">${esc(t('guide.print'))}</button></div>
+      <h1>${esc(G0.title)}</h1>
+      <p class="lead">${esc(G0.lead)}</p>
+      <h2>${esc(t('guide.before'))}</h2>
+      <ul class="beh">${G0.before.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+      <h2>${esc(t('guide.sessions'))}</h2>
+      <div class="sessions">${G0.sessions.map((x) => `<div class="session"><h3>${esc(x.title)} <small class="muted">${esc(x.time)}</small></h3><ol>${x.steps.map((y) => `<li>${esc(y)}</li>`).join('')}</ol></div>`).join('')}</div>
+      <h2>${esc(t('guide.moments'))}</h2>
+      <p class="note">${esc(t('guide.moments.lead'))}</p>
+      ${moments}
+      <h2>${esc(t('guide.grading'))}</h2>
+      <ol class="beh">${G0.grading.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
+      ${rubricTable()}
+      <h2>${esc(t('guide.examples'))}</h2>
+      <p class="lead small">${esc(t('guide.examples.lead'))}</p>
+      <p class="no-print"><button class="btn primary" data-act="add-examples">${esc(t('guide.examples.add'))}</button> <span id="t-msg" aria-live="polite"></span></p>
+      ${examples}
+      <h2>${esc(t('guide.practical'))}</h2>
+      <ul class="beh">${G0.practical.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+    </section>`, { sub: t('nav.guide') });
   }
 
   function simulateClass(sc, count) {
@@ -905,7 +966,7 @@
     const median = sorted.length ? sorted[Math.floor(sorted.length / 2)].summary.realAnnual : null;
     const beat = rows.filter((r) => r.summary.realAnnual > bm.buyHold.realAnnual).length;
     const table = sorted.map((r) => `<tr>
-      <td>${esc(r.alias)}${r.sim ? ` <span class="tag">${esc(t('teach.simtag'))}</span>` : ''}${r.finished ? '' : ` <span class="tag">${esc(t('teach.unfinished'))}</span>`}</td>
+      <td>${esc(r.alias)}${r.sim ? ` <span class="tag">${esc(t('teach.simtag'))}</span>` : ''}${r.example ? ` <span class="tag">${esc(t('teach.extag'))}</span>` : ''}${r.finished ? '' : ` <span class="tag">${esc(t('teach.unfinished'))}</span>`}</td>
       <td class="num ${r.summary.realAnnual >= 0 ? 'up' : 'down'}">${esc(pct(r.summary.realAnnual))}</td>
       <td class="num">${esc(pct(r.summary.nominalAnnual))}</td>
       <td class="num down">${esc(pct(r.summary.drawdown))}</td>
@@ -950,6 +1011,7 @@
       <button class="btn ghost back" data-act="back">${esc(t('nav.back'))}</button>
       <div class="t-head">
         <h1>${esc(t('teach.title'))}</h1>
+        <a class="btn" href="#gida">${esc(t('nav.guide'))}</a>
         <label class="field inline" for="t-scen"><span>${esc(t('teach.scen'))}</span><select id="t-scen" data-field="tscen">${scenOpts}</select></label>
       </div>
       <div class="t-grid">
@@ -959,6 +1021,7 @@
             <p class="note">${esc(t('teach.disp.note', { median: pct(median) }))}</p>` : `<p class="lead small">${esc(t('teach.empty'))}</p>`}
           <div class="import">
             <label class="btn primary file"><input type="file" id="t-files" accept=".json,application/json" multiple>${esc(t('teach.import'))}</label>
+            <button class="btn" data-act="add-examples">${esc(t('teach.examples'))}</button>
             <button class="btn" data-act="sim-class">${esc(t('teach.sim'))}</button>
             ${rows.length ? `<button class="btn ghost" data-act="clear-class">${esc(t('teach.clear'))}</button>` : ''}
             <span id="t-msg" aria-live="polite"></span>
@@ -1040,6 +1103,11 @@
     },
     print() { try { window.print(); } catch { /* */ } },
     new() { store.del(SAVE_KEY); G = null; render(); },
+    'add-examples'() {
+      const r = addExamples();
+      if (location.hash === '#gida') location.hash = '#irakaslea'; else render();
+      setTimeout(() => setMsg(t('teach.examples.added', { n: String(r.added) })), 0);
+    },
     'sim-class'() { const r = addImported(simulateClass(scenario(teacherScen), 30)); render(); setMsg(t('teach.added', { n: String(r.added) })); },
     'clear-class'() { classRows = classRows.filter((r) => r.scenarioId !== teacherScen); store.set(CLASS_KEY, classRows); render(); },
     'paste-import'() {

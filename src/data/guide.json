@@ -1,0 +1,352 @@
+{
+  "title": "Irakaslearen gida",
+  "lead": "Simulagailua gelan erabiltzeko proposamen bat: hiru saio, une bakoitzean zer egin eta nola ebaluatu. Egokitu zure taldera eta denborara.",
+  "before": [
+    "Aukeratu eszenatokia. 1990-1999: 12 txanda, pezetak; pribatizazioak, debaluazioak eta euroa. 2020-2025: 10 txanda, euroak; pandemia, inflazioa eta interesen itzulera. Lehenengoak denbora gehiago eskatzen du; bigarrena ikasleentzat hurbilagoa da.",
+    "Jokatu partida oso bat zuk zeuk «Bakarka, librea» moduan (20 minutu inguru), ikasleek zer ikusiko duten jakiteko.",
+    "Irakurri irakaslearen paneleko «Berriak eta irakaslearentzako oharrak»: berri bakoitzaren garrantzia eta gero gertatu zena azaltzen dute. Ikasleek ez dituzte ikusten.",
+    "Lehen partidarako, utzi aktibatuta «Hasierako eszena», «Lehen txanda gidatua» eta «Arrazoia derrigorrezkoa». «Kontu atzera» hobe bigarren partida baterako.",
+    "Ikasleek ezizena erabiltzen dute, ez benetako izena: gorde zuk ezizenen zerrenda.",
+    "Partida ordenagailuko nabigatzailean gordetzen da. Ikasle bakoitzak ordenagailu eta nabigatzaile bera erabili behar du saio guztietan, eta ez leiho pribaturik."
+  ],
+  "sessions": [
+    {
+      "title": "1. saioa · Burtsa nola dabilen eta lehen txanda",
+      "time": "50 min",
+      "steps": [
+        "5 min · Aurkeztu helburua: ez da dirurik gehien irabaztea, baizik eta erabakiak datuetan oinarritzea eta arrazoitzea. Emaitzak ez du nota ematen.",
+        "10 min · Hasierako eszena, bakarka edo bikoteka. Gero komentatu 2. eta 3. galderak: noiz jasotzen du enpresak dirua? zerk mugitzen du prezioa?",
+        "5 min · Irakurri taldean sarrera eta arauak: kapitala, komisioa, gordailua eta dibidenduak.",
+        "20 min · Lehen txanda gidatua: iragarri, erabaki eta arrazoitu. Ez esan zer erosi; galdetu: «Zer datutan oinarritu zara? Zer arrisku hartzen ari zara?»",
+        "10 min · Lehen ebazpena eta «Azaldu» urratsa. Partekatu azalpen batzuk: zer desberdintasun dago diru gehiago izatearen eta gehiago erosi ahal izatearen artean?"
+      ]
+    },
+    {
+      "title": "2. saioa · Txandak eta txanda bereziak",
+      "time": "50 min",
+      "steps": [
+        "Erabili «Bakarka, sinkronizatua» modua: proiektatu txanda bakoitzaren kodea ikasle guztiek aurrekoa amaitu dutenean. Kodeak irakaslearen panelean daude, eta beti berak dira.",
+        "Txanda arrunt bakoitzeko 3-5 minutu. Txanda berezietan, gelditu eta eztabaidatu (ikus «Une gakoak»).",
+        "Ebazpen batzuen ondoren, galdetu bizpahiru ikasleri: zure zorroaren aldaketa nondik dator? Prezioengatik, dibidenduengatik ala komisioengatik?",
+        "Saioa amaitzean partida erdizka geratzen bada, ez da ezer galtzen: hurrengo saioan «Jarraitu»."
+      ]
+    },
+    {
+      "title": "3. saioa · Txostena, hausnarketa eta ebaluazioa",
+      "time": "50 min",
+      "steps": [
+        "15 min · Azken txandak eta txostena.",
+        "15 min · Bakarka idatzi: «Begiratu atzera: bi erabaki» eta irakurri «Eta dirua banatu izan bazenu?».",
+        "5 min · Esportatu «Irakaslearentzako fitxategia (JSON)» eta bidali (Classroom, posta edo USB).",
+        "15 min · Inportatu JSONak panelean eta proiektatu emaitzen banaketa. Galdetu: nor dago «erosi eta mantendu» lerroaren gainetik? Trebetasuna ala zortea da? Ez erakutsi ezizenak, ikasleek nahi ez badute."
+      ]
+    }
+  ],
+  "moments": {
+    "1990": [
+      {
+        "turn": 0,
+        "text": "Gordailuak % 10 baino gehiago ematen du eta inflazioa % 7 ingurukoa da. Galdetu: merezi du arriskua hartzea? Benetan zenbat irabazten da gordailuan?"
+      },
+      {
+        "turn": 3,
+        "text": "Txanda berezia: libera Europako Diru Sistematik atera da eta burtsa jaitsi da. Galdetu: jaitsiera gertatu da jada; orain saltzea babestea da, ala galera finkatzea?"
+      },
+      {
+        "turn": 4,
+        "text": "Atzeraldia eta langabezia handia. Ebazpenaren ondoren: burtsak % 54 egin zuen gora urte horretan. Nola izan daiteke? Merkatuak aurrera begiratzen du, eta interesak jaisten ari ziren."
+      },
+      {
+        "turn": 8,
+        "text": "Pribatizazioak eta «herri-kapitalismoa». Galdetu: zergatik nahi du Estatuak herritar txikiek akzioak erostea? Zer arrisku du jende askok akzio bera izateak?"
+      },
+      {
+        "turn": 10,
+        "text": "Txanda berezia: burtsa uztaileko goitik herena jaitsi da. Galdetu: zer egin zenuten 1992ko irailean, eta zer gertatu zen gero?"
+      },
+      {
+        "turn": 11,
+        "text": "Euroa iritsi da. Galdetu: zenbakiak aldatzen dira, baina zure aberastasuna ere aldatzen da?"
+      }
+    ],
+    "2020": [
+      {
+        "turn": 0,
+        "text": "Interesak zeroan eta inflazioa % 1 ingurukoa. Wuhango berria barneko orrialdeetan dago. Ebazpenaren ondoren: inork ez zekien zer zetorren; nola epaitu erabaki bat orduan ezin zena jakin?"
+      },
+      {
+        "turn": 1,
+        "text": "Txanda berezia: burtsa % 39 jaitsi da hilabete batean baino gutxiagoan. Galdetu: zer dakizue jaitsierari buruz, eta zer ez dakizue?"
+      },
+      {
+        "turn": 2,
+        "text": "Txanda berezia, txertoaren berria baino hiru egun lehenago. Gertakari bitarra: zer gertatuko litzateke txertoak funtzionatuko ez balu?"
+      },
+      {
+        "turn": 4,
+        "text": "Inflazioa % 6,7 eta gordailua % 0. Galdetu: zenbat galtzen du gordailuak benetan urtebetean?"
+      },
+      {
+        "turn": 5,
+        "text": "Txanda berezia: Ukrainako gerra. Galdetu: 2020ko martxoan saldu zutenei zer gertatu zitzaien? Zerbait ikasi dugu?"
+      },
+      {
+        "turn": 9,
+        "text": "Txanda berezia: muga-zergak, hirugarren izua. Galdetu: zure jokabidea aldatu da txanda berezietan partidan zehar?"
+      }
+    ]
+  },
+  "grading": [
+    "Ikasleek JSON fitxategia esportatzen dute txostenaren amaieran.",
+    "Irakaslearen panelean: aukeratu eszenatokia eta sakatu «Inportatu JSON fitxategiak» (hainbat batera hauta daitezke).",
+    "Ikasle bakoitzaren azpian, ireki «ikusi idatzitakoak»: hasierako eszena, lehen txandako iragarpena eta azalpena, hausnarketa eta arrazoi guztiak.",
+    "Erabili errubrika: lau irizpide, hiru maila. Emaitza ekonomikoa ez da irizpide bat: ondo arrazoitu eta galdu daiteke.",
+    "Praktikatu lehenago adibide-partidekin (beherago), eta alderatu zure ebaluazioa gure proposamenarekin.",
+    "Datuak ordenagailu honetan bakarrik gordetzen dira. Panelaren «Garbitu» botoiak eszenatoki horretako zerrenda ezabatzen du."
+  ],
+  "practical": [
+    "Konexiorik gabe dabil: behin kargatuta, edo index.html fitxategia deskargatuta.",
+    "Ikasle batek partida galtzen badu, berriro has dezake «Bakarka, librea» moduan eta kodeekin harrapatu klasea.",
+    "«Proiektorea, taldeka» modua: ordenagailu bakarra. Taldeek paperean erabakitzen dute eta irakasleak gehiengoaren erabakia sartzen du. Ordenagailu gutxi badaude, egokia da.",
+    "Maila erraza: glosarioa berrietan eta pistak. Zaila: laguntzarik gabe; bigarren partida baterako.",
+    "Kontu atzera: 60 segundo txanda berezietan erabakitzeko. Izuaren presioa sentitzeko ona da, baina estresa eragin dezake.",
+    "Txostena inprimatu edo PDF gisa gorde daiteke, portfoliorako."
+  ],
+  "examples": {
+    "1990": {
+      "alias": "Itsaso (adibidea)",
+      "scene": [
+        1,
+        2,
+        0,
+        1,
+        2
+      ],
+      "prediction": {
+        "index": "up",
+        "real": "up"
+      },
+      "explanation": "Nire zorroa % 1 bakarrik hazi da: gordailuak % 10 eman du, baina indizea % 25 jaitsi da. Prezioak % 6,5 igo direnez, orain % 5 gutxiago eros dezaket. Diru gehiago izatea ez da gehiago erosi ahal izatea.",
+      "turns": [
+        {
+          "orders": [
+            [
+              "indizea",
+              "buy",
+              30
+            ]
+          ],
+          "reason": "Gordailuak % 10 baino gehiago ematen du eta inflazioa % 7 ingurukoa da; beraz, gehiena gordailuan utziko dut. Indizearen % 30 erosiko dut, burtsak epe luzean gora egiten duelako. Arriskua: interesak are gehiago igotzea."
+        },
+        {
+          "orders": [],
+          "reason": "Gerra hastear dago eta ez dakit zer gertatuko den. Ez dut ezer aldatuko."
+        },
+        {
+          "orders": [
+            [
+              "eraikuntza",
+              "buy",
+              40
+            ]
+          ],
+          "reason": "Expo eta Olinpiar Jokoak datoz: eraikuntzak lan asko izango du."
+        },
+        {
+          "orders": [
+            [
+              "eraikuntza",
+              "sell",
+              100
+            ]
+          ],
+          "reason": "Burtsa asko jaitsi da eta beldurra daukat gehiago jaitsiko den. Eraikuntza salduko dut."
+        },
+        {
+          "orders": [
+            [
+              "indizea",
+              "buy",
+              50
+            ]
+          ],
+          "reason": "Interesak jaitsiko omen dira, eta hori ona da akzioentzat. Indizea erosten dut, ez enpresa bakar bat, arriskua banatzeko."
+        },
+        {
+          "orders": [],
+          "reason": "Banesto esku hartuta dago, baina nik ez daukat bankurik. Mantendu."
+        },
+        {
+          "orders": [],
+          "reason": "Bonuek % 11 ematen dute, baina akzioekin jarraituko dut. Ez dut ezer aldatuko."
+        },
+        {
+          "orders": [],
+          "reason": "Inflazioa eta interesak jaisten ari dira; akzioentzat ona da. Mantendu."
+        },
+        {
+          "orders": [
+            [
+              "telefonica",
+              "buy",
+              30
+            ]
+          ],
+          "reason": "Telefonica pribatizatzen ari dira eta jende askok erosi nahi du; igo egingo da."
+        },
+        {
+          "orders": [],
+          "reason": "Euroan sartzeko baldintzak betetzen ditugu. Mantendu."
+        },
+        {
+          "orders": [],
+          "reason": "Burtsa asko jaitsi da, baina 1992an saldu nuen eta gero igo egin zen. Oraingoan itxarongo dut."
+        },
+        {
+          "orders": [],
+          "reason": "Euroa iritsi da. Ez dut ezer aldatuko azken urterako."
+        }
+      ],
+      "reflection": [
+        {
+          "turn": 3,
+          "verdict": "change",
+          "why": "Izuagatik saldu nuen, datuetan oinarritu gabe. Jaitsiera jada gertatuta zegoen; orduko informazioarekin, itxaron egingo nuke. Arazoa lehenago zegoen: diru gehiegi jarri nuen sektore bakar batean."
+        },
+        {
+          "turn": 4,
+          "verdict": "keep",
+          "why": "Interesen jaitsiera eta indizea arriskua banatzeko: orduko informazioarekin berdin egingo nuke. Emaitza oso ona izan zen, baina zati bat zortea izan zen; ez nekien hainbeste igoko zenik."
+        }
+      ],
+      "grading": {
+        "data": [
+          2,
+          "Arrazoi gehienek datu bat aipatzen dute (interesak, inflazioa, zurrumurrua), eta lehen txandan arriskua izendatzen du. Baina 1992ko eraikuntza eta 1997ko Telefonica arrazoi ahulak dira: «lan asko izango du», «jende askok erosi nahi du»."
+        ],
+        "infl": [
+          3,
+          "Lehen txandako azalpenak diru gehiago izatea eta gehiago erosi ahal izatea bereizten ditu, zenbakiekin."
+        ],
+        "risk": [
+          2,
+          "Indizea erabiltzen du arriskua banatzeko, baina 1992an diru asko jarri zuen sektore bakar batean eta irailean izuz saldu zuen. 1998an ez zuen saldu, eta arrazoitu egin zuen: aurrerapena."
+        ],
+        "refl": [
+          3,
+          "Bi erabakiak orduko informazioarekin epaitzen ditu, zortea eta erabakia bereizten ditu, eta zer aldatuko lukeen esaten du."
+        ]
+      }
+    },
+    "2020": {
+      "alias": "Aitor (adibidea)",
+      "scene": [
+        1,
+        0,
+        1,
+        1,
+        2
+      ],
+      "prediction": {
+        "index": "up",
+        "real": "flat"
+      },
+      "explanation": "Orain diru gutxiago daukat burtsa jaitsi delako.",
+      "turns": [
+        {
+          "orders": [
+            [
+              "turismoa",
+              "buy",
+              50
+            ],
+            [
+              "bankuak",
+              "buy",
+              30
+            ]
+          ],
+          "reason": "Turismoa beti doa ondo Espainian, eta bankuak ere bai."
+        },
+        {
+          "orders": [
+            [
+              "turismoa",
+              "sell",
+              100
+            ]
+          ],
+          "reason": "Dena jaisten ari da, ez dut gehiago galdu nahi."
+        },
+        {
+          "orders": [],
+          "reason": "Txertoa ez dago oraindik. Itxarongo dut."
+        },
+        {
+          "orders": [
+            [
+              "indizea",
+              "buy",
+              60
+            ]
+          ],
+          "reason": "Txertaketa hasi da eta ekonomia irekiko da. Indizea erosiko dut."
+        },
+        {
+          "orders": [],
+          "reason": "Inflazioa altua da, baina akzioak mantenduko ditut."
+        },
+        {
+          "orders": [],
+          "reason": "Gerra txarra da, baina 2020an saldu nuen eta gaizki atera zitzaidan. Ez dut salduko."
+        },
+        {
+          "orders": [],
+          "reason": "Ondo doa. Mantendu."
+        },
+        {
+          "orders": [],
+          "reason": "Mantendu."
+        },
+        {
+          "orders": [],
+          "reason": "Mantendu."
+        },
+        {
+          "orders": [],
+          "reason": "Beti berreskuratzen da. Mantendu."
+        }
+      ],
+      "reflection": [
+        {
+          "turn": 1,
+          "verdict": "change",
+          "why": "Gaizki atera zen, burtsa gero igo zelako."
+        },
+        {
+          "turn": 3,
+          "verdict": "keep",
+          "why": "Ondo atera zen, irabazi nuelako."
+        }
+      ],
+      "grading": {
+        "data": [
+          1,
+          "Arrazoi gehienak orokorrak dira («beti doa ondo», «mantendu») eta ez dute daturik aipatzen. 2021eko txertoaren arrazoia salbuespena da."
+        ],
+        "infl": [
+          1,
+          "Azalpenak balio nominala bakarrik ikusten du; ez du prezioen aldaketa aipatzen."
+        ],
+        "risk": [
+          1,
+          "Hasieran diruaren % 80 bi sektoretan jarri zuen, eta martxoan izuz saldu zuen jaitsieraren ondoren. 2022an ez zuen saldu: zerbait ikasi zuen, baina ez du arriskuaz hitz egiten."
+        ],
+        "refl": [
+          1,
+          "Emaitzaren arabera epaitzen du: «gaizki atera zen», «ondo atera zen». Feedbackerako galdera: orduko informazioarekin, berdin erabakiko zenuke?"
+        ]
+      }
+    }
+  }
+}

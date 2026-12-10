@@ -17,12 +17,21 @@ const news = JSON.parse(src('data/news.json'));
 const sources = JSON.parse(src('data/sources.json'));
 const glossary = JSON.parse(src('data/glossary.json'));
 const eu = JSON.parse(src('data/eu.json'));
+const guide = JSON.parse(src('data/guide.json'));
 const appJs = src('app.js');
 
 // 1. Datuen balidazioa
 const errors = E.validate({ scenarios: catalog.scenarios, assets: catalog.assets, series, macro, news, sources, glossary });
 
 // 2. Interfazeko testu guztiak eu.json-en daude?
+// Gidako adibide-partidak: eszenatokiko aktiboak eta txanda kopurua.
+for (const [sid, ex] of Object.entries(guide.examples)) {
+  const sc = catalog.scenarios.find((x) => x.id === sid);
+  if (!sc) { errors.push(`guide.json: ${sid} eszenatokia ez dago`); continue; }
+  if (ex.turns.length !== sc.turns.length - 1) errors.push(`guide.json: ${sid} adibideak ${ex.turns.length} txanda ditu, ${sc.turns.length - 1} behar dira`);
+  for (const tu of ex.turns) for (const [a] of tu.orders) if (!sc.assets.includes(a)) errors.push(`guide.json: ${sid} ${a} aktiboa ez dago`);
+  for (const m of guide.moments[sid] || []) if (!(m.turn < sc.turns.length - 1)) errors.push(`guide.json: ${sid} une gakoa ${m.turn}`);
+}
 const used = new Set([...appJs.matchAll(/\bt\('([^']+)'/g)].map((m) => m[1]).concat([...appJs.matchAll(/T\['([^']+)'\]/g)].map((m) => m[1])));
 for (const k of used) if (!k.endsWith('.') && !(k in eu)) errors.push(`eu.json: "${k}" gakoa falta da`);
 // Gako dinamikoak: ntype.*, side.*, rel.*, status.*, err.*
@@ -39,7 +48,7 @@ if (errors.length) {
 
 // 3. Fitxategi bakarra
 const logo = 'data:image/png;base64,' + readFileSync(join(root, 'src/img/lasalle-donostia.png')).toString('base64');
-const data = { catalog, series, macro, news, sources, glossary, eu, logo, testData: series.some((r) => r.reliability === 'proba' || r.reliability === 'hurbilekoa') };
+const data = { catalog, series, macro, news, sources, glossary, eu, guide, logo, testData: series.some((r) => r.reliability === 'proba' || r.reliability === 'hurbilekoa') };
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
 const html = src('index.template.html')
   .replace('/*STYLE*/', () => src('style.css'))

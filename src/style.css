@@ -259,11 +259,26 @@ table.res tr.wrow td { padding-top: 0; }
 table.res tr:has(+ tr.wrow) td { border-bottom: 0; }
 details.writing ul { margin: 2px 0 6px; padding-left: 18px; }
 details.writing p { margin: 6px 0 2px; }
-@media print { .rubric-d { display: none; } .refl select { appearance: none; border: 0; } }
+@media print { .rubric-d:not(.ex-d) { display: none; } .refl select { appearance: none; border: 0; } }
 
 /* Dibertsifikazioa */
 .div-t tr.me td { font-weight: 750; }
 .div-t .dot { vertical-align: middle; margin-right: 4px; }
+
+/* Irakaslearen gida */
+.guide-doc .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.sessions { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.session { background: var(--card); border-radius: var(--r); box-shadow: var(--shadow); padding: 16px 18px; }
+.session h3 { margin: 0 0 8px; font-size: 17px; color: var(--teal); }
+.session ol { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 15px; line-height: 1.45; }
+table.moments td { vertical-align: top; }
+table.moments .m-date { white-space: nowrap; font-weight: 650; width: 1%; }
+.lvl { display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.lvl.l1 { background: var(--down-bg); color: var(--down); }
+.lvl.l2 { background: var(--gold-bg); color: var(--gold-ink); }
+.lvl.l3 { background: #e3f4ea; color: var(--up); }
+.t-head .btn { margin-right: auto; }
+@media print { .session { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; } table.moments tr, table.rubric tr { break-inside: avoid; } }
 
 /* Txostena */
 .rep-head { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px; align-items: end; }

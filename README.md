@@ -25,6 +25,8 @@ Kontzeptu bakoitza erabaki bat hartzeko behar denean agertzen da:
    arrazoiak eta gero gertatu zena, eta **bi erabakiren hausnarketa** (orduko informazioarekin, mantendu ala aldatu).
 5. **Irakaslearen panela** (`#irakaslea`): desblokeo-kodeak, ikasleen JSONak inportatzea, emaitzen banaketa,
    ikasle bakoitzaren idatziak eta **errubrika** (4 irizpide, 3 maila).
+6. **Irakaslearen gida** (`#gida`, inprimagarria): hiru saioko plana, une gakoak eszenatoki bakoitzean,
+   ebaluazioa eta bi adibide-partida errubrikarekin ebaluatzen praktikatzeko (`src/data/guide.json`).
 
 ## Datuak
 

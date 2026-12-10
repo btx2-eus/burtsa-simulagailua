@@ -380,5 +380,22 @@
   "div.ret.worse": "Errentagarritasunean, zure aukeraketak zorro banatuak baino gutxiago eman zuen: urteko {diff} gutxiago.",
   "div.ret.same": "Errentagarritasunean, zure aukeraketak eta zorro banatuak antzeko emaitza izan zuten.",
   "div.extremes": "Dena aktibo bakar batean jartzea txanpon bat botatzea bezalakoa da: {best} aukeratuta, urteko {bestReal} erreala; {worst} aukeratuta, {worstReal}, eta {worstDD}ko galera bat bidean. Hasieran inork ez zekien zein izango zen onena. Banatzeak ez dizu emaitzarik onena ematen, baina txarrenetik babesten zaitu.",
-  "div.note": "Zorro banatua eta muturrak dibidenduekin eta komisiorik gabe kalkulatu dira; zorro banatua txanda bakoitzean berriro orekatzen da."
+  "div.note": "Zorro banatua eta muturrak dibidenduekin eta komisiorik gabe kalkulatu dira; zorro banatua txanda bakoitzean berriro orekatzen da.",
+  "nav.guide": "Irakaslearen gida",
+  "guide.print": "Inprimatu gida",
+  "guide.before": "Prestatu aurretik",
+  "guide.sessions": "Hiru saio",
+  "guide.moments": "Une gakoak",
+  "guide.moments.lead": "Gelditu eta eztabaidatu une hauetan. Txanda bereziak ezustean iristen dira: ikasleek ez dakite zer datorren.",
+  "guide.grading": "Nola ebaluatu",
+  "guide.examples": "Adibide-partidak: praktikatu ebaluatzen",
+  "guide.examples.lead": "Bi ikasle asmatu, eszenatoki bakoitzeko bat. Gehitu panelera, ireki haien idatziak, ebaluatu errubrikarekin eta alderatu zure ebaluazioa hemengo proposamenarekin.",
+  "guide.examples.add": "Gehitu adibide-partidak panelera",
+  "guide.ex.level": "Maila",
+  "guide.ex.why": "Zergatik",
+  "teach.examples": "Adibide-partidak gehitu (2)",
+  "teach.examples.added": "{n} adibide-partida gehitu dira. Ireki haien idatziak eta ebaluatu errubrikarekin.",
+  "teach.extag": "adibidea",
+  "guide.practical": "Ohar praktikoak",
+  "guide.ex.show": "Ikusi gure proposamena (zuk ebaluatu ondoren)"
 }
