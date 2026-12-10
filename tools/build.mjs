@@ -63,9 +63,15 @@ if (errors.length) {
 // Inter (OFL 1.1), latindar azpimultzoa, lineaz kanpo erabiltzeko txertatuta.
 const fontFace = `@font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap; src: url(data:font/woff2;base64,${readFileSync(join(root, 'src/fonts/inter-latin.woff2')).toString('base64')}) format("woff2"); }`;
 const logo = 'data:image/png;base64,' + readFileSync(join(root, 'src/img/lasalle-donostia.png')).toString('base64');
+// Fabikonoa: SVG nabigatzaile berrientzat, PNG (180 px) Safarirentzat, eta ertz zuzeneko PNG iPhoneko hasierako pantailarentzat.
+const favSvg = 'data:image/svg+xml,' + encodeURIComponent(src('img/favicon.svg').trim());
+const favPng = 'data:image/png;base64,' + readFileSync(join(root, 'src/img/favicon-180.png')).toString('base64');
+const favApple = 'data:image/png;base64,' + readFileSync(join(root, 'src/img/apple-touch-icon.png')).toString('base64');
+const favicon = `<link rel="icon" type="image/svg+xml" href="${favSvg}">\n<link rel="icon" type="image/png" sizes="180x180" href="${favPng}">\n<link rel="apple-touch-icon" href="${favApple}">`;
 const data = { catalog, series, macro, news, sources, glossary, eu, guide, logo, testData: series.some((r) => r.reliability === 'proba' || r.reliability === 'hurbilekoa') };
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
 const html = src('index.template.html')
+  .replace('<!--FAVICON-->', () => favicon)
   .replace('/*STYLE*/', () => src('style.css').replace('/*FONT*/', () => fontFace))
   .replace('/*DATA*/', () => json)
   .replace('/*ENGINE*/', () => src('engine.js'))
