@@ -51,11 +51,14 @@
   function isStale(saved, sc) { return saved.dv !== E.dataFingerprint(dataFor(sc)); }
   function save() {
     if (!G) return;
-    store.set(SAVE_KEY, { state: G.state, view: G.view, unlocked: G.unlocked, dv: E.dataFingerprint(G.data) });
+    // pending: txanda honetako zirriborroa (aukerakoa; bertsio zaharrek ez dute behar).
+    const draft = G.view === 'txanda' && (Object.keys(G.pending.orders).length || G.pending.reason || G.pending.pred) ? { turn: G.state.turn, orders: G.pending.orders, reason: G.pending.reason, pred: G.pending.pred || null } : null;
+    store.set(SAVE_KEY, { state: G.state, view: G.view, unlocked: G.unlocked, dv: E.dataFingerprint(G.data), pending: draft });
   }
   function startGame(sc, opts) {
     const data = dataFor(sc);
     G = { sc, data, state: E.newGame(sc, data, opts), view: opts.scene === false ? 'sarrera' : 'eszena', pending: { orders: {}, reason: '' }, unlocked: 0 };
+    atHome = false;
     save();
   }
   function resumeGame() {
@@ -63,8 +66,10 @@
     if (!s?.state) return false;
     const sc = scenario(s.state.scenarioId);
     if (!sc?.available || isStale(s, sc)) return false;
-    G = { sc, data: dataFor(sc), state: s.state, view: s.view && s.view !== 'hasiera' ? s.view : 'txanda', pending: { orders: {}, reason: '' }, unlocked: s.unlocked || 0 };
+    const draft = s.pending && s.pending.turn === s.state.turn ? { orders: s.pending.orders || {}, reason: s.pending.reason || '', pred: s.pending.pred || undefined } : null;
+    G = { sc, data: dataFor(sc), state: s.state, view: s.view && s.view !== 'hasiera' ? s.view : 'txanda', pending: draft || { orders: {}, reason: '' }, unlocked: s.unlocked || 0 };
     if (G.view === 'blokeoa' || G.view === 'txanda') G.view = needsLock() ? 'blokeoa' : 'txanda';
+    atHome = false;
     return true;
   }
   const needsLock = () => G.state.mode === 'sinkronizatua' && G.state.turn > 0 && G.unlocked < G.state.turn;
@@ -140,98 +145,239 @@
     };
   }
 
+  // ---------- Ikonoak eta ilustrazioak (SVG lokalak) ----------
+  const ICON = {
+    logo: '<svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#253b68"/><path d="M7 26h20" stroke="#b9c4d8" stroke-width="1.5"/><rect x="9" y="18" width="3.5" height="8" rx="1" fill="#fff"/><rect x="15.25" y="14" width="3.5" height="12" rx="1" fill="#fff"/><rect x="21.5" y="16" width="3.5" height="10" rx="1" fill="#fff"/><path d="M8 13.5l6.5-4.5 5 3 7-5" fill="none" stroke="#e9b220" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26.5" cy="7" r="2" fill="#e9b220"/></svg>',
+    teacher: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>',
+    search: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>'
+  };
+  const HERO_BG = (() => {
+    let s = '<svg class="hero-bg" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#2a3d61" stroke-width="1">';
+    for (let x = 0; x <= 1200; x += 60) s += `<line x1="${x}" y1="0" x2="${x}" y2="420"/>`;
+    for (let y = 0; y <= 420; y += 60) s += `<line x1="0" y1="${y}" x2="1200" y2="${y}"/>`;
+    s += '</g><g fill="#2a3d61">';
+    const hs = [40, 64, 52, 80, 70, 96, 88, 120, 104, 140, 128, 150, 170, 158, 190, 176, 210, 230, 214, 250];
+    hs.forEach((h, k) => { s += `<rect x="${620 + k * 28}" y="${400 - h}" width="14" height="${h}" rx="2"/>`; });
+    s += '</g><polyline fill="none" stroke="#e9b220" stroke-opacity=".55" stroke-width="2.5" stroke-linejoin="round" points="560,330 640,300 700,318 760,262 820,280 880,214 940,236 1000,170 1060,186 1120,120 1180,96"/></svg>';
+    return s;
+  })();
+  /** Eszenatoki-txartelen ilustrazioak: motibo abstraktuak, gertaerarik aurreratu gabe. */
+  function scenArt(id) {
+    const grid = '<g stroke="#22355a" stroke-width="1">' + [35, 70, 105].map((y) => `<line x1="0" y1="${y}" x2="320" y2="${y}"/>`).join('') + [64, 128, 192, 256].map((x) => `<line x1="${x}" y1="0" x2="${x}" y2="140"/>`).join('') + '</g>';
+    const wrap = (inner) => `<svg viewBox="0 0 320 140" role="img" aria-hidden="true"><rect width="320" height="140" fill="#111d31"/>${grid}${inner}</svg>`;
+    if (id === '1990') {
+      const stars = Array.from({ length: 12 }, (_, k) => { const a = k / 12 * Math.PI * 2; return `<circle cx="${(262 + Math.cos(a) * 30).toFixed(1)}" cy="${(52 + Math.sin(a) * 30).toFixed(1)}" r="3" fill="#e9b220"/>`; }).join('');
+      return wrap(`<g transform="rotate(-6 90 80)"><rect x="28" y="26" width="128" height="96" rx="3" fill="#fbf6ee"/><rect x="38" y="36" width="108" height="10" fill="#172033"/>${[54, 62, 70, 78, 86, 94, 102, 110].map((y) => `<rect x="38" y="${y}" width="50" height="3" fill="#b8ab96"/><rect x="96" y="${y}" width="50" height="3" fill="#b8ab96"/>`).join('')}</g>${stars}<polyline fill="none" stroke="#e9b220" stroke-width="2.5" points="170,122 200,112 222,116 246,98 270,104 300,84"/>`);
+    }
+    if (id === '2010') {
+      const cols = [0, 1, 2, 3, 4].map((k) => `<rect x="${44 + k * 22}" y="62" width="10" height="46" fill="#b9c4d8"/>`).join('');
+      return wrap(`<path d="M34 58 L100 30 L166 58 Z" fill="#b9c4d8"/><rect x="34" y="58" width="132" height="5" fill="#b9c4d8"/>${cols}<rect x="30" y="108" width="140" height="6" fill="#b9c4d8"/>${[0, 1, 2, 3, 4, 5].map((k) => `<rect x="${190 + k * 20}" y="${120 - [40, 52, 30, 64, 48, 36][k]}" width="12" height="${[40, 52, 30, 64, 48, 36][k]}" rx="2" fill="#253b68"/>`).join('')}<polyline fill="none" stroke="#e9b220" stroke-width="2.5" points="186,44 212,58 236,52 258,76 282,64 306,70"/>`);
+    }
+    if (id === '2020') {
+      const mer = [0.35, 0.7].map((f) => `<ellipse cx="250" cy="70" rx="${(44 * f).toFixed(1)}" ry="44" fill="none" stroke="#3b5689" stroke-width="1.5"/>`).join('');
+      return wrap(`<rect x="40" y="22" width="150" height="98" rx="8" fill="#1a2a47" stroke="#b9c4d8" stroke-width="2"/><rect x="52" y="34" width="60" height="6" rx="3" fill="#b9c4d8"/><polyline fill="none" stroke="#e9b220" stroke-width="2.5" stroke-linejoin="round" points="54,96 78,88 98,92 118,70 140,78 160,56 178,60"/><rect x="52" y="104" width="126" height="2" fill="#3b5689"/><circle cx="250" cy="70" r="44" fill="none" stroke="#b9c4d8" stroke-width="2"/>${mer}<line x1="206" y1="70" x2="294" y2="70" stroke="#3b5689" stroke-width="1.5"/><line x1="214" y1="48" x2="286" y2="48" stroke="#3b5689" stroke-width="1.5"/><line x1="214" y1="92" x2="286" y2="92" stroke="#3b5689" stroke-width="1.5"/>`);
+    }
+    return wrap('<polyline fill="none" stroke="#b9c4d8" stroke-width="2" points="20,110 70,96 120,102 170,80 220,88 270,62 300,66"/>');
+  }
+
   // ---------- Oinarrizko egitura ----------
+  let atHome = true; // hasierako pantaila erakutsi, partida bat memorian egon arren
+  function route() {
+    const h = location.hash.slice(1);
+    if (h) return { glosarioa: 'hiztegia' }[h] || h;
+    return !G || atHome || G.view === 'hasiera' ? 'hasiera' : 'simulazioa';
+  }
+  const TEACHER_ROUTES = ['irakaslea', 'gida', 'nola-egin-dugu'];
   function shell(inner, opts) {
     opts = opts || {};
-    const sc = G?.sc;
-    const sub = opts.sub ?? (sc ? `${esc(sc.label)} · ${esc(sc.title)}` : '');
-    return `<header class="top">
-      <button class="brand" data-act="home" aria-label="${esc(t('nav.home'))}">${D.logo ? `<img class="logo" src="${D.logo}" alt="La Salle Donostia" width="109" height="50"><span class="brand-sep" aria-hidden="true"></span>` : ''}${esc(t('app.title'))}</button>
-      <span class="sub">${sub}</span>
-      <nav>
-        <a href="#glosarioa">${esc(t('nav.glossary'))}</a>
-        <a href="#nola-egin-dugu">${esc(t('nav.how'))}</a>
+    const r = route();
+    const cur = (k) => (r === k ? ' aria-current="page"' : '');
+    const game = G && !atHome && !location.hash && G.view !== 'hasiera';
+    const tz = TEACHER_ROUTES.includes(r);
+    return `<a class="skip" href="#main" data-act="skip">${esc(t('nav.skip'))}</a>
+    <header class="top">
+      <button class="brand" data-act="home" aria-label="${esc(t('nav.home.aria'))}">${ICON.logo}<span class="wm"><b>BURTSA <span>LAB</span></b><small>${esc(t('app.subtitle'))}</small></span></button>
+      <nav class="mainnav" aria-label="${esc(t('nav.main'))}">
+        <a href="#" data-act="home"${cur('hasiera')}>${esc(t('nav.home'))}</a>
+        <a href="#" data-act="sim"${cur('simulazioa')}>${esc(t('nav.sim'))}</a>
+        <a href="#hiztegia"${cur('hiztegia')}>${esc(t('nav.glossary'))}</a>
+        <a href="#laguntza"${cur('laguntza')}>${esc(t('nav.help'))}</a>
       </nav>
+      <a class="tlink" href="#irakaslea"${tz ? ' aria-current="page"' : ''}>${ICON.teacher}<span>${esc(t('nav.teacher'))}</span></a>
+      ${D.logo ? `<span class="ls"><img src="${D.logo}" alt="La Salle Donostia" width="57" height="26"></span>` : ''}
     </header>
-    ${D.testData ? `<div class="testflag" role="note">${esc(t('flag.testdata'))} <a href="#nola-egin-dugu">${esc(t('flag.more'))}</a></div>` : ''}
-    <main>${inner}</main>`;
+    ${tz ? teacherBar(r) : ''}
+    ${game && opts.finbar !== false ? finbar() : ''}
+    ${D.testData && !game ? `<div class="testflag" role="note">${esc(t('flag.testdata'))} <a href="#nola-egin-dugu">${esc(t('flag.more'))}</a></div>` : ''}
+    ${game && opts.flow ? flowSteps(opts.flow) : ''}
+    <main id="main" tabindex="-1">${inner}</main>
+    ${game ? glossDrawer() : ''}
+    <footer class="foot">
+      <nav aria-label="${esc(t('nav.secondary'))}"><a href="#nola-egin-dugu">${esc(t('nav.how'))}</a><a href="#gida">${esc(t('nav.guide'))}</a><a href="#laguntza">${esc(t('nav.help'))}</a></nav>
+      <span>${esc(t('home.privacy'))}</span>
+      <span class="slogan">${esc(t('app.slogan'))}</span>
+    </footer>`;
+  }
+  function teacherBar(r) {
+    const cur = (k) => (r === k ? ' aria-current="page"' : '');
+    return `<div class="tzone-bar"><div class="in"><strong>${esc(t('nav.teacher'))}</strong>
+      <nav aria-label="${esc(t('nav.teacher'))}"><a href="#irakaslea"${cur('irakaslea')}>${esc(t('teach.nav.panel'))}</a><a href="#gida"${cur('gida')}>${esc(t('nav.guide'))}</a><a href="#nola-egin-dugu"${cur('nola-egin-dugu')}>${esc(t('nav.how'))}</a></nav>
+      <span class="local">${esc(t('teach.local'))}</span></div></div>`;
+  }
+
+  /** Partidako finantza-barra: beti egoera errealetik kalkulatua. */
+  function finbar() {
+    const { sc, data, state } = G;
+    const i = state.turn;
+    const date = data.dates[i];
+    const n = data.dates.length - 1;
+    const total = E.totalValue(state, data, i);
+    const real = E.realValue(total, data, i);
+    const ret = total / sc.capital - 1;
+    const doneTurns = G.view === 'txanda' || G.view === 'blokeoa' ? i : Math.min(i, n);
+    const turnTxt = state.finished ? t('fb.finished') : t('turn.counter', { n: String(i + 1), total: String(n) });
+    return `<section class="finbar" aria-label="${esc(t('fb.aria'))}"><div class="fb-in">
+      <div class="fb-where"><strong>${esc(sc.label)} · ${esc(cardTitle(sc))}</strong><span>${esc(fdate(date))} · ${esc(turnTxt)}</span>
+        <div class="progress" role="progressbar" aria-label="${esc(t('fb.progress'))}" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${doneTurns}" aria-valuetext="${esc(t('fb.progress.v', { n: String(doneTurns), total: String(n) }))}"><span style="width:${(doneTurns / n * 100).toFixed(1)}%"></span></div></div>
+      <dl class="fb-kpis">
+        <div><dt>${esc(t('turn.total'))}</dt><dd>${esc(money(total, date))}</dd></div>
+        <div><dt>${esc(t('fb.cash'))}</dt><dd>${esc(money(state.cash, date))}</dd></div>
+        <div><dt>${esc(t('fb.return'))}</dt><dd class="${sgnCls(ret)}">${esc(arrowPct(ret))}</dd></div>
+        <div><dt>${esc(t('turn.real'))}</dt><dd title="${esc(t('fb.real.title', { unit: realUnit(sc) }))}">${esc(realMoney(real, sc))}</dd></div>
+      </dl>
+      <div class="fb-tools"><button class="btn onnavy" data-act="drawer" aria-controls="drawer" aria-expanded="false">${esc(t('nav.glossary'))}</button></div>
+    </div></section>`;
+  }
+  const sgnCls = (x) => (x > 0.00005 ? 'up' : x < -0.00005 ? 'down' : '');
+  /** Ehunekoa zeinu, gezi eta testuarekin (ez kolorearekin bakarrik). */
+  const arrowPct = (x, d) => `${x > 0.00005 ? '▲' : x < -0.00005 ? '▼' : '■'} ${pct(x, d)}`;
+  const cardTitle = (sc) => sc.card?.title || sc.title;
+
+  const FLOW = ['flow.1', 'flow.2', 'flow.3', 'flow.4', 'flow.5', 'flow.6'];
+  function flowSteps(cur) {
+    const c = Array.isArray(cur) ? cur : [cur];
+    const first = Math.min(...c);
+    return `<ol class="flow" aria-label="${esc(t('flow.aria'))}">${FLOW.map((k, n) => `<li class="${n + 1 < first ? 'done' : ''}"${c.includes(n + 1) ? ' aria-current="step"' : ''}><span>${esc(t(k))}</span></li>`).join('')}</ol>`;
   }
 
   function render() {
     clearTimer();
-    const h = location.hash.slice(1);
-    document.body.classList.toggle('proj', G?.state?.mode === 'proiektorea' && !h);
+    const r = route();
+    document.body.classList.toggle('proj', G?.state?.mode === 'proiektorea' && r === 'simulazioa');
+    document.body.classList.toggle('tzone', TEACHER_ROUTES.includes(r));
     let html;
-    if (h === 'irakaslea') html = renderTeacher();
-    else if (h === 'glosarioa') html = renderGlossary();
-    else if (h === 'nola-egin-dugu') html = renderHow();
-    else if (h === 'gida') html = renderGuide();
-    else if (!G || G.view === 'hasiera') html = renderHome();
+    if (r === 'irakaslea') html = renderTeacher();
+    else if (r === 'hiztegia') html = renderGlossary();
+    else if (r === 'laguntza') html = renderHelp();
+    else if (r === 'nola-egin-dugu') html = renderHow();
+    else if (r === 'gida') html = renderGuide();
+    else if (r === 'hasiera') html = renderHome();
     else html = { eszena: renderScene, sarrera: renderIntro, blokeoa: renderLock, txanda: renderTurn, ebazpena: renderResolution, txostena: renderReport }[G.view]();
     app.innerHTML = html;
+    const main = document.getElementById('main');
+    if (main && r !== lastRoute + ':' + (G?.view || '')) main.classList.add('enter');
+    lastRoute = r + ':' + (G?.view || '');
     mountCharts();
     afterRender();
     window.scrollTo(0, 0);
   }
+  let lastRoute = '';
 
   let afterHooks = [];
   function afterRender() { const hs = afterHooks; afterHooks = []; hs.forEach((f) => f()); }
 
   // ---------- Hasiera ----------
-  function renderHome() {
+  let homeSel = null;      // aukeratutako eszenatokia
+  let homeConfirm = null;  // 'discard' | 'overwrite'
+  function savedInfo() {
     const saved = store.get(SAVE_KEY);
-    const savedSc = saved?.state ? scenario(saved.state.scenarioId) : null;
-    const stale = saved?.state && savedSc ? isStale(saved, savedSc) : false;
-    const resume = stale ? `<div class="resume" role="region" aria-label="${esc(t('home.resume.title'))}">
-        <div><strong>${esc(t('home.resume.title'))}</strong><br>${esc(t('home.resume.stale'))}</div>
-        <div class="row"><button class="btn ghost" data-act="discard">${esc(t('home.resume.discard'))}</button></div>
-      </div>` : saved?.state && savedSc ? `<div class="resume" role="region" aria-label="${esc(t('home.resume.title'))}">
-        <div><strong>${esc(t('home.resume.title'))}</strong><br>${esc(saved.state.finished ? t('home.resume.done', { alias: saved.state.alias, scen: savedSc.label }) : t('home.resume.text', { alias: saved.state.alias, scen: savedSc.label, turn: String(saved.state.turn + 1), total: String(savedSc.turns.length - 1) }))}</div>
-        <div class="row"><button class="btn primary" data-act="resume">${esc(t('home.resume.go'))}</button><button class="btn ghost" data-act="discard">${esc(t('home.resume.discard'))}</button></div>
-      </div>` : '';
-    const cards = CAT.scenarios.map((s) => `<label class="scen${s.available ? '' : ' off'}">
-        <input type="radio" name="scen" value="${esc(s.id)}" ${s.available ? '' : 'disabled'} ${s.id === '1990' ? 'checked' : ''}>
-        <span class="scen-y">${esc(s.label)}</span>
-        <span class="scen-t">${esc(s.title)}</span>
-        <span class="scen-l">${esc(s.lesson)}</span>
-        ${s.available ? `<span class="tag ok">${esc(t('home.pilot'))}</span>` : `<span class="tag">${esc(t('home.soon'))}</span>`}
-      </label>`).join('');
+    const sc = saved?.state ? scenario(saved.state.scenarioId) : null;
+    if (!saved?.state || !sc) return null;
+    return { saved, sc, stale: isStale(saved, sc) };
+  }
+  function renderHome() {
+    const si = savedInfo();
+    const confirmBox = (kind) => `<div class="confirm" role="alert"><p>${esc(t(kind === 'discard' ? 'home.confirm.discard' : 'home.confirm.overwrite', si ? { alias: si.saved.state.alias, scen: si.sc.label } : {}))}</p>
+      <div class="row"><button class="btn danger" data-act="${kind === 'discard' ? 'discard-yes' : 'overwrite-yes'}">${esc(t(kind === 'discard' ? 'home.confirm.discard.yes' : 'home.confirm.overwrite.yes'))}</button><button class="btn ghost" data-act="confirm-no">${esc(t('home.confirm.no'))}</button></div></div>`;
+    let resume = '';
+    if (si) {
+      const st = si.saved.state;
+      const txt = si.stale ? t('home.resume.stale') : st.finished ? t('home.resume.done', { alias: st.alias, scen: si.sc.label }) : t('home.resume.text', { alias: st.alias, scen: si.sc.label, turn: String(st.turn + 1), total: String(si.sc.turns.length - 1) });
+      resume = `<div class="resume card" role="region" aria-label="${esc(t('home.resume.title'))}">
+        <div><p><strong>${esc(t('home.resume.title'))}</strong></p><p class="muted">${esc(txt)}</p></div>
+        <div class="row">${si.stale ? '' : `<button class="btn dark" data-act="resume">${esc(t('home.resume.go'))}</button>`}<button class="btn ghost danger" data-act="discard">${esc(t('home.resume.discard'))}</button></div>
+        ${homeConfirm === 'discard' ? confirmBox('discard') : ''}
+      </div>`;
+    }
+    const cards = CAT.scenarios.slice().sort((a, b) => (b.available - a.available) || a.id.localeCompare(b.id)).map((s) => {
+      const on = s.available;
+      const sel = homeSel === s.id;
+      const tags = on ? [t('home.card.turns', { n: String(s.turns.length - 1) }), t(s.currency === 'EUR' ? 'home.card.eur' : 'home.card.pta')] : [t('home.soon')];
+      return `<article class="scard${on ? '' : ' off'}${sel ? ' sel' : ''}" aria-labelledby="sc-${esc(s.id)}">
+        <span class="art">${scenArt(s.id)}</span>
+        <div class="scard-b">
+          <span class="scard-y">${esc(t('home.card.decade', { y: yr(+s.label.slice(0, 4)) }))} · ${esc(s.label)}</span>
+          <h3 id="sc-${esc(s.id)}">${esc(on ? cardTitle(s) : s.title)}</h3>
+          <p>${esc(on ? (s.card?.desc || s.lesson) : s.lesson)}</p>
+          <div class="scard-meta">${tags.map((x, k) => `<span class="tag${on && k === 0 ? ' ok' : ''}">${esc(x)}</span>`).join('')}</div>
+          ${on ? `<button class="btn ${sel ? 'dark' : ''}" data-act="pick" data-id="${esc(s.id)}" aria-pressed="${sel}">${esc(t(sel ? 'home.card.picked' : 'home.card.pick'))}</button>` : ''}
+        </div>
+      </article>`;
+    }).join('');
     const radio = (name, val, label, desc, checked) => `<label class="opt"><input type="radio" name="${name}" value="${val}" ${checked ? 'checked' : ''}><span><strong>${esc(label)}</strong>${desc ? `<small>${esc(desc)}</small>` : ''}</span></label>`;
     const check = (id, label, desc, checked) => `<label class="opt"><input type="checkbox" id="${id}" ${checked ? 'checked' : ''}><span><strong>${esc(label)}</strong>${desc ? `<small>${esc(desc)}</small>` : ''}</span></label>`;
-    return shell(`<section class="band home">
-      <div class="home-head">
-        <h1>${esc(t('home.title'))}</h1>
-        <p class="lead">${esc(t('home.lead'))}</p>
-      </div>
-      ${resume}
-      <form id="start-form" class="home-grid" novalidate>
-        <fieldset class="scen-list"><legend>${esc(t('home.scenarios'))}</legend>${cards}</fieldset>
-        <div class="setup">
-          <label class="field" for="f-alias"><span>${esc(t('home.alias'))}</span>
-            <input id="f-alias" name="alias" maxlength="20" autocomplete="off" required placeholder="${esc(t('home.alias.ph'))}">
-            <small>${esc(t('home.alias.help'))}</small></label>
-          <fieldset><legend>${esc(t('home.level'))}</legend>
-            ${radio('level', 'erraza', t('level.erraza'), t('level.erraza.desc'), true)}
-            ${radio('level', 'zaila', t('level.zaila'), t('level.zaila.desc'))}
-          </fieldset>
-          <fieldset><legend>${esc(t('home.mode'))}</legend>
-            ${radio('mode', 'librea', t('mode.librea'), t('mode.librea.desc'), true)}
-            ${radio('mode', 'sinkronizatua', t('mode.sinkronizatua'), t('mode.sinkronizatua.desc'))}
-            ${radio('mode', 'proiektorea', t('mode.proiektorea'), t('mode.proiektorea.desc'))}
-          </fieldset>
-          <fieldset><legend>${esc(t('home.options'))}</legend>
-            ${check('o-scene', t('opt.scene'), t('opt.scene.desc'), true)}
-            ${check('o-guided', t('opt.guided'), t('opt.guided.desc'), true)}
-            ${check('o-reason', t('opt.reason'), t('opt.reason.desc'), true)}
-            ${check('o-countdown', t('opt.countdown'), t('opt.countdown.desc'), false)}
-            ${check('o-reinvest', t('opt.reinvest'), t('opt.reinvest.desc'), false)}
-          </fieldset>
-          <p class="err" id="start-err" role="alert"></p>
-          <button class="btn primary big" type="submit">${esc(t('home.start'))}</button>
+    const ss = homeSel ? scenario(homeSel) : null;
+    const setup = ss ? `<form id="start-form" class="setup card" novalidate aria-labelledby="setup-h">
+        <h2 id="setup-h" tabindex="-1">${esc(t('home.setup', { scen: `${ss.label} · ${cardTitle(ss)}` }))}</h2>
+        <input type="hidden" name="scen" value="${esc(ss.id)}">
+        <label class="field" for="f-alias"><span>${esc(t('home.alias'))}</span>
+          <input id="f-alias" name="alias" maxlength="20" autocomplete="off" required placeholder="${esc(t('home.alias.ph'))}" aria-describedby="alias-help">
+          <small id="alias-help">${esc(t('home.alias.help'))}</small></label>
+        <fieldset><legend>${esc(t('home.level'))}</legend>
+          ${radio('level', 'erraza', t('level.erraza'), t('level.erraza.desc'), true)}
+          ${radio('level', 'zaila', t('level.zaila'), t('level.zaila.desc'))}
+        </fieldset>
+        <details class="adv"><summary>${esc(t('home.advanced'))}</summary>
+          <div class="adv-grid">
+            <fieldset><legend>${esc(t('home.mode'))}</legend>
+              ${radio('mode', 'librea', t('mode.librea'), t('mode.librea.desc'), true)}
+              ${radio('mode', 'sinkronizatua', t('mode.sinkronizatua'), t('mode.sinkronizatua.desc'))}
+              ${radio('mode', 'proiektorea', t('mode.proiektorea'), t('mode.proiektorea.desc'))}
+            </fieldset>
+            <fieldset><legend>${esc(t('home.options'))}</legend>
+              ${check('o-scene', t('opt.scene'), t('opt.scene.desc'), true)}
+              ${check('o-guided', t('opt.guided'), t('opt.guided.desc'), true)}
+              ${check('o-reason', t('opt.reason'), t('opt.reason.desc'), true)}
+              ${check('o-countdown', t('opt.countdown'), t('opt.countdown.desc'), false)}
+              ${check('o-reinvest', t('opt.reinvest'), t('opt.reinvest.desc'), false)}
+            </fieldset>
+          </div>
+        </details>
+        ${homeConfirm === 'overwrite' ? confirmBox('overwrite') : ''}
+        <p class="err" id="start-err" role="alert"></p>
+        <div class="go"><button class="btn primary big" type="submit">${esc(t('home.start'))}</button><button class="btn ghost" type="button" data-act="unpick">${esc(t('home.setup.back'))}</button></div>
+      </form>` : '';
+    return shell(`<section class="hero" aria-labelledby="hero-h">${HERO_BG}
+      <div class="hero-in">
+        <div>
+          <p class="kicker">${esc(t('app.subtitle'))}</p>
+          <h1 id="hero-h">${esc(t('home.title'))}</h1>
+          <p class="lead">${esc(t('home.lead'))}</p>
+          <div class="row">
+            <a class="btn primary big" style="width:auto" href="#eszenatokiak" data-act="to-scen">${esc(t('home.cta'))}</a>
+            ${si && !si.stale && !si.saved.state.finished ? `<button class="btn ghost" data-act="resume">${esc(t('home.cta.resume'))}</button>` : ''}
+          </div>
         </div>
-      </form>
-      <p class="foot"><a href="#irakaslea">${esc(t('nav.teacher'))}</a> · <a href="#gida">${esc(t('nav.guide'))}</a> · ${esc(t('home.privacy'))}</p>
-    </section>`, { sub: '' });
+        <div class="pitch"><p>${esc(t('home.pitch.1'))}</p><p>${esc(t('home.pitch.2'))}</p><p class="slogan">${esc(t('app.slogan'))}</p></div>
+      </div>
+    </section>
+    <section class="band" aria-labelledby="eszenatokiak">
+      ${resume}
+      <div class="sec-head"><div><p class="kicker">${esc(t('flow.1'))}</p><h2 id="eszenatokiak" tabindex="-1">${esc(t('home.scenarios'))}</h2></div><p class="note">${esc(t('home.scenarios.note'))}</p></div>
+      <div class="scen-grid">${cards}</div>
+      ${setup}
+      <p class="privacy">${esc(t('home.alias.help'))}</p>
+    </section>`, { finbar: false });
   }
 
   // ---------- Sarrera ----------
@@ -239,13 +385,14 @@
     const sc = G.sc;
     const m = sc.masthead;
     const list = sc.assets.concat(['gordailua']).map((a) => `<li><span class="dot" style="background:${assetColor(a)}"></span><strong>${esc(assetName(a))}</strong><span>${esc(sc.assetDesc?.[a] || CAT.assets[a].desc)}</span></li>`).join('');
-    return shell(`<section class="band intro">
-      <article class="paper" style="--paper:${m.paper};--paper-d:${m.paperDark};--mast:${m.color};--mastfont:${m.font}">
+    return shell(`<section class="band intro ${eraCls(sc)}">
+      <article class="paper ${eraCls(sc)}">
         <div class="mast"><span class="mast-name">${esc(m.name)}</span><span class="mast-date">${esc(fdate(sc.turns[0].date))}</span></div>
         <h1 class="paper-h">${esc(sc.title)}</h1>
         <p class="paper-lead">${esc(sc.context)}</p>
       </article>
       <div class="intro-side">
+        <p class="kicker">${esc(t('flow.2'))}</p>
         <div class="kpi"><span>${esc(t('intro.capital'))}</span><strong>${esc(money(sc.capital, sc.turns[0].date))}</strong></div>
         <h2>${esc(t('intro.assets'))}</h2>
         <ul class="assets">${list}</ul>
@@ -260,7 +407,7 @@
         </ul>
         <button class="btn primary big" data-act="begin">${esc(t('intro.begin'))}</button>
       </div>
-    </section>`);
+    </section>`, { flow: 2 });
   }
 
   // ---------- Hasierako eszena: akzio bat, bi pertsona ----------
@@ -281,7 +428,7 @@
     const dots = Array.from({ length: SCENE_N }, (_, i) => `<span class="sdot${i < k ? ' done' : i === k ? ' on' : ''}"></span>`).join('');
     return shell(`<section class="band scene">
       <div class="scene-head"><h1>${esc(t('scene.title'))}</h1><p class="lead">${esc(t('scene.lead'))}</p></div>
-      <div class="scene-card">
+      <div class="scene-card card">
         <div class="scene-top"><span class="sdots" aria-hidden="true">${dots}</span><span class="small muted">${esc(t('scene.step', { n: String(n), total: String(SCENE_N) }))}</span></div>
         <h2>${esc(t(`scene.${n}.title`))}</h2>
         <p class="scene-text">${esc(t(`scene.${n}.text`, vars))}</p>
@@ -291,11 +438,11 @@
         <div class="scene-fb" aria-live="polite">${ans != null ? `<p><strong class="${ans === ok ? 'up' : 'down'}">${esc(t(ans === ok ? 'scene.ok' : 'scene.no'))}</strong> ${esc(t(`scene.${n}.fb`))}</p>` : ''}</div>
         <p class="err" id="scene-err" role="alert"></p>
         <div class="row">
-          <button class="btn primary" data-act="scene-next">${esc(t(n === SCENE_N ? 'scene.end' : 'scene.next'))}</button>
+          <button class="btn dark" data-act="scene-next">${esc(t(n === SCENE_N ? 'scene.end' : 'scene.next'))}</button>
           <button class="btn ghost" data-act="scene-skip">${esc(t('scene.skip'))}</button>
         </div>
       </div>
-    </section>`);
+    </section>`, { flow: 2 });
   }
 
   // ---------- Blokeoa (modu sinkronizatua) ----------
@@ -307,18 +454,20 @@
       <form id="lock-form" class="lock-form" novalidate>
         <label for="f-code" class="sr">${esc(t('lock.label'))}</label>
         <input id="f-code" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="off" placeholder="0000">
-        <button class="btn primary" type="submit">${esc(t('lock.go'))}</button>
+        <button class="btn dark" type="submit">${esc(t('lock.go'))}</button>
       </form>
       <p class="err" role="alert">${G.lockError ? esc(t('lock.error')) : ''}</p>
-    </section>`);
+    </section>`, { flow: 3 });
   }
 
   // ---------- Txanda ----------
-  function newsHTML(n, level) {
+  const eraCls = (sc) => (+sc.id < 2000 ? 'era-print' : 'era-digital');
+  function newsHTML(n, level, main) {
     let body = esc(n.body);
     if (level === 'erraza') body = linkGlossary(body);
-    return `<article class="news t-${esc(n.type)}">
-      <div class="news-meta"><span class="ntype">${esc(t('ntype.' + n.type))}</span></div>
+    // Berri guztiek itxura bera dute eta ez dute kategoria-etiketarik: «Zarata» edo «Zurrumurrua» etiketek
+    // aurretik esango liokete ikasleari zein berri ez den fidagarria. Kategoriak irakaslearen oharretan bakarrik.
+    return `<article class="news${main ? ' main' : ''}">
       <h3>${esc(n.title)}</h3>
       <p>${body}</p>
     </article>`;
@@ -328,15 +477,103 @@
     const used = new Set();
     return escapedText.replace(/[\p{L}-]+/gu, (w) => {
       const lw = w.toLowerCase();
-      const gi = D.glossary.findIndex((g, k) => !used.has(k) && g.forms.some((f) => lw.startsWith(f)));
+      const gi = D.glossary.findIndex((g, k) => !used.has(k) && g.forms.some((f) => lw.startsWith(f.toLowerCase())));
       if (gi < 0) return w;
       used.add(gi);
-      return `<button type="button" class="gl" data-act="gloss" data-g="${gi}">${w}</button>`;
+      return `<button type="button" class="gl" data-act="gloss" data-g="${gi}" aria-haspopup="dialog">${w}</button>`;
     });
   }
 
   function currentOrders() {
     return Object.entries(G.pending.orders).filter(([, o]) => o.side !== 'hold' && o.pct > 0).map(([asset, o]) => ({ asset, side: o.side, pct: o.pct }));
+  }
+
+  /** Aktibo baten bilakaera txikia, txanda honetara arte bakarrik (etorkizuneko daturik ez). */
+  function sparkline(vals, label) {
+    const v = vals.filter((x) => x > 0 || x === 0);
+    if (v.length < 2) return `<svg class="spark" viewBox="0 0 96 34" role="img" aria-label="${esc(label)}"><line x1="2" y1="17" x2="94" y2="17" stroke="#c5cfdd" stroke-width="1.5" stroke-dasharray="3 3"/></svg>`;
+    const lo = Math.min(...v), hi = Math.max(...v);
+    const X = (k) => 2 + k / (v.length - 1) * 92, Y = (x) => 31 - (x - lo) / (hi - lo || 1) * 28;
+    const col = v[v.length - 1] >= v[0] ? 'var(--up)' : 'var(--down)';
+    const pts = v.map((x, k) => `${X(k).toFixed(1)},${Y(x).toFixed(1)}`).join(' ');
+    return `<svg class="spark" viewBox="0 0 96 34" preserveAspectRatio="none" role="img" aria-label="${esc(label)}"><line x1="2" y1="${Y(v[0]).toFixed(1)}" x2="94" y2="${Y(v[0]).toFixed(1)}" stroke="#c5cfdd" stroke-width="1" stroke-dasharray="2 3" vector-effect="non-scaling-stroke"/><polyline fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke" points="${pts}"/><circle cx="${X(v.length - 1).toFixed(1)}" cy="${Y(v[v.length - 1]).toFixed(1)}" r="2.5" fill="${col}"/></svg>`;
+  }
+
+  const QUICK = [10, 25, 50, 100];
+  function assetCard(a) {
+    const { sc, data, state } = G;
+    const i = state.turn;
+    const date = data.dates[i];
+    const o = G.pending.orders[a] || { side: 'hold', pct: 0 };
+    const v = E.assetValues(state, data, i)[a];
+    const total = E.totalValue(state, data, i);
+    const dead = !(data.price[a][i] > 0);
+    const ch = i > 0 && data.price[a][i - 1] > 0 ? data.price[a][i] / data.price[a][i - 1] - 1 : null;
+    const fromStart = data.price[a][i] / data.price[a][0] - 1;
+    const share = total > 0 ? v / total : 0;
+    const anySell = sc.assets.some((b) => G.pending.orders[b]?.side === 'sell');
+    const seg = ['buy', 'hold', 'sell'].map((sd) => {
+      const dis = (dead && sd !== 'hold') || (sd === 'sell' && !(state.units[a] > 0)) || (sd === 'buy' && state.cash <= 0 && !anySell);
+      return `<label class="seg-o s-${sd}${o.side === sd ? ' on' : ''}${dis ? ' dis' : ''}"><input type="radio" name="side-${a}" value="${sd}" data-asset="${a}" data-field="side" ${o.side === sd ? 'checked' : ''} ${dis ? 'disabled' : ''}>${esc(t('side.' + sd))}</label>`;
+    }).join('');
+    const act = o.side !== 'hold';
+    const basis = o.side === 'sell' ? t('turn.basis.sell') : t('turn.basis.buy');
+    return `<div class="acard${act ? ' act-' + o.side : ''}${dead ? ' dead' : ''}" id="ac-${a}">
+      <div class="ac-head">
+        <div><div class="ac-name"><span class="dot" style="background:${assetColor(a)}" aria-hidden="true"></span><h3>${esc(assetName(a))}</h3>${dead ? ` <span class="tag dead">${esc(t('asset.dead'))}</span>` : ''}</div>
+          <p class="ac-sub">${esc(sc.assetDesc?.[a] || CAT.assets[a].desc)}</p></div>
+        ${sparkline(data.price[a].slice(0, i + 1), t('turn.spark', { asset: assetName(a), change: pct(fromStart) }))}
+      </div>
+      <dl class="ac-stats">
+        <div><dt>${esc(t('turn.price'))}</dt><dd>${esc(E.formatNumber(data.price[a][i], 1))} <small>${esc(t('turn.price.base'))}</small></dd></div>
+        <div><dt>${esc(t('turn.change'))}</dt><dd class="${ch == null ? '' : sgnCls(ch)}">${ch == null ? '–' : esc(arrowPct(ch))}</dd></div>
+        <div><dt>${esc(t('turn.position'))}</dt><dd>${esc(money(v, date))} <small>· ${esc(pctU(share))}</small></dd></div>
+      </dl>
+      <div class="ac-ctl"><div class="seg" role="radiogroup" aria-label="${esc(t('turn.decisionFor', { asset: assetName(a) }))}">${seg}</div></div>
+      <div class="ac-amt" ${act ? '' : 'hidden'}>
+        <p class="basis" id="basis-${a}">${esc(basis)}</p>
+        <div class="quick" role="group" aria-label="${esc(t('turn.quick', { asset: assetName(a) }))}">${QUICK.map((q) => `<button type="button" data-act="quick" data-asset="${a}" data-v="${q}" aria-pressed="${o.pct === q}">${esc(pctU(q / 100))}</button>`).join('')}</div>
+        <div class="slider"><input type="range" min="0" max="100" step="5" value="${o.pct}" data-asset="${a}" data-field="pct" aria-label="${esc(t('turn.pctFor', { asset: assetName(a) }))}" aria-describedby="basis-${a} est-${a}"><output id="pct-${a}">${esc(pctU(o.pct / 100))}</output></div>
+        <p class="est" id="est-${a}" aria-live="polite"></p>
+      </div>
+    </div>`;
+  }
+
+  /** Zorroaren banaketa (eraztun-grafikoa). Agindu zainetan badaude, berretsi aurreko aurreikuspena erakusten da. */
+  function donutHTML() {
+    const { sc, data, state } = G;
+    const i = state.turn;
+    const date = data.dates[i];
+    const orders = currentOrders();
+    const pv = orders.length ? E.previewOrders(state, sc, data, orders) : null;
+    const preview = pv && pv.error !== 'buyOver' && pv.lines.some((l) => !l.error);
+    const units = preview ? pv.units : state.units;
+    const cash = preview ? pv.cash : state.cash;
+    const parts = sc.assets.map((a) => ({ k: a, name: assetName(a), color: assetColor(a), v: Math.max(0, units[a] * (data.price[a][i] || 0)) }))
+      .concat([{ k: 'gordailua', name: t('fb.cash'), color: assetColor('gordailua'), v: Math.max(0, cash) }]);
+    const tot = parts.reduce((x, p) => x + p.v, 0) || 1;
+    const R = 52, C = 2 * Math.PI * R;
+    let acc = 0, arcs = '';
+    for (const p of parts) {
+      const f = p.v / tot;
+      if (f > 0.0005) arcs += `<circle cx="66" cy="66" r="${R}" fill="none" stroke="${p.color}" stroke-width="20" stroke-dasharray="${(f * C).toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-acc * C).toFixed(2)}" transform="rotate(-90 66 66)"/>`;
+      acc += f;
+    }
+    const invested = 1 - parts[parts.length - 1].v / tot;
+    const leg = parts.filter((p) => p.v > 0 || p.k === 'gordailua').map((p) => `<li><span class="dot" style="background:${p.color}" aria-hidden="true"></span><span>${esc(p.name)}</span><span class="num">${esc(money(p.v, date))}</span><span class="num">${esc(pctU(p.v / tot))}</span></li>`).join('');
+    return `${preview ? `<span class="pv-flag">${esc(t('turn.donut.preview'))}</span>` : ''}
+      <div class="donut-wrap"><svg class="donut" viewBox="0 0 132 132" role="img" aria-label="${esc(t('turn.donut.aria', { inv: pctU(invested) }))}"><circle cx="66" cy="66" r="${R}" fill="none" stroke="var(--tint)" stroke-width="20"/>${arcs}<text x="66" y="64" text-anchor="middle">${esc(pctU(invested))}</text><text class="dsub" x="66" y="79" text-anchor="middle">${esc(t('turn.donut.inv'))}</text></svg>
+      <ul class="dleg">${leg}</ul></div>`;
+  }
+
+  function summaryHTML() {
+    const { sc, data, state } = G;
+    const date = data.dates[state.turn];
+    const orders = currentOrders();
+    const pv = E.previewOrders(state, sc, data, orders);
+    if (!orders.length) return `<h3>${esc(t('turn.sum.title'))}</h3><p>${esc(t('turn.sum.none'))}</p>`;
+    const items = pv.lines.map((l) => `<li>${esc(t(l.side === 'buy' ? 'turn.sum.buy' : 'turn.sum.sell', { asset: assetName(l.asset), pct: pctU(l.pct / 100), amount: money(l.amount, date), commission: money(l.commission, date) }))}${l.error ? ` <strong class="down">— ${esc(t('err.' + l.error))}</strong>` : ''}</li>`).join('');
+    return `<h3>${esc(t('turn.sum.title'))}</h3><ul>${items}</ul>${pv.error === 'buyOver' ? `<p class="down"><strong>${esc(t('err.buyOver'))}</strong></p>` : `<p>${esc(t('turn.cashAfter', { amount: money(Math.max(0, pv.cash), date) }))}</p>`}`;
   }
 
   function renderTurn() {
@@ -346,10 +583,6 @@
     const turnCfg = sc.turns[i];
     const tn = (D.news[sc.id] || []).find((x) => x.turn === i) || { news: [] };
     const m = sc.masthead;
-    const values = E.assetValues(state, data, i);
-    const total = E.totalValue(state, data, i);
-    const real = E.realValue(total, data, i);
-    const prevTotal = i > 0 ? state.history[i - 1]?.total : null;
     const dec = state.mode === 'proiektorea';
     const easy = state.level === 'erraza';
     const idx = sc.assets[0];
@@ -366,30 +599,6 @@
         ${state.options.countdown ? `<span class="count" id="count" aria-live="off" role="timer">60</span>` : ''}</div>`;
     }
 
-    const rows = sc.assets.map((a) => {
-      const o = G.pending.orders[a] || { side: 'hold', pct: 0 };
-      const v = values[a];
-      const dead = !(data.price[a][i] > 0);
-      const ch = i > 0 && data.price[a][i - 1] > 0 ? data.price[a][i] / data.price[a][i - 1] - 1 : null;
-      const share = total > 0 ? v / total : 0;
-      const seg = ['hold', 'buy', 'sell'].map((sd) => {
-        const dis = (dead && sd !== 'hold') || (sd === 'sell' && !(state.units[a] > 0)) || (sd === 'buy' && state.cash <= 0 && !sc.assets.some((b) => (G.pending.orders[b]?.side === 'sell')));
-        return `<label class="seg-o${o.side === sd ? ' on' : ''}${dis ? ' dis' : ''}"><input type="radio" name="side-${a}" value="${sd}" data-asset="${a}" data-field="side" ${o.side === sd ? 'checked' : ''} ${dis ? 'disabled' : ''}>${esc(t('side.' + sd))}</label>`;
-      }).join('');
-      return `<div class="arow">
-        <div class="aname"><span class="dot" style="background:${assetColor(a)}"></span><span>${esc(assetName(a))}</span>${dead ? ` <span class="tag">${esc(t('asset.dead'))}</span>` : ''}</div>
-        <div class="aval"><strong>${esc(money(v, date))}</strong><small>${esc(pctU(share))}${ch != null ? ` · <span class="${ch >= 0 ? 'up' : 'down'}">${esc(pct(ch))}</span>` : ''}</small></div>
-        <div class="adec">
-          <div class="seg" role="radiogroup" aria-label="${esc(t('turn.decisionFor', { asset: assetName(a) }))}">${seg}</div>
-          <div class="pct${o.side === 'hold' ? ' hide' : ''}">
-            <input type="range" min="0" max="100" step="5" value="${o.pct}" data-asset="${a}" data-field="pct" aria-label="${esc(t('turn.pctFor', { asset: assetName(a) }))}">
-            <output id="pct-${a}">${esc(pctU(o.pct / 100))}</output>
-          </div>
-          <div class="est" id="est-${a}" aria-live="polite"></div>
-        </div>
-      </div>`;
-    }).join('');
-
     // Lehen txanda gidatua: 1. iragarri, 2. erabaki (3. azaldu ebazpenean).
     const guided = state.options.guided && i === 0;
     const pred = G.pending.pred || {};
@@ -404,45 +613,57 @@
       <p class="step"><span>2</span>${esc(t('guide.s2'))}</p>` : '';
 
     const hints = easy ? `<ul class="hints">
-        <li>${esc(t('hint.deposit', { rate: E.formatPct(data.rate[i] / 100, 1) }))}</li>
-        ${i > 0 ? `<li>${esc(t('hint.inflation', { change: pct(data.cpi[i] / data.cpi[i - 1] - 1) }))}</li>` : ''}
         <li>${esc(t('hint.buybase'))}</li>
+        <li>${esc(t('hint.sellbase'))}</li>
       </ul>` : '';
+    // Informazio ekonomiko osagarria: txanda honetara arteko datuak bakarrik.
+    const idxCh = i > 0 ? data.price[idx][i] / data.price[idx][i - 1] - 1 : null;
+    const strip = `<aside class="datastrip" aria-labelledby="ds-h"><h3 id="ds-h">${esc(t('turn.data'))}</h3><dl>
+        <div><dt>${esc(t('turn.data.rate'))}</dt><dd>${esc(E.formatPct(data.rate[i] / 100, 1))}</dd></div>
+        ${idxCh != null ? `<div><dt>${esc(t('turn.data.index', { asset: assetName(idx) }))}</dt><dd class="${sgnCls(idxCh)}">${esc(arrowPct(idxCh))}</dd></div>` : ''}
+        ${easy && i > 0 ? `<div><dt>${esc(t('turn.data.cpi'))}</dt><dd>${esc(pct(data.cpi[i] / data.cpi[i - 1] - 1))}</dd></div>` : ''}
+      </dl></aside>`;
 
     afterHooks.push(updateEstimates);
     if (turnCfg.extra && state.options.countdown) afterHooks.push(startCountdown);
+    const [main, ...rest] = tn.news;
 
-    return shell(`<div class="turn">
-      <section class="paper" style="--paper:${m.paper};--paper-d:${m.paperDark};--mast:${m.color};--mastfont:${m.font}" aria-label="${esc(t('turn.news'))}">
-        <div class="mast"><span class="mast-name">${esc(m.name)}</span><span class="mast-date">${esc(fdate(date))}</span></div>
-        <div class="mast-sub">${esc(t('turn.counter', { n: String(i + 1), total: String(data.dates.length - 1) }))}${turnCfg.extra ? ` · <strong>${esc(t('extra.badge'))}</strong>` : ''}</div>
-        ${alert}
-        <div class="news-grid">${tn.news.map((n) => newsHTML(n, state.level)).join('')}</div>
+    return shell(`<div class="turn ${eraCls(sc)}">
+      <section class="newsdesk" aria-labelledby="news-h">
+        <div class="paper">
+          <div class="mast"><span class="mast-name">${esc(m.name)}</span><span class="mast-date">${esc(fdate(date))}</span></div>
+          <div class="mast-sub"><span>${esc(t('turn.counter', { n: String(i + 1), total: String(data.dates.length - 1) }))}${turnCfg.extra ? ` · <strong>${esc(t('extra.badge'))}</strong>` : ''}</span><span>${esc(t(easy ? 'turn.easy.note' : 'turn.hard.note'))}</span></div>
+          <div class="news-h"><h2 id="news-h">${esc(t('turn.news'))}</h2></div>
+          ${alert}
+          ${main ? newsHTML(main, state.level, true) : ''}
+          <div class="news-sec">${rest.map((n) => newsHTML(n, state.level)).join('')}</div>
+          ${strip}
+        </div>
       </section>
-      <section class="desk" aria-label="${esc(t('turn.portfolio'))}">
-        <div class="totals">
-          <div class="big"><span>${esc(t('turn.total'))}</span><strong>${esc(money(total, date))}</strong>
-            ${prevTotal ? `<small class="${total >= prevTotal ? 'up' : 'down'}">${esc(t('turn.sinceLast', { change: pct(total / prevTotal - 1) }))}</small>` : ''}</div>
-          <div class="small"><span>${esc(t('turn.real'))}</span><strong>${esc(realMoney(real, sc))}</strong><small>${esc(t('turn.real.expl', { nominal: money(total, date), unit: realUnit(sc), real: realMoney(real, sc) }))} · ${esc(t('turn.vsStart', { change: pct(real / sc.capital - 1) }))}</small></div>
-        </div>
+      <section class="desk" aria-labelledby="dec-h">
+        <h2 id="dec-h">${esc(t('turn.decisions'))}</h2>
         ${guideTop}
-        <div class="arows">
-          ${rows}
-          <div class="arow cash">
-            <div class="aname"><span class="dot" style="background:${assetColor('gordailua')}"></span><span>${esc(assetName('gordailua'))}</span></div>
-            <div class="aval"><strong id="cash-now">${esc(money(state.cash, date))}</strong><small>${esc(t('turn.rate', { rate: E.formatPct(data.rate[i] / 100, 1) }))}</small></div>
-            <div class="adec"><div class="est" id="cash-after" aria-live="polite"></div></div>
-          </div>
+        <div class="acards">
+          ${sc.assets.map(assetCard).join('')}
         </div>
+        <div class="desk-sec">
+          <div class="cashrow"><h3 style="margin:0"><span class="dot" style="background:${assetColor('gordailua')}" aria-hidden="true"></span> ${esc(assetName('gordailua'))}</h3><strong id="cash-now">${esc(money(state.cash, date))}</strong></div>
+          <p class="note" style="margin:0">${esc(t('turn.rate', { rate: E.formatPct(data.rate[i] / 100, 1) }))} · <span id="cash-after" aria-live="polite"></span></p>
+        </div>
+        <section class="desk-sec" aria-labelledby="pf-h"><h3 id="pf-h">${esc(t('turn.portfolio'))}</h3><div id="donut">${donutHTML()}</div></section>
         ${hints}
         ${guided ? `<p class="step"><span>✎</span>${esc(t('guide.s2b'))}</p>` : ''}
-        <label class="field reason" for="f-reason"><span>${esc(dec ? t('turn.reason.group') : t('turn.reason'))}${state.options.reasonRequired || guided ? ' *' : ''}</span>
-          <small>${esc(t('turn.reason.q'))}</small>
-          <textarea id="f-reason" rows="3" maxlength="400" data-field="reason" placeholder="${esc(t('turn.reason.ph'))}">${esc(G.pending.reason)}</textarea></label>
-        <p class="err" id="turn-err" role="alert"></p>
-        <button class="btn primary big" data-act="submit">${esc(t(i === data.dates.length - 2 ? 'turn.submit.last' : 'turn.submit'))}</button>
+        <label class="field reason desk-sec" for="f-reason"><span>${esc(dec ? t('turn.reason.group') : t('turn.reason'))}${state.options.reasonRequired || guided ? ` <small>(${esc(t('turn.required'))})</small>` : ''}</span>
+          <small id="reason-help">${esc(t('turn.reason.q'))}</small>
+          <textarea id="f-reason" rows="4" maxlength="400" data-field="reason" aria-describedby="reason-help draft-msg" placeholder="${esc(t('turn.reason.ph'))}">${esc(G.pending.reason)}</textarea>
+          <small id="draft-msg" aria-live="polite"></small></label>
+        <section class="summary" aria-labelledby="sum-h">
+          <div id="sum" aria-live="polite">${summaryHTML()}</div>
+          <p class="err" id="turn-err" role="alert"></p>
+          <button class="btn primary big" data-act="submit" id="submit-btn">${esc(t(i === data.dates.length - 2 ? 'turn.submit.last' : 'turn.submit'))}</button>
+        </section>
       </section>
-    </div>`);
+    </div>`, { flow: [3, 4] });
   }
 
   function updateEstimates() {
@@ -454,34 +675,56 @@
       const el = document.getElementById(`est-${a}`);
       if (!el) continue;
       const l = pv.lines.find((x) => x.asset === a);
-      el.textContent = !l ? '' : l.error ? t('err.' + l.error) : t('turn.estimate', { amount: money(l.amount, date), commission: money(l.commission, date) });
+      el.textContent = !l ? '' : l.error ? t('err.' + l.error) : t(l.side === 'buy' ? 'turn.estimate.buy' : 'turn.estimate.sell', { amount: money(l.amount, date), commission: money(l.commission, date) });
       el.classList.toggle('bad', !!l?.error);
     }
     const ca = document.getElementById('cash-after');
-    if (ca) ca.textContent = t('turn.cashAfter', { amount: money(Math.max(0, pv.cash), date) });
+    if (ca) ca.textContent = currentOrders().length ? t('turn.cashAfter', { amount: money(Math.max(0, pv.cash), date) }) : '';
     const err = document.getElementById('turn-err');
-    if (err) err.textContent = pv.error === 'buyOver' ? t('err.buyOver') : '';
+    if (err && (pv.error === 'buyOver' || err.dataset.k === 'buyOver')) { err.textContent = pv.error === 'buyOver' ? t('err.buyOver') : ''; err.dataset.k = pv.error === 'buyOver' ? 'buyOver' : ''; }
+    const dn = document.getElementById('donut');
+    if (dn) dn.innerHTML = donutHTML();
+    const sm = document.getElementById('sum');
+    if (sm) sm.innerHTML = summaryHTML();
   }
 
+  // Zirriborroa: txandako aginduak eta arrazoia gordetzen dira, glosarioa kontsultatu edo orria berriz kargatu arren ez galtzeko.
+  let draftTimer = null;
+  function saveDraft() {
+    clearTimeout(draftTimer);
+    draftTimer = setTimeout(() => {
+      save();
+      const m = document.getElementById('draft-msg');
+      if (m && G.pending.reason) m.textContent = t('turn.draft.saved');
+    }, 400);
+  }
+
+  let submitting = false;
   function submitTurn(timeout) {
+    if (submitting) return;
     const { sc, data } = G;
     const err = document.getElementById('turn-err');
     let reason = G.pending.reason.trim();
     if (timeout && !reason) reason = t('extra.timeout.reason');
     const guided = G.state.options.guided && G.state.turn === 0;
     const pred = G.pending.pred || {};
-    if (guided && (!pred.index || !pred.real)) { err.textContent = t('err.pred'); document.querySelector('.guide input')?.focus(); return; }
-    if ((G.state.options.reasonRequired || guided) && !reason) { err.textContent = t('err.reason'); document.getElementById('f-reason')?.focus(); return; }
+    if (!timeout && guided && (!pred.index || !pred.real)) { err.textContent = t('err.pred'); document.querySelector('.guide input')?.focus(); return; }
+    if (!timeout && (G.state.options.reasonRequired || guided) && !reason) { err.textContent = t('err.reason'); document.getElementById('f-reason')?.focus(); return; }
     const pv = E.previewOrders(G.state, sc, data, currentOrders());
     if (pv.error === 'buyOver') { err.textContent = t('err.buyOver'); return; }
-    let s = E.applyDecisions(G.state, sc, data, currentOrders(), reason);
-    if (guided) s.decisions[s.decisions.length - 1].prediction = { index: pred.index, real: pred.real };
-    s = E.closeTurn(s, sc, data);
-    G.state = s;
-    G.pending = { orders: {}, reason: '' };
-    G.view = 'ebazpena';
-    save();
-    render();
+    submitting = true;
+    const btn = document.getElementById('submit-btn');
+    if (btn) { btn.disabled = true; btn.textContent = t('turn.submitting'); }
+    try {
+      let s = E.applyDecisions(G.state, sc, data, currentOrders(), reason);
+      if (guided) s.decisions[s.decisions.length - 1].prediction = { index: pred.index, real: pred.real };
+      s = E.closeTurn(s, sc, data);
+      G.state = s;
+      G.pending = { orders: {}, reason: '' };
+      G.view = 'ebazpena';
+      save();
+      render();
+    } finally { submitting = false; }
   }
 
   let timerId = null;
@@ -499,6 +742,23 @@
   }
 
   // ---------- Ebazpena ----------
+  const benchCache = {};
+  const benchFor = (sc) => (benchCache[sc.id] = benchCache[sc.id] || E.benchmarks(sc, dataFor(sc)));
+  /** Datuak taula gisa (grafikoen testu-baliokidea). */
+  function chartTable(dates, series, fmt) {
+    return `<details class="chart-table"><summary>${esc(t('chart.table'))}</summary><div class="scroll"><table><thead><tr><th>${esc(t('rep.col.date'))}</th>${series.map((x) => `<th class="num">${esc(x.name)}</th>`).join('')}</tr></thead><tbody>
+      ${dates.map((d, k) => `<tr><td>${esc(fdate(d, 'month'))}</td>${series.map((x) => `<td class="num">${x.values[k] == null ? '–' : esc(fmt(x.values[k]))}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`;
+  }
+  const legendHTML = (series) => `<ul class="legend">${series.map((x) => `<li><span class="ln${x.dash ? ' dash' : ''}" style="border-color:${x.color}" aria-hidden="true"></span>${esc(x.name)}</li>`).join('')}</ul>`;
+
+  function thinkQuestion(chNom, chReal, conc, j) {
+    if (chNom > 0 && chReal <= 0) return 'think.richer';
+    if (chNom < -0.02) return 'think.badresult';
+    if (conc >= 0.6) return 'think.risk';
+    if (chNom > 0.05) return 'think.luck';
+    return ['think.info', 'think.diff'][j % 2];
+  }
+
   function renderResolution() {
     const { sc, data, state } = G;
     const j = state.turn, i = j - 1;
@@ -508,16 +768,26 @@
     const chNom = h1.total / h0.after.total - 1;
     const real0 = E.realValue(h0.after.total, data, i), real1 = E.realValue(h1.total, data, j);
     const chReal = real1 / real0 - 1;
+    const cum = h1.total / sc.capital - 1;
+    const cumReal = real1 / sc.capital - 1;
     const changes = sc.assets.filter((a) => data.price[a][i] > 0).map((a) => ({ a, c: data.price[a][j] / data.price[a][i] - 1 }));
     const maxAbs = Math.max(...changes.map((x) => Math.abs(x.c)), 0.01);
     const bars = changes.map(({ a, c }) => `<div class="brow"><span class="bname">${esc(assetName(a))}</span>
-      <span class="btrack"><span class="bar ${c >= 0 ? 'pos' : 'neg'}" style="width:${(Math.abs(c) / maxAbs * 50).toFixed(2)}%"></span></span>
-      <span class="bval ${c >= 0 ? 'up' : 'down'}">${esc(pct(c))}</span></div>`).join('');
+      <span class="btrack" aria-hidden="true"><span class="bar ${c >= 0 ? 'pos' : 'neg'}" style="width:${(Math.abs(c) / maxAbs * 50).toFixed(2)}%"></span></span>
+      <span class="bval ${sgnCls(c)}">${esc(arrowPct(c))}</span></div>`).join('');
+    // Konparazioa: zure zorroa, indizea erosi eta mantendu, gordailua eta inflazioa; denak hasierako kapital beretik, data berdinetan.
+    const bm = benchFor(sc);
     const dates = data.dates.slice(0, j + 1);
-    const series = sc.assets.map((a) => ({ name: assetName(a), color: assetColor(a), values: data.price[a].slice(0, j + 1), width: 1.5 }));
-    series.push({ name: t('chart.portfolio'), color: 'var(--ink)', values: state.history.slice(0, j + 1).map((h) => h.total / sc.capital * 100), width: 3 });
+    const b100 = (arr) => arr.slice(0, j + 1).map((v) => v / sc.capital * 100);
+    const series = [
+      { name: t('rep.buyhold'), color: assetColor(sc.assets[0]), values: b100(bm.buyHold), width: 2 },
+      { name: t('rep.deposit'), color: '#7b8798', values: b100(bm.deposit), width: 2 },
+      { name: t('rep.inflation'), color: 'var(--down)', values: b100(bm.inflation), width: 2, dash: true },
+      { name: t('rep.you'), color: 'var(--navy)', values: state.history.slice(0, j + 1).map((h) => h.total / sc.capital * 100), width: 3.5 }
+    ];
     CHARTS.period = lineChart(dates, series, { base: 100, extra: sc.turns.map((x) => !!x.extra) });
     const isEnd = state.finished;
+    const conc = h0.after.total > 0 ? Math.max(0, ...Object.values(h0.after.values).map((v) => v / h0.after.total)) : 0;
     // Aldaketa zatika: prezioa, dibidenduak/interesak, komisioak.
     const bd = E.periodBreakdown(state, sc, data, i);
     const dj = data.dates[j];
@@ -555,32 +825,52 @@
         <p class="err" id="reso-err" role="alert"></p>
       </div>` : '';
     const euroNow = E.isEuro(sc, data.dates[j]) && !E.isEuro(sc, data.dates[i]);
-    return shell(`<section class="band reso">
-      <div class="reso-head">
-        <h1>${esc(t('reso.title', { from: fdate(data.dates[i], 'month'), to: fdate(data.dates[j], 'month') }))}</h1>
-        <p class="reveal"><strong>${esc(t('reso.reveal'))}</strong> ${esc(tn?.reveal || '')}</p>
-      </div>
+    const kpi = (cls, label, val, vcls, sub) => `<div class="kpi ${cls}"><span>${esc(label)}</span><strong class="${vcls || ''}">${esc(val)}</strong>${sub ? `<small>${esc(sub)}</small>` : ''}</div>`;
+    return shell(`<section class="band reso ${eraCls(sc)}">
+      <header class="reso-head">
+        <p class="kicker">${esc(t('reso.period', { from: fdate(data.dates[i], 'month'), to: fdate(data.dates[j], 'month') }))}</p>
+        <h1>${esc(t('reso.title2'))}</h1>
+      </header>
       ${guide3}
+      <p class="kgroup">${esc(t('reso.k.turn'))}</p>
+      <div class="kgrid">
+        ${kpi('turnk', t('reso.k.before'), money(h0.after.total, data.dates[i]))}
+        ${kpi('turnk', t('reso.k.after'), money(h1.total, dj))}
+        ${kpi('turnk', t('reso.k.gain'), smoney(h1.total - h0.after.total, dj), sgnCls(chNom))}
+        ${kpi('turnk', t('reso.k.ret'), arrowPct(chNom), sgnCls(chNom), t('reso.k.ret.sub'))}
+        ${kpi('turnk', t('reso.k.real'), arrowPct(chReal), sgnCls(chReal), t('reso.realexpl'))}
+      </div>
+      <p class="kgroup">${esc(t('reso.k.cum'))}</p>
+      <div class="kgrid">
+        ${kpi('cumk', t('reso.k.cumret'), arrowPct(cum), sgnCls(cum), t('reso.k.cumret.sub', { cap: money(sc.capital, data.dates[0]) }))}
+        ${kpi('cumk', t('reso.k.cumreal'), arrowPct(cumReal), sgnCls(cumReal), t('reso.k.cumreal.sub', { real: realMoney(real1, sc), unit: realUnit(sc) }))}
+      </div>
       <div class="reso-grid">
-        <div class="fig-wrap">
-          <h2>${esc(t('reso.chart'))}</h2>
-          <div class="fig" data-chart="period"><svg role="img" aria-label="${esc(t('reso.chart'))}"></svg></div>
-          <ul class="legend">${series.map((s) => `<li><span class="dot" style="background:${s.color}"></span>${esc(s.name)}</li>`).join('')}</ul>
-          <p class="note">${esc(t('reso.chart.note'))}</p>
-          ${bdHTML}
+        <div>
+          <section class="card" aria-labelledby="cmp-h">
+            <h2 id="cmp-h">${esc(t('reso.cmp'))}</h2>
+            <div class="fig" data-chart="period"><svg role="img" aria-label="${esc(t('reso.cmp.aria'))}"></svg></div>
+            ${legendHTML(series)}
+            <p class="note">${esc(t('reso.cmp.note'))}</p>
+            ${chartTable(dates, series, (v) => E.formatNumber(v, 1))}
+          </section>
+          ${bdHTML ? `<div class="card bd">${bdHTML.replace('<div class="bd">', '<div>')}</div>` : ''}
         </div>
-        <div class="reso-side">
-          <div class="kpis">
-            <div class="kpi"><span>${esc(t('reso.value'))}</span><strong>${esc(money(h1.total, data.dates[j]))}</strong><small class="${chNom >= 0 ? 'up' : 'down'}">${esc(t('reso.nominal', { change: pct(chNom) }))}</small></div>
-            <div class="kpi"><span>${esc(t('reso.realchange'))}</span><strong class="${chReal >= 0 ? 'up' : 'down'}">${esc(pct(chReal))}</strong><small>${esc(t('reso.realexpl'))}</small></div>
-          </div>
+        <div>
+          <section class="story" aria-labelledby="story-h">
+            <h2 id="story-h">${esc(t('reso.story'))}</h2>
+            <p class="kicker">${esc(t('reso.story.facts'))}</p>
+            <p class="reveal">${esc(tn?.reveal || '')}</p>
+            <p class="note">${esc(t('reso.story.note'))}</p>
+          </section>
           <h2>${esc(t('reso.assets'))}</h2>
           <div class="bars">${bars}</div>
           ${euroNow ? `<p class="euro">${esc(t('reso.euro'))}</p>` : ''}
-          <button class="btn primary big" data-act="next">${esc(isEnd ? t('reso.toReport') : t('reso.next'))}</button>
+          <aside class="think" aria-labelledby="think-h"><h2 id="think-h">${esc(t('think.title'))}</h2><p>${esc(t(thinkQuestion(chNom, chReal, conc, j)))}</p></aside>
+          <button class="btn primary big next" data-act="next">${esc(isEnd ? t('reso.toReport') : t('reso.next'))}</button>
         </div>
       </div>
-    </section>`);
+    </section>`, { flow: 5 });
   }
 
   // ---------- Txostena ----------
@@ -605,26 +895,19 @@
     const end = data.dates[n];
     const dv = E.diversification(state, sc, data);
     const rows = [
-      { k: 'you', name: t('rep.you'), v: r.final, real: r.realAnnual, nom: r.nominalAnnual, color: 'var(--ink)' },
+      { k: 'you', name: t('rep.you'), v: r.final, real: r.realAnnual, nom: r.nominalAnnual, color: 'var(--navy)' },
       { k: 'bh', name: t('rep.buyhold'), v: r.benchmarks.buyHold.final, real: r.benchmarks.buyHold.realAnnual, nom: r.benchmarks.buyHold.nominalAnnual, color: assetColor(sc.assets[0]) },
-      { k: 'dep', name: t('rep.deposit'), v: r.benchmarks.deposit.final, real: r.benchmarks.deposit.realAnnual, nom: r.benchmarks.deposit.nominalAnnual, color: assetColor('gordailua') },
+      { k: 'dep', name: t('rep.deposit'), v: r.benchmarks.deposit.final, real: r.benchmarks.deposit.realAnnual, nom: r.benchmarks.deposit.nominalAnnual, color: '#7b8798' },
       { k: 'inf', name: t('rep.inflation'), v: r.benchmarks.inflation.final, real: 0, nom: r.benchmarks.inflation.nominalAnnual, color: 'var(--down)' }
     ];
     const maxV = Math.max(...rows.map((x) => x.v));
     const cmp = rows.map((x) => `<div class="crow${x.k === 'you' ? ' me' : ''}"><span class="cname">${esc(x.name)}</span>
       <span class="ctrack"><span class="cbar" style="width:${(x.v / maxV * 100).toFixed(1)}%;background:${x.color}"></span></span>
-      <span class="cval">${esc(money(x.v, end))}</span><span class="creal ${x.real >= 0 ? 'up' : 'down'}">${esc(pct(x.real))}</span></div>`).join('');
-    CHARTS.report = lineChart(data.dates, [
-      { name: t('rep.buyhold'), color: assetColor(sc.assets[0]), values: r.series.buyHold.map((v) => v / sc.capital * 100), width: 2 },
-      { name: t('rep.deposit'), color: assetColor('gordailua'), values: r.series.deposit.map((v) => v / sc.capital * 100), width: 2 },
-      { name: t('rep.inflation'), color: 'var(--down)', values: r.series.inflation.map((v) => v / sc.capital * 100), width: 2, dash: true },
-      { name: t('div.spread'), color: SPREAD_COLOR, values: dv.spread.series.map((v) => v / sc.capital * 100), width: 2, dash: true },
-      { name: t('rep.you'), color: 'var(--ink)', values: r.series.portfolio.map((v) => v / sc.capital * 100), width: 3.5 }
-    ], { base: 100, extra: sc.turns.map((x) => !!x.extra) });
-
+      <span class="cval">${esc(money(x.v, end))}</span><span class="creal ${sgnCls(x.real)}">${esc(arrowPct(x.real))}</span></div>`).join('');
+    CHARTS.report = () => '';
     // Eta dirua banatu izan bazenu? Zure zorroa, zorro banatua eta aktibo bakarreko muturrak.
     const pp = (x) => t('div.pp', { n: E.formatNumber(Math.abs(x) * 100, 1) });
-    const ddRow = (name, x, cls) => `<tr class="${cls || ''}"><td>${name}</td><td class="num">${esc(money(x.final, end))}</td><td class="num ${x.realAnnual >= 0 ? 'up' : 'down'}">${esc(pct(x.realAnnual))}</td><td class="num down">${esc(pct(x.drawdown.value))}</td></tr>`;
+    const ddRow = (name, x, cls) => `<tr class="${cls || ''}"><td>${name}</td><td class="num">${esc(money(x.final, end))}</td><td class="num ${sgnCls(x.realAnnual)}">${esc(arrowPct(x.realAnnual))}</td><td class="num down">${esc(pct(x.drawdown.value))}</td></tr>`;
     const me = { final: r.final, realAnnual: r.realAnnual, drawdown: r.drawdown };
     const divRows = ddRow(esc(t('rep.you')), me, 'me')
       + ddRow(`<span class="dot" style="background:${SPREAD_COLOR}"></span> ${esc(t('div.spread'))}`, dv.spread)
@@ -672,7 +955,7 @@
       if (!j) return '';
       const opts = r.justifications.filter((y) => y.portfolioChange != null).map((y) => `<option value="${y.turn}" ${y.turn === x.turn ? 'selected' : ''}>${esc(fdate(y.date, 'month'))} · ${esc(short(y))}</option>`).join('');
       const v = (val, label) => `<label class="seg-o${x.verdict === val ? ' on' : ''}"><input type="radio" name="refl-v-${k}" value="${val}" data-field="refl-verdict" data-k="${k}" ${x.verdict === val ? 'checked' : ''}>${esc(label)}</label>`;
-      return `<div class="refl">
+      return `<div class="refl card">
         <label class="field" for="refl-turn-${k}"><span>${esc(t('refl.pick', { n: String(k + 1) }))}</span><select id="refl-turn-${k}" data-field="refl-turn" data-k="${k}">${opts}</select></label>
         <div class="refl-card">
           <p><strong>${esc(t('rep.col.orders'))}:</strong> ${j.orders.length ? j.orders.map((o) => esc(orderText(o, j.date))).join('<br>') : esc(t('rep.hold'))}</p>
@@ -684,45 +967,75 @@
           <textarea id="refl-why-${k}" rows="3" maxlength="500" data-field="refl-why" data-k="${k}" placeholder="${esc(t('refl.why.ph'))}">${esc(x.why)}</textarea></label>
       </div>`;
     };
-    const reflHTML = state.reflection.length ? `<h2>${esc(t('refl.title'))}</h2>
+    const reflHTML = state.reflection.length ? `<h3>${esc(t('refl.title'))}</h3>
       <p class="lead small">${esc(t('refl.lead'))}</p>
       <div class="refl-grid">${state.reflection.map(reflSlot).join('')}</div>` : '';
     const reflStatus = () => state.reflection.length && E.reflectionsDone(state) < state.reflection.length ? t('refl.todo') : '';
     const rubric = `<details class="rubric-d"><summary>${esc(t('rub.student'))}</summary>${rubricTable()}</details>`;
+    const kpi = (label, val, vcls, sub) => `<div class="kpi"><span>${esc(label)}</span><strong class="${vcls || ''}">${esc(val)}</strong>${sub ? `<small>${esc(sub)}</small>` : ''}</div>`;
+    const totNom = r.final / sc.capital - 1, totReal = r.finalReal / sc.capital - 1;
+    const repSeries = [
+      { name: t('rep.buyhold'), color: assetColor(sc.assets[0]), values: r.series.buyHold.map((v) => v / sc.capital * 100) },
+      { name: t('rep.deposit'), color: '#7b8798', values: r.series.deposit.map((v) => v / sc.capital * 100) },
+      { name: t('rep.inflation'), color: 'var(--down)', values: r.series.inflation.map((v) => v / sc.capital * 100), dash: true },
+      { name: t('div.spread'), color: SPREAD_COLOR, values: dv.spread.series.map((v) => v / sc.capital * 100), dash: true },
+      { name: t('rep.you'), color: 'var(--navy)', values: r.series.portfolio.map((v) => v / sc.capital * 100), width: 3.5 }
+    ];
+    CHARTS.report = lineChart(data.dates, repSeries, { base: 100, extra: sc.turns.map((x) => !!x.extra) });
 
     return shell(`<section class="band report">
-      <div class="rep-head">
-        <div>
-          <h1>${esc(t('rep.title', { value: money(r.final, end) }))}</h1>
-          <p class="lead">${esc(t('rep.lead', { alias: state.alias, nom: pct(r.nominalAnnual), real: pct(r.realAnnual), bh: pct(r.benchmarks.buyHold.realAnnual) }))}</p>
+      <header class="rep-hero">
+        <p class="kicker">${esc(t('flow.6'))}</p>
+        <h1>${esc(t('rep.title2'))}</h1>
+        <p class="lead">${esc(t('rep.lead', { alias: state.alias, nom: pct(r.nominalAnnual), real: pct(r.realAnnual), bh: pct(r.benchmarks.buyHold.realAnnual) }))}</p>
+        <div class="kgrid">
+          ${kpi(t('rep.k.start'), money(sc.capital, data.dates[0]))}
+          ${kpi(t('rep.k.end'), money(r.final, end), '', t('rep.k.end.sub', { real: realMoney(r.finalReal, sc), unit: realUnit(sc) }))}
+          ${kpi(t('rep.k.nom'), arrowPct(totNom), sgnCls(totNom), t('rep.k.year', { v: pct(r.nominalAnnual) }))}
+          ${kpi(t('rep.k.real'), arrowPct(totReal), sgnCls(totReal), t('rep.k.year', { v: pct(r.realAnnual) }))}
+          ${kpi(t('rep.drawdown'), pct(r.drawdown.value), r.drawdown.value < 0 ? 'down' : '', r.drawdown.at != null ? fdate(data.dates[r.drawdown.at], 'month') : '')}
         </div>
-        <div class="rep-kpis">
-          <div class="kpi"><span>${esc(t('rep.nomAnnual'))}</span><strong class="${r.nominalAnnual >= 0 ? 'up' : 'down'}">${esc(pct(r.nominalAnnual))}</strong></div>
-          <div class="kpi"><span>${esc(t('rep.realAnnual'))}</span><strong class="${r.realAnnual >= 0 ? 'up' : 'down'}">${esc(pct(r.realAnnual))}</strong></div>
-          <div class="kpi"><span>${esc(t('rep.drawdown'))}</span><strong class="down">${esc(pct(r.drawdown.value))}</strong>${r.drawdown.at != null ? `<small>${esc(fdate(data.dates[r.drawdown.at], 'month'))}</small>` : ''}</div>
+      </header>
+
+      <section class="part" aria-labelledby="p1-h">
+        <h2 id="p1-h"><span class="pn" aria-hidden="true">1</span>${esc(t('rep.part.money'))}</h2>
+        <div class="rep-grid">
+          <div class="card">
+            <h3>${esc(t('rep.chart'))}</h3>
+            <div class="fig" data-chart="report"><svg role="img" aria-label="${esc(t('rep.chart'))}"></svg></div>
+            ${legendHTML(repSeries)}
+            <p class="note">${esc(t('rep.chart.note'))}</p>
+            ${chartTable(data.dates, repSeries, (v) => E.formatNumber(v, 1))}
+          </div>
+          <div class="card">
+            <h3>${esc(t('rep.compare'))}</h3>
+            <div class="cmp"><div class="crow head"><span></span><span></span><span>${esc(t('rep.col.final'))}</span><span>${esc(t('rep.col.real'))}</span></div>${cmp}</div>
+            <p class="note">${esc(t('rep.inflation.note'))}</p>
+          </div>
         </div>
-      </div>
-      <div class="rep-grid">
-        <div>
-          <h2>${esc(t('rep.chart'))}</h2>
-          <div class="fig" data-chart="report"><svg role="img" aria-label="${esc(t('rep.chart'))}"></svg></div>
-          <p class="note">${esc(t('rep.chart.note'))}</p>
-        </div>
-        <div>
-          <h2>${esc(t('rep.compare'))}</h2>
-          <div class="cmp"><div class="crow head"><span></span><span></span><span>${esc(t('rep.col.final'))}</span><span>${esc(t('rep.col.real'))}</span></div>${cmp}</div>
-          <p class="note">${esc(t('rep.inflation.note'))}</p>
-        </div>
-      </div>
-      ${divHTML}
-      <h2>${esc(t('rep.behaviour'))}</h2>
-      <ul class="beh">${beh.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-      <h2>${esc(t('rep.just'))}</h2>
-      <p class="lead small">${esc(t('rep.just.lead'))}</p>
-      <div class="scroll"><table class="just stack"><thead><tr><th>${esc(t('rep.col.date'))}</th><th>${esc(t('rep.col.orders'))}</th><th>${esc(t('rep.col.reason'))}</th><th>${esc(t('rep.col.after'))}</th></tr></thead><tbody>${just}</tbody></table></div>
-      <p class="note">${esc(t('rep.taxes'))}</p>
-      ${reflHTML}
-      ${rubric}
+        <div class="card" style="margin-top:var(--s4)">${divHTML.replace('<h2>', '<h3 style="margin-top:0">').replace('</h2>', '</h3>')}</div>
+        <div class="card" style="margin-top:var(--s4)"><h3>${esc(t('rep.behaviour'))}</h3><ul class="beh">${beh.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+      </section>
+
+      <section class="part" aria-labelledby="p2-h">
+        <h2 id="p2-h"><span class="pn" aria-hidden="true">2</span>${esc(t('rep.just'))}</h2>
+        <p class="lead small">${esc(t('rep.just.lead'))}</p>
+        <div class="scroll card" style="padding:var(--s2)"><table class="just stack"><thead><tr><th>${esc(t('rep.col.date'))}</th><th>${esc(t('rep.col.orders'))}</th><th>${esc(t('rep.col.reason'))}</th><th>${esc(t('rep.col.after'))}</th></tr></thead><tbody>${just}</tbody></table></div>
+        <p class="note">${esc(t('rep.taxes'))}</p>
+      </section>
+
+      <section class="part learn" aria-labelledby="p3-h">
+        <h2 id="p3-h"><span class="pn" aria-hidden="true">3</span>${esc(t('rep.part.learn'))}</h2>
+        <p class="principle">${esc(t('rep.principle'))}<small>${esc(t('rep.principle.sub'))}</small></p>
+        ${reflHTML}
+        <h3 style="margin-top:var(--s5)">${esc(t('self.title'))}</h3>
+        <p class="lead small">${esc(t('self.lead'))}</p>
+        <div class="self">${selfEvalHTML(r, dv)}</div>
+        <h3 style="margin-top:var(--s5)">${esc(t('badge.title'))}</h3>
+        <p class="lead small">${esc(t('badge.lead'))}</p>
+        <div id="badges">${badgesHTML(r, dv)}</div>
+        ${rubric}
+      </section>
       <p class="err no-print" id="refl-status" role="status">${esc(reflStatus())}</p>
       <div class="actions no-print">
         <button class="btn primary" data-act="export-json">${esc(t('rep.export.json'))}</button>
@@ -731,7 +1044,58 @@
         <button class="btn ghost" data-act="new">${esc(t('rep.new'))}</button>
       </div>
       <div id="export-box" class="no-print"></div>
-    </section>`);
+    </section>`, { flow: 6 });
+  }
+
+  // ---------- Autoebaluazioa eta aitorpenak (adierazle objektiboak bakarrik) ----------
+  const SELF_DIMS = ['info', 'risk', 'reason', 'interp'];
+  const words = (x) => String(x || '').trim().split(/\s+/).filter(Boolean).length;
+  function selfIndicators(r, dv) {
+    const { state, data } = G;
+    const n = data.dates.length - 1;
+    const ds = state.decisions;
+    const withReason = ds.filter((d) => d.reason).length;
+    const avgW = withReason ? Math.round(ds.reduce((x, d) => x + words(d.reason), 0) / withReason) : 0;
+    const b = r.behaviour;
+    return {
+      info: t('self.ind.info', { n: String(withReason), total: String(n), w: String(avgW) }),
+      risk: t('self.ind.risk', { conc: pctU(b.maxConc.share), dd: pct(r.drawdown.value), dds: pct(dv.spread.drawdown.value) }),
+      reason: t('self.ind.reason', { ops: String(b.ops), s: String(b.sellsAfterDrop.length), bu: String(b.buysAfterRise.length) }),
+      interp: t('self.ind.interp', { d: String(E.reflectionsDone(state)), n: String((state.reflection || []).length) })
+    };
+  }
+  function selfEvalHTML(r, dv) {
+    const ind = selfIndicators(r, dv);
+    const se = G.state.selfEval || {};
+    return SELF_DIMS.map((k) => `<fieldset class="self-row card"><div><legend><h3>${esc(t('self.' + k))}</h3></legend><p class="ind">${esc(t('self.ind'))}: <strong>${esc(ind[k])}</strong></p></div>
+      <div class="lvls">${[1, 2, 3].map((l) => `<label><input type="radio" name="self-${k}" value="${l}" data-field="self" data-k="${k}" ${se[k] === l ? 'checked' : ''}><span><b>${esc(t('rub.lv.' + l))}</b>${esc(t(`self.${k}.${l}`))}</span></label>`).join('')}</div></fieldset>`).join('');
+  }
+  /** Aitorpenak: baldintza egiaztagarriak, errentagarritasunarekin zerikusirik gabe (docs/burtsa-lab.md). */
+  function badgeChecks(r, dv) {
+    const { state, sc } = G;
+    const b = r.behaviour;
+    const ds = state.decisions;
+    const bought = new Set(state.ops.filter((o) => o.side === 'buy').map((o) => o.asset));
+    const bhDD = E.maxDrawdown(r.series.buyHold).value;
+    const refl = state.reflection || [];
+    return [
+      { k: 'critic', ok: ds.length > 0 && ds.every((d) => words(d.reason) >= 8) },
+      { k: 'risk', ok: dv.avgEquity >= 0.3 && r.drawdown.value > bhDD },
+      { k: 'prudent', ok: b.ops > 0 && !b.sellsAfterDrop.length && !b.buysAfterRise.length, vars: { drop: String(sc.thresholds?.drop ?? 15), rise: String(sc.thresholds?.rise ?? 20) } },
+      { k: 'divers', ok: b.maxConc.share < 0.5 && bought.size >= 3 },
+      { k: 'learner', ok: refl.length > 0 && E.reflectionsDone(state) === refl.length && refl.some((x) => x.verdict === 'change' && words(x.why) >= 8) }
+    ];
+  }
+  const BADGE_ICON = {
+    critic: '<circle cx="17" cy="17" r="8" fill="none" stroke="#e9b220" stroke-width="2.5"/><path d="M23 23l7 7" stroke="#e9b220" stroke-width="2.5" stroke-linecap="round"/>',
+    risk: '<path d="M20 7l10 4v8c0 7-5 11-10 13-5-2-10-6-10-13v-8z" fill="none" stroke="#e9b220" stroke-width="2.5" stroke-linejoin="round"/>',
+    prudent: '<circle cx="20" cy="20" r="11" fill="none" stroke="#e9b220" stroke-width="2.5"/><path d="M20 12v8l5 4" stroke="#e9b220" stroke-width="2.5" stroke-linecap="round" fill="none"/>',
+    divers: '<path d="M20 9a11 11 0 1 0 11 11H20z" fill="none" stroke="#e9b220" stroke-width="2.5" stroke-linejoin="round"/><path d="M23 6a11 11 0 0 1 11 11H23z" fill="#e9b220"/>',
+    learner: '<path d="M30 15a11 11 0 1 0 1 9" fill="none" stroke="#e9b220" stroke-width="2.5" stroke-linecap="round"/><path d="M31 8v7h-7" fill="none" stroke="#e9b220" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'
+  };
+  function badgesHTML(r, dv) {
+    return `<ul class="badges">${badgeChecks(r, dv).map((x) => `<li class="badge ${x.ok ? 'on' : 'off'}"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#111d31"/>${BADGE_ICON[x.k]}</svg>
+      <div><h3>${esc(t('badge.' + x.k))}</h3><p>${esc(t('badge.' + x.k + '.cond', x.vars))}</p><span class="st">${esc(t(x.ok ? 'badge.got' : 'badge.notyet'))}</span></div></li>`).join('')}</ul>`;
   }
 
   function exportPayload() {
@@ -815,15 +1179,99 @@
     </section>`, { sub: G ? undefined : '' });
   }
 
-  // ---------- Glosarioa ----------
+  // ---------- Hiztegia ----------
+  const GCATS = ['guztiak', 'burtsa', 'ekonomia', 'arriskua', 'inbertsioa', 'finantzak'];
+  const norm = (x) => String(x || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  function glossCards(idp) {
+    return D.glossary.map((g, gi) => ({ g, gi })).sort((a, b) => a.g.term.localeCompare(b.g.term, 'eu')).map(({ g, gi }) => `<li class="gcard card" data-cat="${esc(g.cat || '')}" data-s="${esc(norm(g.term + ' ' + g.def + ' ' + (g.ex || '')))}" id="${idp}-${gi}">
+      <span class="gcat">${esc(t('gcat.' + (g.cat || 'guztiak')))}</span>
+      <h3>${esc(g.term)}</h3>
+      <p>${esc(g.def)}</p>
+      ${g.ex ? `<p class="gex"><b>${esc(t('gloss.example'))}:</b> ${esc(g.ex)}</p>` : ''}
+      ${g.more ? `<details><summary>${esc(t('gloss.more'))}</summary><p>${esc(g.more)}</p></details>` : ''}
+    </li>`).join('');
+  }
+  function glossTools(idp) {
+    return `<div class="gl-tools" data-gl="${idp}">
+      <label class="gl-search" for="${idp}-q"><span class="sr">${esc(t('gloss.search.label'))}</span>${ICON.search}<input type="search" id="${idp}-q" data-field="gq" data-gl="${idp}" placeholder="${esc(t('gloss.search'))}" autocomplete="off" aria-controls="${idp}-list"></label>
+      <div class="chips" role="group" aria-label="${esc(t('gloss.cats'))}">${GCATS.map((c) => `<button type="button" data-act="gcat" data-gl="${idp}" data-c="${c}" aria-pressed="${c === 'guztiak'}">${esc(t('gcat.' + c))}</button>`).join('')}</div>
+      <p class="gcount" id="${idp}-count" aria-live="polite">${esc(t('gloss.count', { n: String(D.glossary.length) }))}</p>
+    </div>`;
+  }
+  /** Bilaketa eta kategoria: DOMean bakarrik iragazten da (ez da berriz marrazten; fokua ez da galtzen). */
+  function filterGloss(idp) {
+    const q = norm(document.getElementById(`${idp}-q`)?.value || '').trim();
+    const cat = document.querySelector(`[data-act="gcat"][data-gl="${idp}"][aria-pressed="true"]`)?.dataset.c || 'guztiak';
+    let n = 0;
+    for (const li of document.querySelectorAll(`#${idp}-list .gcard`)) {
+      const ok = (cat === 'guztiak' || li.dataset.cat === cat) && (!q || li.dataset.s.includes(q));
+      li.hidden = !ok;
+      if (ok) n++;
+    }
+    const c = document.getElementById(`${idp}-count`);
+    if (c) c.textContent = n ? t('gloss.count', { n: String(n) }) : t('gloss.none');
+  }
   function renderGlossary() {
-    const items = D.glossary.slice().sort((a, b) => a.term.localeCompare(b.term, 'eu')).map((g) => `<div class="gitem"><dt>${esc(g.term)}</dt><dd>${esc(g.def)}</dd></div>`).join('');
     return shell(`<section class="band doc">
-      <button class="btn ghost back" data-act="back">${esc(t('nav.back'))}</button>
+      <p class="kicker">${esc(t('nav.glossary'))}</p>
       <h1>${esc(t('gloss.title'))}</h1>
       <p class="lead">${esc(t('gloss.lead'))}</p>
-      <dl class="gloss">${items}</dl>
-    </section>`, { sub: G ? undefined : '' });
+      ${G && !G.state.finished ? `<p class="row"><button class="btn dark" data-act="sim">${esc(t('gloss.back.game'))}</button></p>` : ''}
+      ${glossTools('gp')}
+      <ul class="gcards" id="gp-list">${glossCards('gp')}</ul>
+    </section>`);
+  }
+  /** Partidan: alboko panela, partida utzi gabe kontsultatzeko. */
+  function glossDrawer() {
+    return `<aside class="drawer" id="drawer" role="dialog" aria-modal="false" aria-labelledby="drawer-h" hidden>
+      <div class="drawer-h"><h2 id="drawer-h">${esc(t('nav.glossary'))}</h2><button class="btn" data-act="drawer-close">${esc(t('nav.close'))}</button></div>
+      ${glossTools('gd')}
+      <ul class="gcards" id="gd-list">${glossCards('gd')}</ul>
+    </aside>`;
+  }
+  let drawerOpener = null;
+  function openDrawer(opener, gi) {
+    const d = document.getElementById('drawer');
+    if (!d) { location.hash = '#hiztegia'; return; }
+    drawerOpener = opener || null;
+    d.hidden = false;
+    document.querySelectorAll('[data-act="drawer"]').forEach((b) => b.setAttribute('aria-expanded', 'true'));
+    if (gi != null) {
+      const q = document.getElementById('gd-q'); if (q) q.value = '';
+      filterGloss('gd');
+      const el = document.getElementById(`gd-${gi}`);
+      el?.scrollIntoView({ block: 'start' });
+    }
+    document.getElementById('gd-q')?.focus();
+  }
+  function closeDrawer() {
+    const d = document.getElementById('drawer');
+    if (!d || d.hidden) return;
+    d.hidden = true;
+    document.querySelectorAll('[data-act="drawer"]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+    drawerOpener?.focus();
+  }
+
+  // ---------- Laguntza ----------
+  function renderHelp() {
+    const faq = T['help.faq'].split('||').map((x) => x.split('|')).map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+    return shell(`<section class="band doc">
+      <p class="kicker">${esc(t('nav.help'))}</p>
+      <h1>${esc(t('help.title'))}</h1>
+      <p class="lead">${esc(t('help.lead'))}</p>
+      <h2>${esc(t('help.flow'))}</h2>
+      <ol class="moments6">${FLOW.map((k, n) => `<li class="card"><h3>${esc(t(k))}</h3><p>${esc(t('help.flow.' + (n + 1)))}</p></li>`).join('')}</ol>
+      <h2>${esc(t('help.controls'))}</h2>
+      <ul class="beh">${T['help.controls.items'].split('|').map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+      <h2>${esc(t('help.faq.title'))}</h2>
+      <div class="faq">${faq}</div>
+      <h2>${esc(t('help.more'))}</h2>
+      <div class="linkcards">
+        <a class="card" href="#hiztegia"><strong>${esc(t('nav.glossary'))}</strong><span>${esc(t('help.more.gloss'))}</span></a>
+        <a class="card" href="#nola-egin-dugu"><strong>${esc(t('nav.how'))}</strong><span>${esc(t('help.more.how'))}</span></a>
+        <a class="card" href="#irakaslea"><strong>${esc(t('nav.teacher'))}</strong><span>${esc(t('help.more.teacher'))}</span></a>
+      </div>
+    </section>`);
   }
 
   // ---------- Irakaslearen panela ----------
@@ -840,7 +1288,8 @@
       try { if (o.state.finished) sum = E.summary(o.state, sc, dataFor(sc)); } catch { /* fitxategiaren laburpena erabili */ }
       const row = { id: `${o.alias}|${o.savedAt || ''}`, alias: String(o.alias || '?').slice(0, 30), scenarioId: o.scenarioId, finished: !!o.state.finished, sim: !!o.sim, example: !!o.example, summary: sum, scene: Array.isArray(o.state.scene?.answers) ? o.state.scene.answers.slice(0, SCENE_N).map((x) => (Number.isInteger(x) ? x : null)) : null,
         decisions: (o.state.decisions || []).map((d) => ({ turn: d.turn, date: d.date, reason: String(d.reason || '').slice(0, 400), prediction: d.prediction || null, explanation: String(d.explanation || '').slice(0, 400) })),
-        reflection: (o.state.reflection || []).map((x) => ({ turn: x.turn, verdict: x.verdict === 'keep' || x.verdict === 'change' ? x.verdict : '', why: String(x.why || '').slice(0, 500) })) };
+        reflection: (o.state.reflection || []).map((x) => ({ turn: x.turn, verdict: x.verdict === 'keep' || x.verdict === 'change' ? x.verdict : '', why: String(x.why || '').slice(0, 500) })),
+        selfEval: o.state.selfEval && typeof o.state.selfEval === 'object' ? Object.fromEntries(SELF_DIMS.filter((k) => [1, 2, 3].includes(o.state.selfEval[k])).map((k) => [k, o.state.selfEval[k]])) : null };
       classRows = classRows.filter((r) => r.id !== row.id).concat(row);
       added++;
     }
@@ -946,7 +1395,7 @@
   /** Ikaslearen idatziak, errubrikarekin ebaluatzeko. */
   function writings(r) {
     const ds = (r.decisions || []).filter((d) => d.reason || d.explanation || d.prediction);
-    if (!ds.length && !(r.reflection || []).length && !r.scene) return '';
+    if (!ds.length && !(r.reflection || []).length && !r.scene && !r.selfEval) return '';
     const sceneOk = r.scene ? r.scene.filter((x, i) => x === +t(`scene.${i + 1}.ok`)).length : 0;
     const d0 = ds.find((d) => d.prediction);
     const fd = (turn) => { const d = (r.decisions || []).find((x) => x.turn === turn); return d ? fdate(d.date, 'month') : ''; };
@@ -954,6 +1403,7 @@
       ${r.scene ? `<p><strong>${esc(t('teach.writing.scene'))}</strong> ${esc(t('teach.writing.scene.v', { ok: String(sceneOk), n: String(r.scene.filter((x) => x != null).length) }))}</p>` : ''}
       ${d0 ? `<p><strong>${esc(t('teach.writing.first'))}</strong> ${esc(t('rep.pred', { index: t('dir.' + d0.prediction.index), real: t('dir.' + d0.prediction.real) }))}${d0.explanation ? ` ${esc(t('rep.explain'))}: «${esc(d0.explanation)}»` : ''}</p>` : ''}
       ${(r.reflection || []).length ? `<p><strong>${esc(t('teach.writing.refl'))}</strong></p><ul>${r.reflection.map((x) => `<li>${esc(fd(x.turn))}: ${x.verdict ? esc(t('refl.' + x.verdict)) : '–'}${x.why ? ` · «${esc(x.why)}»` : ''}</li>`).join('')}</ul>` : ''}
+      ${r.selfEval && Object.keys(r.selfEval).length ? `<p><strong>${esc(t('self.title'))}:</strong> ${SELF_DIMS.filter((k) => r.selfEval[k]).map((k) => `${esc(t('self.' + k))}: ${esc(t('rub.lv.' + r.selfEval[k]))}`).join(' · ')}</p>` : ''}
       <p><strong>${esc(t('teach.writing.reasons'))}</strong></p><ul>${ds.filter((d) => d.reason).map((d) => `<li>${esc(fdate(d.date, 'month'))}: «${esc(d.reason)}»</li>`).join('')}</ul>
     </details>`;
   }
@@ -1049,26 +1499,48 @@
   }
 
   // ---------- Glosario-txartela ----------
+  let tipAnchor = null;
   function showGloss(gi, anchor) {
     const g = D.glossary[gi];
     let tip = document.getElementById('tip');
     if (!tip) { tip = document.createElement('div'); tip.id = 'tip'; tip.setAttribute('role', 'dialog'); document.body.appendChild(tip); }
-    tip.innerHTML = `<strong>${esc(g.term)}</strong><p>${esc(g.def)}</p><button class="btn ghost" data-act="close-tip">${esc(t('nav.close'))}</button>`;
+    tip.setAttribute('aria-label', g.term);
+    tip.innerHTML = `<strong>${esc(g.term)}</strong><p>${esc(g.def)}</p>${g.ex ? `<p class="ex"><b>${esc(t('gloss.example'))}:</b> ${esc(g.ex)}</p>` : ''}<div class="row"><button class="btn ghost" data-act="close-tip">${esc(t('nav.close'))}</button><button class="btn ghost" data-act="tip-more" data-g="${gi}">${esc(t('gloss.open'))}</button></div>`;
     tip.hidden = false;
+    tipAnchor = anchor;
     const r = anchor.getBoundingClientRect();
-    const w = Math.min(320, window.innerWidth - 32);
+    const w = Math.min(340, window.innerWidth - 32);
     tip.style.width = w + 'px';
     tip.style.left = Math.max(16, Math.min(window.innerWidth - w - 16, r.left)) + 'px';
     tip.style.top = (r.bottom + window.scrollY + 8) + 'px';
     tip.querySelector('button').focus();
   }
-  function hideTip() { const tip = document.getElementById('tip'); if (tip) tip.hidden = true; }
+  function hideTip(refocus) {
+    const tip = document.getElementById('tip');
+    if (!tip || tip.hidden) return;
+    tip.hidden = true;
+    if (refocus && tipAnchor?.isConnected) tipAnchor.focus();
+  }
 
   // ---------- Gertaerak ----------
+  function goHome() { hideTip(); atHome = true; homeConfirm = null; if (location.hash) location.hash = ''; else render(); }
   const ACTIONS = {
-    home() { hideTip(); if (G) G.view = 'hasiera'; if (location.hash) location.hash = ''; else render(); },
+    home() { goHome(); },
+    sim() {
+      hideTip();
+      if (!G) resumeGame();
+      if (G) { atHome = false; if (location.hash) location.hash = ''; else render(); }
+      else { atHome = true; if (location.hash) location.hash = ''; else render(); setTimeout(() => ACTIONS['to-scen'](), 0); }
+    },
+    skip() { document.getElementById('main')?.focus(); },
+    'to-scen'() { const h = document.getElementById('eszenatokiak'); h?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); h?.focus({ preventScroll: true }); },
+    pick(el) { homeSel = el.dataset.id; homeConfirm = null; render(); const h = document.getElementById('setup-h'); h?.scrollIntoView({ block: 'start' }); h?.focus({ preventScroll: true }); },
+    unpick() { homeSel = null; homeConfirm = null; render(); ACTIONS['to-scen'](); },
     resume() { if (resumeGame()) render(); },
-    discard() { store.del(SAVE_KEY); G = null; render(); },
+    discard() { homeConfirm = 'discard'; render(); ACTIONS['to-scen'](); document.querySelector('.confirm .btn')?.focus(); },
+    'discard-yes'() { store.del(SAVE_KEY); G = null; homeConfirm = null; render(); },
+    'confirm-no'() { homeConfirm = null; render(); },
+    'overwrite-yes'() { homeConfirm = 'ok'; document.getElementById('start-form')?.requestSubmit(); },
     begin() { G.view = 'txanda'; save(); render(); },
     'scene-ans'(el) {
       const sv = G.state.scene; const k = Math.min(sv.step, SCENE_N - 1);
@@ -1083,6 +1555,13 @@
     },
     'scene-skip'() { G.view = 'sarrera'; save(); render(); },
     submit() { submitTurn(false); },
+    quick(el) {
+      const a = el.dataset.asset;
+      const o = G.pending.orders[a]; if (!o) return;
+      o.pct = +el.dataset.v;
+      syncAsset(a);
+      updateEstimates(); saveDraft();
+    },
     next() {
       const d0 = G.state.decisions.find((x) => x.turn === 0);
       if (G.state.turn === 1 && G.state.options.guided && d0?.prediction && !(d0.explanation || '').trim()) {
@@ -1094,7 +1573,14 @@
       save(); render();
     },
     gloss(el) { showGloss(+el.dataset.g, el); },
-    'close-tip'() { hideTip(); },
+    'close-tip'() { hideTip(true); },
+    'tip-more'(el) { hideTip(); openDrawer(tipAnchor, +el.dataset.g); },
+    drawer(el) { const d = document.getElementById('drawer'); if (d && !d.hidden) closeDrawer(); else openDrawer(el); },
+    'drawer-close'() { closeDrawer(); },
+    gcat(el) {
+      for (const b of document.querySelectorAll(`[data-act="gcat"][data-gl="${el.dataset.gl}"]`)) b.setAttribute('aria-pressed', String(b === el));
+      filterGloss(el.dataset.gl);
+    },
     back() { if (location.hash) location.hash = ''; else render(); },
     'export-json'() { offerFile(`burtsa-${G.state.alias || 'partida'}-${G.sc.id}.json`, JSON.stringify(exportPayload()), 'application/json'); },
     'export-csv'() { offerFile(`burtsa-${G.state.alias || 'partida'}-${G.sc.id}.csv`, opsCSV(), 'text/csv'); },
@@ -1104,14 +1590,18 @@
       catch { document.getElementById('export-text').select(); msg.textContent = t('export.copyManual'); }
     },
     print() { try { window.print(); } catch { /* */ } },
-    new() { store.del(SAVE_KEY); G = null; render(); },
+    // Partida berria: amaitutako partida ez da ezabatzen; hasierako pantailan, berria hasteak baieztapena eskatzen du.
+    new() { homeSel = null; goHome(); },
     'add-examples'() {
       const r = addExamples();
       if (location.hash === '#gida') location.hash = '#irakaslea'; else render();
       setTimeout(() => setMsg(t('teach.examples.added', { n: String(r.added) })), 0);
     },
     'sim-class'() { const r = addImported(simulateClass(scenario(teacherScen), 30)); render(); setMsg(t('teach.added', { n: String(r.added) })); },
-    'clear-class'() { classRows = classRows.filter((r) => r.scenarioId !== teacherScen); store.set(CLASS_KEY, classRows); render(); },
+    'clear-class'(el) {
+      if (el.dataset.sure !== '1') { el.dataset.sure = '1'; el.textContent = t('teach.clear.sure'); el.classList.add('danger'); return; }
+      classRows = classRows.filter((r) => r.scenarioId !== teacherScen); store.set(CLASS_KEY, classRows); render();
+    },
     'paste-import'() {
       const txt = document.getElementById('t-paste').value.trim();
       const objs = [];
@@ -1122,6 +1612,16 @@
   };
   function setMsg(s) { const el = document.getElementById('t-msg'); if (el) el.textContent = s; }
 
+  /** Aktibo-txartel baten kontrolak eguneratu, berriz marraztu gabe. */
+  function syncAsset(a) {
+    const o = G.pending.orders[a] || { side: 'hold', pct: 0 };
+    const card = document.getElementById(`ac-${a}`);
+    if (!card) return;
+    const r = card.querySelector('input[type="range"]'); if (r) r.value = o.pct;
+    const out = document.getElementById(`pct-${a}`); if (out) out.textContent = pctU(o.pct / 100);
+    for (const b of card.querySelectorAll('[data-act="quick"]')) b.setAttribute('aria-pressed', String(+b.dataset.v === o.pct));
+  }
+
   app.addEventListener('click', (ev) => {
     const el = ev.target.closest('[data-act]');
     if (!el) return;
@@ -1129,15 +1629,21 @@
     if (f) { ev.preventDefault(); f(el); }
   });
   document.addEventListener('click', (ev) => {
-    const el = ev.target.closest('#tip [data-act="close-tip"]');
-    if (el) hideTip();
+    const el = ev.target.closest('#tip [data-act]');
+    if (el) { const f = ACTIONS[el.dataset.act]; if (f) { ev.preventDefault(); f(el); } }
     else if (!ev.target.closest('#tip') && !ev.target.closest('.gl')) hideTip();
   });
-  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') hideTip(); });
+  document.addEventListener('keydown', (ev) => {
+    if (ev.key !== 'Escape') return;
+    const tip = document.getElementById('tip');
+    if (tip && !tip.hidden) hideTip(true); else closeDrawer();
+  });
 
   function reflStatusUpdate() {
     const e = document.getElementById('refl-status');
     if (e) e.textContent = G.state.reflection.length && E.reflectionsDone(G.state) < G.state.reflection.length ? t('refl.todo') : t('refl.done');
+    const b = document.getElementById('badges');
+    if (b) b.innerHTML = badgesHTML(E.report(G.state, G.sc, G.data), E.diversification(G.state, G.sc, G.data));
   }
   app.addEventListener('input', (ev) => {
     const el = ev.target;
@@ -1146,11 +1652,12 @@
       const a = el.dataset.asset;
       G.pending.orders[a] = G.pending.orders[a] || { side: 'hold', pct: 0 };
       G.pending.orders[a].pct = +el.value;
-      const out = document.getElementById(`pct-${a}`);
-      if (out) out.textContent = pctU(+el.value / 100);
-      updateEstimates();
+      syncAsset(a);
+      updateEstimates(); saveDraft();
     } else if (f === 'reason') {
-      G.pending.reason = el.value;
+      G.pending.reason = el.value; saveDraft();
+    } else if (f === 'gq') {
+      filterGloss(el.dataset.gl);
     } else if (f === 'refl-why') {
       const x = G.state.reflection?.[+el.dataset.k];
       if (x) { x.why = el.value; save(); reflStatusUpdate(); }
@@ -1164,12 +1671,16 @@
     if (el.dataset?.field === 'side') {
       const a = el.dataset.asset;
       const prev = G.pending.orders[a] || { side: 'hold', pct: 0 };
-      G.pending.orders[a] = { side: el.value, pct: el.value === 'hold' ? 0 : (prev.pct || (el.value === 'sell' ? 100 : 20)) };
-      const y = window.scrollY;
-      const focusName = el.name;
-      render();
-      window.scrollTo(0, y);
-      document.querySelector(`input[name="${focusName}"]:checked`)?.focus();
+      G.pending.orders[a] = { side: el.value, pct: el.value === 'hold' ? 0 : (prev.side === el.value && prev.pct ? prev.pct : (el.value === 'sell' ? 100 : 25)) };
+      // Txartela bakarrik ordezkatu: orriaren gainerakoa (arrazoia, posizioa, fokua) ez da mugitzen.
+      const card = document.getElementById(`ac-${a}`);
+      const tmp = document.createElement('div');
+      tmp.innerHTML = assetCard(a);
+      card.replaceWith(tmp.firstElementChild);
+      // Beste aktiboen "Erosi" aukera saltzeko aginduen araberakoa da.
+      for (const b of G.sc.assets) if (b !== a) { const c = document.getElementById(`ac-${b}`); const n2 = document.createElement('div'); n2.innerHTML = assetCard(b); const fresh = n2.firstElementChild; const segOld = c.querySelector('.ac-ctl'), segNew = fresh.querySelector('.ac-ctl'); if (segOld.innerHTML !== segNew.innerHTML) segOld.replaceWith(segNew); }
+      document.querySelector(`input[name="side-${a}"]:checked`)?.focus();
+      updateEstimates(); saveDraft();
     } else if (el.dataset?.field === 'refl-verdict') {
       const x = G.state.reflection?.[+el.dataset.k];
       if (x) { x.verdict = el.value; save(); reflStatusUpdate(); }
@@ -1177,9 +1688,12 @@
     } else if (el.dataset?.field === 'refl-turn') {
       const x = G.state.reflection?.[+el.dataset.k];
       if (x) { x.turn = +el.value; x.verdict = ''; x.why = ''; save(); const y = window.scrollY; render(); window.scrollTo(0, y); }
+    } else if (el.dataset?.field === 'self') {
+      G.state.selfEval = Object.assign({}, G.state.selfEval, { [el.dataset.k]: +el.value }); save();
     } else if (el.dataset?.field === 'pred') {
       G.pending.pred = { ...(G.pending.pred || {}), [el.dataset.q]: el.value };
       for (const o of document.querySelectorAll(`input[name="${el.name}"]`)) o.closest('.seg-o')?.classList.toggle('on', o.checked);
+      saveDraft();
     } else if (el.dataset?.field === 'tscen') {
       teacherScen = el.value; render();
     } else if (el.id === 't-files') {
@@ -1197,14 +1711,20 @@
       if (!alias) { err.textContent = t('err.alias'); f.alias.focus(); return; }
       const sc = scenario(f.scen.value);
       if (!sc?.available) return;
-      startGame(sc, {
-        alias, level: f.level.value, mode: f.mode.value,
-        reasonRequired: document.getElementById('o-reason').checked,
-        guided: document.getElementById('o-guided').checked,
-        scene: document.getElementById('o-scene').checked,
-        countdown: document.getElementById('o-countdown').checked,
-        reinvest: document.getElementById('o-reinvest').checked
-      });
+      // Gordetako partida bat ez da ordezkatzen baieztapenik gabe.
+      const si = savedInfo();
+      if (si && !si.stale && homeConfirm !== 'ok') {
+        const keep = { alias, level: f.level.value };
+        homeConfirm = 'overwrite'; render();
+        const f2 = document.getElementById('start-form');
+        if (f2) { f2.alias.value = keep.alias; for (const r of f2.querySelectorAll('input[name="level"]')) r.checked = r.value === keep.level; }
+        document.querySelector('.confirm .btn')?.focus();
+        pendingStart = { mode: f.mode.value, reason: document.getElementById('o-reason').checked, guided: document.getElementById('o-guided').checked, scene: document.getElementById('o-scene').checked, countdown: document.getElementById('o-countdown').checked, reinvest: document.getElementById('o-reinvest').checked };
+        return;
+      }
+      const o = homeConfirm === 'ok' && pendingStart ? pendingStart : { mode: f.mode.value, reason: document.getElementById('o-reason').checked, guided: document.getElementById('o-guided').checked, scene: document.getElementById('o-scene').checked, countdown: document.getElementById('o-countdown').checked, reinvest: document.getElementById('o-reinvest').checked };
+      homeConfirm = null; pendingStart = null; homeSel = null;
+      startGame(sc, { alias, level: f.level.value, mode: o.mode, reasonRequired: o.reason, guided: o.guided, scene: o.scene, countdown: o.countdown, reinvest: o.reinvest });
       render();
     } else if (ev.target.id === 'lock-form') {
       const code = document.getElementById('f-code').value.trim();
@@ -1217,6 +1737,7 @@
       if (G.lockError) document.getElementById('f-code')?.focus();
     }
   });
+  let pendingStart = null;
   window.addEventListener('hashchange', () => { hideTip(); render(); });
 
   // Abiaraztea: gordetako partida badago, hasierako pantailan eskaintzen da.

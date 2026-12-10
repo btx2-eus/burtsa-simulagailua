@@ -47,11 +47,13 @@ if (errors.length) {
 }
 
 // 3. Fitxategi bakarra
+// Inter (OFL 1.1), latindar azpimultzoa, lineaz kanpo erabiltzeko txertatuta.
+const fontFace = `@font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap; src: url(data:font/woff2;base64,${readFileSync(join(root, 'src/fonts/inter-latin.woff2')).toString('base64')}) format("woff2"); }`;
 const logo = 'data:image/png;base64,' + readFileSync(join(root, 'src/img/lasalle-donostia.png')).toString('base64');
 const data = { catalog, series, macro, news, sources, glossary, eu, guide, logo, testData: series.some((r) => r.reliability === 'proba' || r.reliability === 'hurbilekoa') };
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
 const html = src('index.template.html')
-  .replace('/*STYLE*/', () => src('style.css'))
+  .replace('/*STYLE*/', () => src('style.css').replace('/*FONT*/', () => fontFace))
   .replace('/*DATA*/', () => json)
   .replace('/*ENGINE*/', () => src('engine.js'))
   .replace('/*APP*/', () => appJs);

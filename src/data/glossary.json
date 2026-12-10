@@ -7,14 +7,19 @@
       "burtsak",
       "burtsara"
     ],
-    "def": "Akzioak eta beste balore batzuk erosi eta saltzen diren merkatua."
+    "def": "Akzioak eta beste balore batzuk erosi eta saltzen diren merkatua.",
+    "cat": "burtsa",
+    "ex": "Bigarren eskuko webgune batean bizikleta bat saltzen duzun bezala, burtsan enpresen zatiak erosi eta saltzen dira, baina arau zorrotzekin eta prezio publikoekin."
   },
   {
     "term": "Burtsa-indizea",
     "forms": [
       "indize"
     ],
-    "def": "Burtsako enpresa askoren prezioen batez bestekoa. Merkatu osoaren termometroa da."
+    "def": "Burtsako enpresa askoren prezioen batez bestekoa. Merkatu osoaren termometroa da.",
+    "cat": "burtsa",
+    "ex": "IBEX 35ak % 2 egiten badu gora, Espainiako 35 enpresa handienek, batez beste, balioa irabazi dute; batzuek, hala ere, behera egin dezakete.",
+    "more": "Simulagailuko «indizea» IBEX 35a da, dibidenduak barne. Indizea erosi eta ezer ez ukitzea erreferentzia gisa erabiltzen da txostenean."
   },
   {
     "term": "Akzioa / akziodun",
@@ -22,7 +27,9 @@
       "akzio",
       "akziodun"
     ],
-    "def": "Akzioa enpresa baten zati bat da. Akziodunak enpresaren jabe zati bat da eta haren irabazien parte bat jaso dezake."
+    "def": "Akzioa enpresa baten zati bat da. Akziodunak enpresaren jabe zati bat da eta haren irabazien parte bat jaso dezake.",
+    "cat": "burtsa",
+    "ex": "Pizza bat 1.000 zatitan moztu dela pentsatu: zati bat erosten baduzu, pizzaren milaren bat zurea da. Akzio batekin, enpresaren zati txiki baten jabe zara."
   },
   {
     "term": "Inbertsio-zorroa",
@@ -30,78 +37,104 @@
       "zorro",
       "kartera"
     ],
-    "def": "Pertsona batek dituen inbertsio guztien multzoa."
+    "def": "Pertsona batek dituen inbertsio guztien multzoa.",
+    "cat": "inbertsioa",
+    "ex": "3.000 € banku-akzioetan, 2.000 € Inditexen eta 5.000 € gordailuan: hori guztia da zure zorroa."
   },
   {
     "term": "Kotizazioa",
     "forms": [
       "kotiza"
     ],
-    "def": "Akzio baten prezioa burtsan une jakin batean."
+    "def": "Akzio baten prezioa burtsan une jakin batean.",
+    "cat": "burtsa",
+    "ex": "Goizean akzio batek 10 € balio zuen eta arratsaldean 10,30 €: kotizazioa egunean zehar aldatzen da, erosleen eta saltzaileen arabera."
   },
   {
     "term": "Dibidendua",
     "forms": [
       "dibidendu"
     ],
-    "def": "Enpresak bere irabazien zati bat akziodunei ordaintzen die. Burtsaren errentagarritasunaren zati handi bat da."
+    "def": "Enpresak bere irabazien zati bat akziodunei ordaintzen die. Burtsaren errentagarritasunaren zati handi bat da.",
+    "cat": "burtsa",
+    "ex": "Enpresa batek akzio bakoitzeko euro bat ordaintzen badu eta zuk 100 akzio badituzu, 100 € jasotzen dituzu, akzioak saldu gabe.",
+    "more": "Simulagailuan, dibidenduak gordailura sartzen dira edo aktibo berean berrinbertitzen dira, partida hastean aukeratu duzunaren arabera."
   },
   {
     "term": "Errentagarritasuna",
     "forms": [
       "errentagarri"
     ],
-    "def": "Inbertsio batek ematen duen irabazia, hasierako diruaren ehuneko gisa."
+    "def": "Inbertsio batek ematen duen irabazia, hasierako diruaren ehuneko gisa.",
+    "cat": "inbertsioa",
+    "ex": "1.000 € inbertitu eta urtebete geroago 1.080 € badituzu, errentagarritasuna % 8 izan da."
   },
   {
     "term": "Epe finkoko gordailua",
     "forms": [
       "gordailu"
     ],
-    "def": "Bankuan denbora jakin baterako uzten den dirua, interes jakin baten truke. Ia arriskurik gabea."
+    "def": "Bankuan denbora jakin baterako uzten den dirua, interes jakin baten truke. Ia arriskurik gabea.",
+    "cat": "inbertsioa",
+    "ex": "Bankuan 1.000 € uzten dituzu urtebetez, % 2an: urte amaieran 1.020 € izango dituzu, ia arriskurik gabe."
   },
   {
     "term": "Interes-tasa",
     "forms": [
       "interes"
     ],
-    "def": "Dirua uzteagatik jasotzen den edo dirua maileguan hartzeagatik ordaintzen den prezioa, urteko ehunekotan."
+    "def": "Dirua uzteagatik jasotzen den edo dirua maileguan hartzeagatik ordaintzen den prezioa, urteko ehunekotan.",
+    "cat": "finantzak",
+    "ex": "Lagun bati 100 € uzten badizkiozu eta urtebete geroago 105 € itzultzen badizkizu, % 5eko interesa kobratu duzu.",
+    "more": "Simulagailuan, gordailuaren interesa txanda bakoitzean ikusten duzu, «Gordailua» txartelean."
   },
   {
     "term": "KPI (Kontsumoko Prezioen Indizea)",
     "forms": [
-      "prezioak",
-      "inflazio"
+      "kpi",
+      "prezioak"
     ],
-    "def": "Prezioen bilakaera neurtzen duen indizea. KPIa igotzen denean, diruak erosteko ahalmena galtzen du: hori da inflazioa."
+    "def": "Prezioen bilakaera neurtzen duen indizea. KPIa igotzen denean, diruak erosteko ahalmena galtzen du: hori da inflazioa.",
+    "cat": "ekonomia",
+    "ex": "KPIa urtebetean 100etik 103ra igotzen bada, erosketa-saski bera erosteko % 3 diru gehiago behar da."
   },
   {
     "term": "Komisioa",
     "forms": [
       "komisio"
     ],
-    "def": "Erosi edo saldu bakoitzean bankuari edo artekariari ordaintzen zaion kostua."
+    "def": "Erosi edo saldu bakoitzean bankuari edo artekariari ordaintzen zaion kostua.",
+    "cat": "burtsa",
+    "ex": "1.000 €-ko erosketa batean % 0,5eko komisioa 5 € da. Askotan erosi eta saltzen baduzu, komisioak pilatu egiten dira.",
+    "more": "Simulagailuan, komisioa eragiketa bakoitzaren % 0,5 da, gutxieneko kopuru batekin."
   },
   {
     "term": "Dibertsifikazioa",
     "forms": [
       "dibertsifika"
     ],
-    "def": "Dirua aktibo desberdinetan banatzea, bat gaizki ateratzen bada ez galtzeko dena."
+    "def": "Dirua aktibo desberdinetan banatzea, bat gaizki ateratzen bada ez galtzeko dena.",
+    "cat": "arriskua",
+    "ex": "Arrautza guztiak ez jarri saski berean: dirua bost enpresatan banatzen baduzu, bat hondoratzeak ez zaitu zu hondoratzen.",
+    "more": "Txostenaren «Eta dirua banatu izan bazenu?» atalak zure zorroa zorro banatu batekin alderatzen du."
   },
   {
     "term": "Burtsaratzea",
     "forms": [
       "burtsaratu"
     ],
-    "def": "Enpresa bat lehen aldiz burtsan sartzea, akzioak publikoari salduz."
+    "def": "Enpresa bat lehen aldiz burtsan sartzea, akzioak publikoari salduz.",
+    "cat": "burtsa",
+    "ex": "Enpresa batek, burtsan sartzean, akzioak saltzen ditu lehen aldiz; handik aurrera, edonork eros eta sal ditzake burtsan."
   },
   {
     "term": "Porrota",
     "forms": [
       "porrot"
     ],
-    "def": "Enpresa batek bere zorrak ordaindu ezin dituenean gertatzen dena."
+    "def": "Enpresa batek bere zorrak ordaindu ezin dituenean gertatzen dena.",
+    "cat": "arriskua",
+    "ex": "Enpresa batek ezin baditu soldatak, hornitzaileak eta zorrak ordaindu, porrot egin dezake; akziodunek, askotan, dena galtzen dute."
   },
   {
     "term": "Arrisku-prima",
@@ -110,7 +143,10 @@
       "Arrisku-prima",
       "arrisku-primak"
     ],
-    "def": "Herrialde baten zorrak Alemaniako zorrarekin alderatuta ordaintzen duen interes gehigarria."
+    "def": "Herrialde baten zorrak Alemaniako zorrarekin alderatuta ordaintzen duen interes gehigarria.",
+    "cat": "arriskua",
+    "ex": "Alemaniak % 2 ordaintzen badu bere zorragatik eta Espainiak % 6, arrisku-prima 4 puntukoa da (400 oinarrizko puntu).",
+    "more": "Arrisku-prima igotzen denean, Estatuari, enpresei eta familiei garestiago ateratzen zaie dirua maileguan hartzea."
   },
   {
     "term": "Debaluazioa",
@@ -118,14 +154,19 @@
       "debaluatu",
       "debaluazio"
     ],
-    "def": "Moneta baten balioa ofizialki jaistea beste moneten aldean. Esportazioak merkatzen ditu eta inportazioak garestitzen."
+    "def": "Moneta baten balioa ofizialki jaistea beste moneten aldean. Esportazioak merkatzen ditu eta inportazioak garestitzen.",
+    "cat": "ekonomia",
+    "ex": "Pezeta % 10 debaluatzen bada, Alemaniako produktu bat % 10 garestiago dago Espainian, eta Espainiako produktuak merkeago atzerrian."
   },
   {
     "term": "Burbuila",
     "forms": [
       "burbuila"
     ],
-    "def": "Prezioak euren benetako balioaren gainetik igotzen direnean, euforiaren ondorioz. Lehertzen direnean, jaitsiera handiak izaten dira."
+    "def": "Prezioak euren benetako balioaren gainetik igotzen direnean, euforiaren ondorioz. Lehertzen direnean, jaitsiera handiak izaten dira.",
+    "cat": "arriskua",
+    "ex": "Jendeak erosten du prezioa igotzen ari delako, ez enpresak gehiago balio duelako; egun batean erosle berririk ez dago, eta prezioa erori egiten da.",
+    "more": "Une horretan bertan oso zaila da burbuila bat dagoen jakitea; askotan, lehertu ondoren bakarrik ikusten da argi."
   },
   {
     "term": "Pribatizazioa",
@@ -133,35 +174,46 @@
       "pribatiza",
       "partaidetza"
     ],
-    "def": "Estatuak enpresa publiko baten akzioak inbertitzaile pribatuei saltzea."
+    "def": "Estatuak enpresa publiko baten akzioak inbertitzaile pribatuei saltzea.",
+    "cat": "ekonomia",
+    "ex": "Estatuak telefonia-enpresa publiko baten akzioak saltzen dizkie herritarrei, eta enpresa pribatu bihurtzen da."
   },
   {
     "term": "Atzeraldia",
     "forms": [
       "atzeraldi"
     ],
-    "def": "Ekonomia hazten ez den edo txikitzen den aldia."
+    "def": "Ekonomia hazten ez den edo txikitzen den aldia.",
+    "cat": "ekonomia",
+    "ex": "Dendek gutxiago saltzen dute, enpresek langileak kaleratzen dituzte eta familiek gutxiago gastatzen dute: ekonomia txikitzen ari da."
   },
   {
     "term": "Bonua",
     "forms": [
       "bonu"
     ],
-    "def": "Estatuak edo enpresa batek dirua maileguan hartzeko jaulkitzen duen zor-titulua. Interes finkoa ordaintzen du."
+    "def": "Estatuak edo enpresa batek dirua maileguan hartzeko jaulkitzen duen zor-titulua. Interes finkoa ordaintzen du.",
+    "cat": "finantzak",
+    "ex": "Estatuari 1.000 € uzten dizkiozu bost urterako; urtero % 3 ordaintzen dizu, eta bosgarren urtean 1.000 €-ak itzultzen dizkizu."
   },
   {
     "term": "Defizita",
     "forms": [
       "defizit"
     ],
-    "def": "Estatuak urtean diru-sarrerak baino gehiago gastatzen duenean, kendura."
+    "def": "Estatuak urtean diru-sarrerak baino gehiago gastatzen duenean, kendura.",
+    "cat": "ekonomia",
+    "ex": "Estatuak 100 jasotzen baditu zergetan eta 110 gastatzen, 10eko defizita du, eta aldea maileguan hartu behar du."
   },
   {
     "term": "Errentagarritasun erreala",
     "forms": [
       "erreal"
     ],
-    "def": "Inflazioa kendu ondorengo errentagarritasuna: zenbat gehiago eros dezakezun benetan."
+    "def": "Inflazioa kendu ondorengo errentagarritasuna: zenbat gehiago eros dezakezun benetan.",
+    "cat": "inbertsioa",
+    "ex": "Zure dirua % 5 hazi bada baina prezioak % 3 igo badira, benetan % 2 inguru aberatsagoa zara.",
+    "more": "Txostenean «urteko erreala» ikusiko duzu: inflazioa kenduta, urtean batez beste zenbat irabazi edo galdu duzun."
   },
   {
     "term": "Muga-zerga",
@@ -172,7 +224,9 @@
       "muga-zergekin",
       "muga-zergei"
     ],
-    "def": "Herrialde batek atzerritik datozen produktuei ezartzen dien zerga. Inportazioak garestitzen ditu eta merkataritza-gerrak eragin ditzake."
+    "def": "Herrialde batek atzerritik datozen produktuei ezartzen dien zerga. Inportazioak garestitzen ditu eta merkataritza-gerrak eragin ditzake.",
+    "cat": "ekonomia",
+    "ex": "Herrialde batek % 25eko muga-zerga jartzen badio atzerriko auto bati, 20.000 €-ko autoak 25.000 € inguru kostatuko du han."
   },
   {
     "term": "Banku zentrala",
@@ -184,7 +238,9 @@
       "Banku Zentralak",
       "Banku Zentrala"
     ],
-    "def": "Herrialde edo eremu bateko dirua kudeatzen duen erakundea (euroarentzat, Europako Banku Zentrala). Interes-tasak igo edo jaitsi egiten ditu prezioak egonkor mantentzeko."
+    "def": "Herrialde edo eremu bateko dirua kudeatzen duen erakundea (euroarentzat, Europako Banku Zentrala). Interes-tasak igo edo jaitsi egiten ditu prezioak egonkor mantentzeko.",
+    "cat": "finantzak",
+    "ex": "Inflazioa altuegia denean, banku zentralak interes-tasak igotzen ditu: maileguak garestitzen dira eta jendeak gutxiago gastatzen du."
   },
   {
     "term": "Pandemia",
@@ -194,7 +250,9 @@
       "pandemiaren",
       "pandemiaren ondorengo"
     ],
-    "def": "Mundu osora zabaltzen den gaixotasun kutsakorra. 2020an COVID-19aren pandemiak ekonomia ia osoa geldiarazi zuen hilabete batzuez."
+    "def": "Mundu osora zabaltzen den gaixotasun kutsakorra. 2020an COVID-19aren pandemiak ekonomia ia osoa geldiarazi zuen hilabete batzuez.",
+    "cat": "ekonomia",
+    "ex": "Gaixotasun bat herrialde askotara zabaltzen bada, gobernuek bidaiak eta dendak itxi ditzakete, eta ekonomia bat-batean gelditu."
   },
   {
     "term": "Erreskatea",
@@ -206,7 +264,9 @@
       "erreskatearen",
       "Erreskatea"
     ],
-    "def": "Herrialde edo banku batek bere zorrak ordaintzeko edo galerak estaltzeko jasotzen duen laguntza, beste herrialde edo erakunde batzuen eskutik, baldintzekin."
+    "def": "Herrialde edo banku batek bere zorrak ordaintzeko edo galerak estaltzeko jasotzen duen laguntza, beste herrialde edo erakunde batzuen eskutik, baldintzekin.",
+    "cat": "finantzak",
+    "ex": "Herrialde batek ezin badu bere zorra ordaindu, beste herrialde batzuek dirua uzten diote, baina gastuak murrizteko baldintzak jartzen dizkiote."
   },
   {
     "term": "Kapital-handitzea",
@@ -216,7 +276,9 @@
       "kapital-handitzeak",
       "kapital-handitze"
     ],
-    "def": "Enpresa batek akzio berriak saltzen ditu dirua biltzeko. Enpresa sendotzen du, baina akzio berri asko merke saltzen badira, akziodun zaharren zatia eta balioa txikitzen dira (diluzioa)."
+    "def": "Enpresa batek akzio berriak saltzen ditu dirua biltzeko. Enpresa sendotzen du, baina akzio berri asko merke saltzen badira, akziodun zaharren zatia eta balioa txikitzen dira (diluzioa).",
+    "cat": "finantzak",
+    "ex": "Enpresa batek 100 akzio zituen eta 100 berri saltzen ditu: zure 50 akzioak enpresaren erdia ziren; orain, laurdena dira."
   },
   {
     "term": "Bankuaren ebazpena",
@@ -225,7 +287,9 @@
       "ebazpen-agintaritzak",
       "bideraezina"
     ],
-    "def": "Banku bat bideraezina denean, agintariek kontrola hartzen dute eta saldu edo itxi egiten dute. Lehenik akziodunek galtzen dute, gero bonu batzuen jabeek; gordailuak 100.000 euro arte bermatuta daude."
+    "def": "Banku bat bideraezina denean, agintariek kontrola hartzen dute eta saldu edo itxi egiten dute. Lehenik akziodunek galtzen dute, gero bonu batzuen jabeek; gordailuak 100.000 euro arte bermatuta daude.",
+    "cat": "arriskua",
+    "ex": "Banku bat bideraezina denean, agintariek beste banku bati saldu diezaiokete: bezeroen gordailuak (100.000 € arte) babestuta daude, baina akziodunek galtzen dute lehenik."
   },
   {
     "term": "Deflazioa",
@@ -233,6 +297,28 @@
       "deflazioa",
       "deflazio"
     ],
-    "def": "Prezioak oro har jaisten direnean. Luzaroan irauten badu arriskutsua da: jendeak erosketak atzeratzen ditu eta zorrak ordaintzea zailagoa da."
+    "def": "Prezioak oro har jaisten direnean. Luzaroan irauten badu arriskutsua da: jendeak erosketak atzeratzen ditu eta zorrak ordaintzea zailagoa da.",
+    "cat": "ekonomia",
+    "ex": "Telebista datorren urtean merkeagoa izango dela uste baduzu, erostea atzeratzen duzu; denek gauza bera egiten badute, dendek gutxiago saltzen dute."
+  },
+  {
+    "term": "Inflazioa",
+    "forms": [
+      "inflazio"
+    ],
+    "cat": "ekonomia",
+    "def": "Prezioen maila orokorraren igoera.",
+    "ex": "Iaz 100 eurorekin eros zenezakeena erosteko aurten 105 euro behar badituzu, diruaren erosteko ahalmena murriztu egin da.",
+    "more": "Simulagailuan KPIa erabiltzen da inflazioa neurtzeko. «Erosteko ahalmena» zure dirua hasierako urteko prezioetan adierazita da."
+  },
+  {
+    "term": "Likidezia",
+    "forms": [
+      "likidezia"
+    ],
+    "cat": "inbertsioa",
+    "def": "Dirua berehala eta galerarik gabe erabiltzeko moduan izatea.",
+    "ex": "Kontuko dirua oso likidoa da; etxe bat, berriz, ez: saltzeko hilabeteak behar izan daitezke.",
+    "more": "Simulagailuan, gordailuan duzun dirua (eskudirua) da zure likidezia: berehala erabil dezakezu erosteko."
   }
 ]
