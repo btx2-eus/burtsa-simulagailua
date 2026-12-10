@@ -1,21 +1,21 @@
 {
   "title": "Irakaslearen gida",
-  "lead": "Simulagailua gelan erabiltzeko proposamen bat: hiru saio, une bakoitzean zer egin eta nola ebaluatu. Egokitu zure taldera eta denborara.",
+  "lead": "Simulagailua gelan erabiltzeko proposamen bat: hiru saio, une bakoitzean zer egin eta nola ebaluatu. Simulazioaren helburua ez da ahalik eta diru gehien irabaztea, baizik eta informazioa aztertzen, arriskuak baloratzen eta erabaki ekonomikoak arrazoitzen ikastea. Ikaslearen ebaluazioan, erabakiak hartzeko prozesua eta egindako hausnarketa hartzen dira kontuan, ez lortutako irabaziak. Egokitu zure taldera eta denborara.",
   "before": [
-    "Aukeratu eszenatokia. 1990-1999: 12 txanda, pezetak; pribatizazioak, debaluazioak eta euroa. 2010-2019: 12 txanda, euroak; zorraren krisia, bankuen erreskatea eta Banco Popularren desagerpena (dibertsifikazioaren ikasgaia). 2020-2025: 10 txanda; pandemia, inflazioa eta interesen itzulera, ikasleentzat hurbilena.",
-    "Jokatu partida oso bat zuk zeuk «Bakarka, librea» moduan (20 minutu inguru), ikasleek zer ikusiko duten jakiteko.",
-    "Irakurri irakaslearen paneleko «Berriak eta irakaslearentzako oharrak»: berri bakoitzaren garrantzia eta gero gertatu zena azaltzen dute. Ikasleek ez dituzte ikusten.",
-    "Lehen partidarako, utzi aktibatuta «Hasierako eszena», «Lehen txanda gidatua» eta «Arrazoia derrigorrezkoa». «Kontu atzera» hobe bigarren partida baterako.",
-    "Ikasleek ezizena erabiltzen dute, ez benetako izena: gorde zuk ezizenen zerrenda.",
-    "Partida ordenagailuko nabigatzailean gordetzen da. Ikasle bakoitzak ordenagailu eta nabigatzaile bera erabili behar du saio guztietan, eta ez leiho pribaturik."
+    "Aukeratu garai historikoa. 1990-1999: 12 txanda, pezetak; pribatizazioak, debaluazioak eta euroa. 2010-2019: 12 txanda, euroak; zorraren krisia, bankuen erreskatea eta Banco Popularren desagerpena (dibertsifikazioaren ikasgaia). 2020-2025: 10 txanda; pandemia, inflazioa eta interesen itzulera, ikasleentzat hurbilena.",
+    "Jokatu partida oso bat zuk zeuk «Bakarka, norberaren erritmoan» moduan (20 minutu inguru), ikasleek zer ikusiko duten jakiteko.",
+    "Irakurri irakaslearen paneleko «Albisteak eta irakaslearentzako oharrak»: albiste bakoitzaren garrantzia eta gero gertatu zena azaltzen dute. Ikasleek ez dituzte ikusten.",
+    "Lehen partidarako, utzi aktibatuta «Hasierako eszena», «Lehen txanda gidatua» eta «Erabakiak arrazoitu behar dira». «Atzerako kontaketa» hobe bigarren partida baterako.",
+    "Ikasleek ezizena erabiltzen dute, ez benetako izena: gorde ikasleen ezizenen zerrenda.",
+    "Partida gailuko nabigatzailean gordetzen da. Ikasle bakoitzak gailu eta nabigatzaile bera erabili behar du saio guztietan, eta ez leiho pribaturik."
   ],
   "sessions": [
     {
       "title": "1. saioa · Burtsa nola dabilen eta lehen txanda",
       "time": "50 min",
       "steps": [
-        "5 min · Aurkeztu helburua: ez da dirurik gehien irabaztea, baizik eta erabakiak datuetan oinarritzea eta arrazoitzea. Emaitzak ez du nota ematen.",
-        "10 min · Hasierako eszena, bakarka edo bikoteka. Gero komentatu 2. eta 3. galderak: noiz jasotzen du enpresak dirua? zerk mugitzen du prezioa?",
+        "5 min · Aurkeztu helburua: ez da dirurik gehien irabaztea, baizik eta erabakiak datuetan oinarritzea eta arrazoitzea. Emaitza ekonomikoak ez du kalifikazioa baldintzatzen.",
+        "10 min · Hasierako eszena, bakarka edo bikoteka. Ondoren, aztertu 2. eta 3. galderak elkarrekin: noiz jasotzen du enpresak dirua? zerk mugitzen du prezioa?",
         "5 min · Irakurri taldean sarrera eta arauak: kapitala, komisioa, gordailua eta dibidenduak.",
         "20 min · Lehen txanda gidatua: iragarri, erabaki eta arrazoitu. Ez esan zer erosi; galdetu: «Zer datutan oinarritu zara? Zer arrisku hartzen ari zara?»",
         "10 min · Lehen ebazpena eta «Azaldu» urratsa. Partekatu azalpen batzuk: zer desberdintasun dago diru gehiago izatearen eta gehiago erosi ahal izatearen artean?"
@@ -25,7 +25,7 @@
       "title": "2. saioa · Txandak eta txanda bereziak",
       "time": "50 min",
       "steps": [
-        "Erabili «Bakarka, sinkronizatua» modua: proiektatu txanda bakoitzaren kodea ikasle guztiek aurrekoa amaitu dutenean. Kodeak irakaslearen panelean daude, eta beti berak dira.",
+        "Erabili «Bakarka, irakasleak gidatuta» modua: proiektatu txanda bakoitzaren kodea ikasle guztiek aurrekoa amaitu dutenean. Kodeak irakaslearen panelean daude, eta beti berak dira.",
         "Txanda arrunt bakoitzeko 3-5 minutu. Txanda berezietan, gelditu eta eztabaidatu (ikus «Une gakoak»).",
         "Ebazpen batzuen ondoren, galdetu bizpahiru ikasleri: zure zorroaren aldaketa nondik dator? Prezioengatik, dibidenduengatik ala komisioengatik?",
         "Saioa amaitzean partida erdizka geratzen bada, ez da ezer galtzen: hurrengo saioan «Jarraitu»."
@@ -36,7 +36,7 @@
       "time": "50 min",
       "steps": [
         "15 min · Azken txandak eta txostena.",
-        "15 min · Bakarka idatzi: «Begiratu atzera: bi erabaki» eta irakurri «Eta dirua banatu izan bazenu?».",
+        "15 min · Bakarka idatzi: «Aztertu berriro zure bi erabaki» eta irakurri «Eta dirua banatu izan bazenu?».",
         "5 min · Esportatu «Irakaslearentzako fitxategia (JSON)» eta bidali (Classroom, posta edo USB).",
         "15 min · Inportatu JSONak panelean eta proiektatu emaitzen banaketa. Galdetu: nor dago «erosi eta mantendu» lerroaren gainetik? Trebetasuna ala zortea da? Ez erakutsi ezizenak, ikasleek nahi ez badute."
       ]
@@ -50,7 +50,7 @@
       },
       {
         "turn": 3,
-        "text": "Txanda berezia: libera Europako Diru Sistematik atera da eta burtsa jaitsi da. Galdetu: jaitsiera gertatu da jada; orain saltzea babestea da, ala galera finkatzea?"
+        "text": "Txanda berezia: libera Europako Diru Sistematik atera da eta burtsa jaitsi da. Galdetu: prezioak jaitsi egin dira dagoeneko; orain saltzea babestea da, ala galera finkatzea?"
       },
       {
         "turn": 4,
@@ -62,7 +62,7 @@
       },
       {
         "turn": 10,
-        "text": "Txanda berezia: burtsa uztaileko goitik herena jaitsi da. Galdetu: zer egin zenuten 1992ko irailean, eta zer gertatu zen gero?"
+        "text": "Txanda berezia: burtsa uztailean lortutako baliorik altuenetik heren bat jaitsi da. Galdetu: zer egin zenuten 1992ko irailean, eta zer gertatu zen gero?"
       },
       {
         "turn": 11,
@@ -72,7 +72,7 @@
     "2010": [
       {
         "turn": 0,
-        "text": "Gordailuak % 2,4 ematen du eta inflazioa % 1 ingurukoa da. Greziaren zorraren berria barneko orrialdeetan dago. Galdetu: estatu baten zorrak nola eragin diezaieke beste herrialdeetako bankuei?"
+        "text": "Gordailuak % 2,4 ematen du eta inflazioa % 1 ingurukoa da. Greziaren zorraren albistea barneko orrialdeetan dago. Galdetu: estatu baten zorrak nola eragin diezaieke beste herrialdeetako bankuei?"
       },
       {
         "turn": 3,
@@ -98,7 +98,7 @@
     "2020": [
       {
         "turn": 0,
-        "text": "Interesak zeroan eta inflazioa % 1 ingurukoa. Wuhango berria barneko orrialdeetan dago. Ebazpenaren ondoren: inork ez zekien zer zetorren; nola epaitu erabaki bat orduan ezin zena jakin?"
+        "text": "Interesak zeroan eta inflazioa % 1 ingurukoa. Wuhango albistea barneko orrialdeetan dago. Ebazpenaren ondoren: inork ez zekien zer zetorren; nola epaitu erabaki bat orduan ezin zena jakin?"
       },
       {
         "turn": 1,
@@ -106,7 +106,7 @@
       },
       {
         "turn": 2,
-        "text": "Txanda berezia, txertoaren berria baino hiru egun lehenago. Gertakari bitarra: zer gertatuko litzateke txertoak funtzionatuko ez balu?"
+        "text": "Txanda berezia, txertoaren albistea baino hiru egun lehenago. Bi emaitza posible dituen gertakaria: zer gertatuko litzateke txertoak funtzionatuko ez balu?"
       },
       {
         "turn": 4,
@@ -124,19 +124,19 @@
   },
   "grading": [
     "Ikasleek JSON fitxategia esportatzen dute txostenaren amaieran.",
-    "Irakaslearen panelean: aukeratu eszenatokia eta sakatu «Inportatu JSON fitxategiak» (hainbat batera hauta daitezke).",
+    "Irakaslearen panelean: aukeratu garai historikoa eta sakatu «Inportatu JSON fitxategiak» (hainbat batera hauta daitezke).",
     "Ikasle bakoitzaren azpian, ireki «ikusi idatzitakoak»: hasierako eszena, lehen txandako iragarpena eta azalpena, hausnarketa eta arrazoi guztiak.",
     "Erabili errubrika: lau irizpide, hiru maila. Emaitza ekonomikoa ez da irizpide bat: ondo arrazoitu eta galdu daiteke.",
     "Praktikatu lehenago adibide-partidekin (beherago), eta alderatu zure ebaluazioa gure proposamenarekin.",
-    "Datuak ordenagailu honetan bakarrik gordetzen dira. Panelaren «Garbitu» botoiak eszenatoki horretako zerrenda ezabatzen du."
+    "Datuak gailu honetan baino ez dira gordetzen. Panelaren «Garbitu» botoiak garai horretako zerrenda ezabatzen du."
   ],
   "practical": [
     "Konexiorik gabe dabil: behin kargatuta, edo index.html fitxategia deskargatuta.",
-    "Ikasle batek partida galtzen badu, berriro has dezake «Bakarka, librea» moduan eta kodeekin harrapatu klasea.",
-    "«Proiektorea, taldeka» modua: ordenagailu bakarra. Taldeek paperean erabakitzen dute eta irakasleak gehiengoaren erabakia sartzen du. Ordenagailu gutxi badaude, egokia da.",
-    "Maila erraza: glosarioa berrietan eta pistak. Zaila: laguntzarik gabe; bigarren partida baterako.",
-    "Kontu atzera: 60 segundo txanda berezietan erabakitzeko. Izuaren presioa sentitzeko ona da, baina estresa eragin dezake.",
-    "Txostena inprimatu edo PDF gisa gorde daiteke, portfoliorako."
+    "Ikasle batek partida galtzen badu, berriro has dezake «Bakarka, norberaren erritmoan» moduan, eta txandak azkarrago itxiz gainerako ikasleen erritmora iritsi.",
+    "«Taldeka, proiektorearekin» modua: gailu bakarra. Taldeek paperean erabakitzen dute eta irakasleak gehiengoaren erabakia sartzen du. Gailu gutxi badaude, egokia da.",
+    "Maila erraza: albisteetako kontzeptuen azalpenak eta laguntza. Maila zaila: laguntzarik gabe; bigarren partida baterako.",
+    "Atzerako kontaketa: 60 segundo txanda berezietan erabakitzeko. Presiopean erabakiak hartzen ikasteko ona da, baina estresa eragin dezake.",
+    "Txostena inprimatu edo PDF formatuan gorde daiteke, ikaslearen portfolioan sartzeko."
   ],
   "examples": {
     "1990": {
@@ -200,7 +200,7 @@
         },
         {
           "orders": [],
-          "reason": "Banesto esku hartuta dago, baina nik ez daukat bankurik. Mantendu."
+          "reason": "Baneston esku hartu dute, baina nik ez daukat bankurik. Mantendu."
         },
         {
           "orders": [],
@@ -218,7 +218,7 @@
               30
             ]
           ],
-          "reason": "Telefonica pribatizatzen ari dira eta jende askok erosi nahi du; igo egingo da."
+          "reason": "Telefónica pribatizatzen ari dira eta jende askok erosi nahi du; igo egingo da."
         },
         {
           "orders": [],
@@ -248,7 +248,7 @@
       "grading": {
         "data": [
           2,
-          "Arrazoi gehienek datu bat aipatzen dute (interesak, inflazioa, zurrumurrua), eta lehen txandan arriskua izendatzen du. Baina 1992ko eraikuntza eta 1997ko Telefonica arrazoi ahulak dira: «lan asko izango du», «jende askok erosi nahi du»."
+          "Arrazoi gehienek datu bat aipatzen dute (interesak, inflazioa, zurrumurrua), eta lehen txandan arriskua izendatzen du. Baina 1992ko eraikuntza eta 1997ko Telefónica arrazoi ahulak dira: «lan asko izango du», «jende askok erosi nahi du»."
         ],
         "infl": [
           3,
@@ -292,7 +292,7 @@
               20
             ]
           ],
-          "reason": "Gordailuak % 2 inguru ematen du eta inflazioa % 1; burtsa 2007ko goitik urrun dago. Indizea erosten dut, eta bankuak gutxiago, krisiagatik. Arriskua: Greziaren zorra zabaltzea."
+          "reason": "Gordailuak % 2 inguru ematen du eta inflazioa % 1; burtsa 2007ko baliorik altuenetik urrun dago. Indizea erosten dut, eta bankuak gutxiago, krisiagatik. Arriskua: Greziaren zorra zabaltzea."
         },
         {
           "orders": [],
@@ -497,5 +497,931 @@
         ]
       }
     }
-  }
+  },
+  "lessons": [
+    {
+      "route": "saioa-2020",
+      "scenario": "2020",
+      "short": "1. saioa",
+      "kicker": "1. saioa · 50 minutu · 2020-2025",
+      "title": "Saldu, mantendu ala erosi?",
+      "question": "Nola jakin dezakegu erabaki bat arrazoizkoa izan zen, emaitza oraindik ezagutzen ez dugunean?",
+      "lead": "Bikote guztiek zorro berarekin hasten dira. Martxoan, turismoari buruz erabaki desberdinak hartzen dituzte; azaroaren 6ra iristean, gertatutakoa alderatzen dute eta erabaki aurretik idatzitakoa berriro irakurtzen dute.",
+      "sheetNote": "Ikasleen fitxa euskaraz dago, orrialde bikoitzean inprimatzeko: bat bikote bakoitzeko.",
+      "plan": {
+        "alloc": [
+          [
+            "indizea",
+            40
+          ],
+          [
+            "turismoa",
+            30
+          ]
+        ],
+        "options": {
+          "A": [],
+          "B": [
+            [
+              "turismoa",
+              "sell",
+              50
+            ]
+          ],
+          "C": [
+            [
+              "turismoa",
+              "buy",
+              20
+            ]
+          ]
+        },
+        "until": 2
+      },
+      "vars": {
+        "mar": {
+          "v": [
+            "A",
+            1
+          ]
+        },
+        "idx": {
+          "chg": [
+            "indizea",
+            0,
+            1
+          ],
+          "abs": true
+        },
+        "tur": {
+          "chg": [
+            "turismoa",
+            0,
+            1
+          ],
+          "abs": true
+        },
+        "idx2": {
+          "chg": [
+            "indizea",
+            1,
+            2
+          ]
+        },
+        "tur2": {
+          "chg": [
+            "turismoa",
+            1,
+            2
+          ]
+        }
+      },
+      "before": [
+        "Gailu bat bikote bakoitzeko. Simulagailuan, aukeratu 2020-2025, «Erraza» maila eta «Bakarka, norberaren erritmoan» modua.",
+        "«Aukera aurreratuak» atalean, aktibatu «Hasierako eszena», «Lehen txanda gidatua» eta «Erabakiak arrazoitu behar dira». Utzi desaktibatuta «Atzerako kontaketa txanda berezietan» eta «Dibidenduak berrinbertitu».",
+        "Bikote bakoitzean, batek albisteak irakurtzen ditu eta besteak simulagailua erabiltzen du. Martxoan rolak trukatzen dituzte."
+      ],
+      "steps": [
+        [
+          "0–4",
+          "Planteatu saioaren galdera. Aurkeztu abiapuntuko hiru aukerak: indizea, turismo-saskia eta gordailua."
+        ],
+        [
+          "4–10",
+          "Bikoteek «Burtsa bost minututan» ataleko bost galderei erantzuten diete. Amaitzean, galdetu: inbertitzaile batek akzio bat beste bati saltzen dionean, nork jasotzen du dirua?"
+        ],
+        [
+          "10–18",
+          "Urtarrilaren 2a. Bi titular gutxienez irakurtzen dituzte eta iragarpenak jasotzen dituzte. Bikote guztiek 10.000 €-ak berdin banatzen dituzte: % 40 indizean, % 30 turismoan eta % 30 gordailuan."
+        ],
+        [
+          "18–24",
+          "Lehen txanda ixten dute. Banaketa horrekin, zorroa {mar}-rekin iristen da martxora. Urtarriletik, indizea {idx} jaitsi da eta turismoa {tur}. Eskatu azaltzeko zorroaren zein zati jaitsi den gehien eta zergatik leundu duen galera eskudiruak."
+        ],
+        [
+          "24–33",
+          "Martxoaren 16a. Bikote bakoitzak erabakitzen du turismo-saskia mantendu (A), turismoan inbertitutakoaren erdia saldu (B) edo gordailuko diruaren % 20rekin gehiago erosi (C). Berretsi aurretik, erabakia babesten duen datu bat eta onartzen duen arrisku bat idazten dituzte. Saiatu gutxienez bi aukera ordezkatuta egon daitezen."
+        ],
+        [
+          "33–39",
+          "Azaroaren 6a. Hirugarren txanda irekitzean gelditzen dira, eragiketarik egin aurretik. Zorroaren balioa idazten dute eta martxoan beste aukera bat hautatu zuen bikote batenarekin alderatzen dute."
+        ],
+        [
+          "39–47",
+          "Eztabaida, beheko galderekin. Eskatu lehenik martxoan zuten datua, eta gero azaroan ikusi duten emaitza."
+        ],
+        [
+          "47–50",
+          "Bikote bakoitzak irteera-esaldi bat idazten du: erabakia errepikatuko luketen, eta martxoan eskura zegoen zein datutan oinarritzen diren."
+        ]
+      ],
+      "debateTitle": "Azaroko eztabaidarako galderak",
+      "debate": [
+        [
+          "Martxoan, zein datuk babesten zuen zuen erabakia?",
+          "Eskatu bikote bakoitzari beste bikotearen aukerarentzat ere arrazoi defendagarri bat aurkitzeko."
+        ],
+        [
+          "Zerk azal dezake emaitzen arteko aldea?",
+          "Turismo-saskiak azaroa baino lehen gora egin izan balu, zein aukeraren alde egingo zukeen? Zer arrisku hartzen zuen aukera hori hautatu zuen bikoteak?"
+        ],
+        [
+          "Zer dakigu txertoaz azaroaren 6an? Zer dago baieztatzeko?",
+          "Irakurri Pfizerri buruzko titularra eta galdetu zein datu berrik aldaraziko liekeen iritzia. Saioa egun hartan eskura zegoen informazioarekin amaitzen da."
+        ]
+      ],
+      "collect": "Fitxa jasotzean, begiratu hiru gauzari: datu zehatz bat aipatzen duten, zer atera zitekeen gaizki azaltzen duten, eta martxoko arrazoibidea azaroko emaitzatik bereizten duten. Bi bikotek erabaki desberdinak har ditzakete eta biak zorroztasunez arrazoitu.",
+      "refs": [
+        {
+          "title": "Erreferentziako balioak",
+          "lead": "Simulagailuaren datuekin kalkulatuta, dibidenduak kobratuta. Ez erakutsi eztabaida amaitu arte: emaitza ez da ebaluatzen. Hamarren batzuk alda daitezke ehunekoak zehatz sartzen ez badira.",
+          "cols": [
+            {
+              "l": "Martxoa",
+              "t": 1
+            },
+            {
+              "l": "Azaroa",
+              "t": 2
+            },
+            {
+              "l": "Aldaketa",
+              "d": [
+                1,
+                2
+              ]
+            }
+          ],
+          "note": "Martxotik azarora, indizearen aldaketa {idx2} izan zen eta turismo-saskiarena {tur2}: turismo-saski gutxien zuen aukerak (B) lortu zuen igoera handiena, eta gehien zuenak (C) txikiena. Turismoak gora egin izan balu, ordena alderantzizkoa izango zen."
+        }
+      ],
+      "sources": [],
+      "sheet": {
+        "brand": "BURTSA LAB / 2020-2025",
+        "url": "btx2-eus.github.io/burtsa-simulagailua/",
+        "pages": [
+          {
+            "title": "Saldu, mantendu ala erosi?",
+            "blocks": [
+              {
+                "sub": "Binakako lan-fitxa"
+              },
+              {
+                "names": [
+                  "Ezizenak",
+                  "Taldea"
+                ]
+              },
+              {
+                "p": "Batek albisteak irakurri eta datuak aukeratuko ditu. Besteak simulagailua erabiliko du. Martxoan trukatu rolak."
+              },
+              {
+                "h": "Urtarrilaren 2a  /  Abiapuntu bera"
+              },
+              {
+                "p": "Egin hasierako bost galderak. Irakurri bi titular gutxienez, eta jaso simulagailuan indizeari eta erosteko ahalmenari buruzko iragarpenak."
+              },
+              {
+                "alloc": [
+                  [
+                    "Burtsa-indizea",
+                    "% 40 erosi",
+                    "4.000 €"
+                  ],
+                  [
+                    "Turismoa eta bidaiak",
+                    "% 30 erosi",
+                    "3.000 €"
+                  ],
+                  [
+                    "Gordailua",
+                    "% 30 bertan utzi",
+                    "3.000 €"
+                  ]
+                ]
+              },
+              {
+                "small": "Aplikatu banaketa bera bikote guztiek. Erosketen zenbatekoek komisioak barne hartzen dituzte."
+              },
+              {
+                "q": "Zein titularrek eragin du zuen iragarpenean? Zergatik?"
+              },
+              {
+                "h": "Martxoaren 16a  /  Erabakia hartu"
+              },
+              {
+                "p": "Itxi urtarrileko txanda eta azaldu emaitza zuen hitzekin. Martxoko txandan, jaso hiru datu erabakia berretsi aurretik."
+              },
+              {
+                "data": [
+                  "Zorroaren balioa (€)",
+                  "Indizea urtarriletik (%)",
+                  "Turismo-saskia urtarriletik (%)"
+                ]
+              },
+              {
+                "q": "Markatu aukera bat. Mantendu indizean duzuen inbertsioa.",
+                "n": 0
+              },
+              {
+                "opts": [
+                  "A. Mantendu turismo-saskia.",
+                  "B. Saldu daukazuen turismo-saskiaren % 50.",
+                  "C. Erosi turismo-saski gehiago gordailuko diruaren % 20rekin."
+                ]
+              },
+              {
+                "q": "Zein datuk babesten du zuen erabakia?"
+              },
+              {
+                "q": "Zer gertatuz gero aterako litzateke gaizki zuen erabakia?"
+              },
+              {
+                "small": "Idatzi arrazoia simulagailuan ere, eta berretsi erabakia."
+              }
+            ]
+          },
+          {
+            "title": "Zer dakigu azaroan?",
+            "blocks": [
+              {
+                "h": "Azaroaren 6a  /  Gelditu 3. txandan"
+              },
+              {
+                "p": "Jaso zuen zorroaren balioa azaroko eragiketak egin aurretik. Alderatu zuen emaitza martxoan beste aukera bat hartu duen bikote batenarekin."
+              },
+              {
+                "p": "Aldaketa kalkulatzeko, kendu martxoko balioa azarokoari. Erabili martxoan eragiketa berretsi aurretik idatzitako balioa."
+              },
+              {
+                "table": {
+                  "cols": [
+                    "Bikotea",
+                    "Aukera (A/B/C)",
+                    "Martxoa (€)",
+                    "Azaroa (€)",
+                    "Aldaketa (€)"
+                  ],
+                  "rows": [
+                    "Gure bikotea",
+                    "Beste bikotea"
+                  ]
+                }
+              },
+              {
+                "h": "Eztabaidatu martxoko erabakiak"
+              },
+              {
+                "q": "1. Martxoan, zer zen arrazoizkoa?",
+                "d": "Zein datuk babesten zuen zuen aukera? Eman beste bikotearen aukera babesten zuen arrazoi bat ere."
+              },
+              {
+                "q": "2. Zerk azal dezake emaitzen arteko aldea?",
+                "d": "Azarora arte turismo-saskiak gora egin izan balu, zein aukerak irabaziko zukeen gehien? Zer arrisku hartu zuen aukera hori hautatu zuenak?"
+              },
+              {
+                "q": "3. Zer dakigu txertoaz azaroaren 6an?",
+                "d": "Irakurri Pfizerri buruzko albistea. Zer dago baieztatuta eta zer dago baieztatzeko? Zein datuk eragingo lizueke martxoko erabakia berrikustea?"
+              },
+              {
+                "h": "Amaierako esaldia"
+              },
+              {
+                "p": "Martxoko erabakia mantenduko zenukete? Erantzun esaldi batean, martxoan eskura zenuten datu bat aipatuta."
+              },
+              {
+                "lines": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "route": "saioa-2020-2",
+      "scenario": "2020",
+      "short": "2. saioa",
+      "kicker": "2. saioa · 50 minutu · 2020-2025",
+      "title": "Txertoaren albistea eta 2022ko inflazioa",
+      "lead": "Bikoteek 2020ko azaroaren 6ko partidarekin jarraitzen dute, martxoko erabakiak susperraldiarekiko esposizioa nola aldatu zuen egiaztatzen dute, eta kalkulatzen dute zenbat hazi behar zuen zorroak 2022an erosteko ahalmena mantentzeko.",
+      "sheetNote": "Ikasleen fitxa euskaraz dago, orrialde bikoitzean inprimatzeko: bat bikote bakoitzeko.",
+      "plan": {
+        "alloc": [
+          [
+            "indizea",
+            40
+          ],
+          [
+            "turismoa",
+            30
+          ]
+        ],
+        "options": {
+          "A": [],
+          "B": [
+            [
+              "turismoa",
+              "sell",
+              50
+            ]
+          ],
+          "C": [
+            [
+              "turismoa",
+              "buy",
+              20
+            ]
+          ]
+        },
+        "until": 6
+      },
+      "vars": {
+        "tur23": {
+          "chg": [
+            "turismoa",
+            2,
+            3
+          ]
+        },
+        "idx23": {
+          "chg": [
+            "indizea",
+            2,
+            3
+          ]
+        },
+        "cpi46": {
+          "cpi": [
+            4,
+            6
+          ]
+        }
+      },
+      "before": [
+        "Bikote bakoitzak lehen saioko fitxa eta gailu bera behar ditu: partida gailu horretako nabigatzailean gordetzen da.",
+        "Partida galdu duen bikoteak beste bikote baten datuekin lan egin dezake."
+      ],
+      "steps": [
+        [
+          "0–5",
+          "Berrekin partida 2020ko azaroaren 6an, 3. txandan. Bikote bakoitzak martxoko erabakia, idatzi zuen arriskua eta azaroko zorroaren balioa berreskuratzen ditu. Partida galdu duen bikoteak beste bikote baten datuekin lan egin dezake."
+        ],
+        [
+          "5–10",
+          "Txanda itxi aurretik, galdetu: «Txertoari buruzko albiste itxaropentsua iritsiko balitz, zein aktibok erreakzionatuko luke gehien? Zergatik?» Bikote bakoitzak bere hipotesia idazten du."
+        ],
+        [
+          "10–18",
+          "Bikote guztiek inbertsioak mantentzen dituzte eta azaroko txanda ixten dute. Ebazpenean, Pfizerren eta BioNTechen azaroaren 9ko aurretiazko iragarpena bilatzen dute. Bereiz jasotzen dituzte IBEXaren aldaketa egun hartan eta turismo-saskiaren aldaketa txanda osoan. Gero, zorroaren balioa idazten dute 2021eko urtarrilaren 4an."
+        ],
+        [
+          "18–24",
+          "Alderatu martxoan erabaki desberdinak hartu zituzten bi bikote. Nola eragin zuen turismoan inbertituta utzi zutenak? Zer arrazoi zuten martxoan, eta zer informazio iritsi zen gero? Eskatu emaitza azaltzeko eta jatorrizko arrazoia berriro baloratzeko."
+        ],
+        [
+          "24–32",
+          "Aurrera egin eragiketarik egin gabe. Idatzi saldoa 2022ko urtarrilaren 3a irekitzean. Itxi urtarrileko eta martxoko txandak, eta gelditu 2023ko urtarrilaren 2a irekitzean. Idatzi saldo berria eragiketarik egin aurretik."
+        ],
+        [
+          "32–43",
+          "Ebatzi inflazioaren adibidea eta aplikatu kontu bera zorro bakoitzari: biderkatu 2022ko hasierako saldoa 1,057z eta alderatu emaitza amaierako saldoarekin. Horrela, bikote bakoitzak egiaztatzen du erosteko ahalmena irabazi ala galdu duen."
+        ],
+        [
+          "43–50",
+          "Itxi galdera honekin: «Zuen zorroak zenbat galdu du eurotan, eta zenbat erosteko ahalmenean? Zergatik dira desberdinak bi galerak?» Bikote bakoitzak esaldi batean erantzuten du eta fitxako bi zifrarekin arrazoitzen du. Utzi partida 2023ko urtarrilean."
+        ]
+      ],
+      "debateTitle": "Bateratzeko gakoak",
+      "debate": [
+        [
+          "Txertoa.",
+          "Simulagailuak dio IBEXak % 8,6 egin zuela gora iragarpenaren egunean. Fitxako turismoaren aldaketak azaroaren 6tik urtarrilaren 4ra bitarteko aldia hartzen du ({tur23}). Eskatu ikasleei ehuneko bat aipatzean aldia beti adierazteko."
+        ],
+        [
+          "Inflazioa.",
+          "10.000 € balio zuen erosketa multzo batek 10.570 € balio zituen % 5,7ko inflazioarekin. 10.300 € badituzu, 300 € gehiago dituzu, baina 270 € falta zaizkizu erosketa bera egiteko. Atzera begirako kalkulu honetan 2022ko abenduko behin betiko KPIa erabiltzen da, INEk 2023ko urtarrilaren 13an argitaratua."
+        ]
+      ],
+      "collect": "Itxierako galderarako: simulagailuko datuekin, hiru aukeren zorroak eurotan ere jaitsi ziren 2022an (ikus beheko taula). Galera bikoitza da: eurotan (A − B) eta erosteko ahalmenean (C − B), eta bigarrena handiagoa da. Bi galeren arteko aldea A × 0,057 da: inflazioak urte hasierako diruari kendu zion erosteko ahalmena. Adibideko kasuan (10.000 € → 10.300 €), aldiz, dirua hazi zen eta erosteko ahalmena galdu.",
+      "refs": [
+        {
+          "title": "Erreferentziako balioak: txertoa",
+          "lead": "Simulagailuaren datuekin kalkulatuta, dibidenduak kobratuta, martxotik aurrera eragiketarik egin gabe. Hamarren batzuk alda daitezke ehunekoak zehatz sartu ez badira.",
+          "cols": [
+            {
+              "l": "Azaroaren 6a",
+              "t": 2
+            },
+            {
+              "l": "Urtarrilaren 4a",
+              "t": 3
+            },
+            {
+              "l": "Aldaketa",
+              "d": [
+                2,
+                3
+              ]
+            }
+          ],
+          "note": "Azaroaren 6tik urtarrilaren 4ra, indizearen aldaketa {idx23} izan zen eta turismo-saskiarena {tur23}."
+        },
+        {
+          "title": "Erreferentziako balioak: 2022ko erosteko ahalmena",
+          "lead": "A: 2022ko urtarrilaren 3a. B: 2023ko urtarrilaren 2a. C: erosteko ahalmen bera izateko behar dena (A × 1,057).",
+          "cols": [
+            {
+              "l": "A",
+              "t": 4
+            },
+            {
+              "l": "B",
+              "t": 6
+            },
+            {
+              "l": "C = A × 1,057",
+              "m": [
+                4,
+                1.057
+              ]
+            },
+            {
+              "l": "B − C",
+              "dm": [
+                6,
+                4,
+                1.057
+              ]
+            }
+          ],
+          "note": "Simulagailuaren KPIarekin, prezioak {cpi46} igo ziren bi txanda horien artean."
+        }
+      ],
+      "sources": [
+        [
+          "Pfizer eta BioNTech, 2020-11-09: txertoaren aurretiazko emaitzak",
+          "https://www.pfizer.com/news/press-release/press-release-detail/pfizer-and-biontech-announce-vaccine-candidate-against"
+        ],
+        [
+          "INE, 2022ko abenduko KPIa (2023-01-13)",
+          "https://www.ine.es/daco/daco42/daco421/ipc1222.pdf#page=1"
+        ]
+      ],
+      "sheet": {
+        "brand": "BURTSA LAB / 2020-2025",
+        "url": "btx2-eus.github.io/burtsa-simulagailua/",
+        "pages": [
+          {
+            "title": "Txertoaren albistea eta burtsa",
+            "blocks": [
+              {
+                "sub": "2. saioa / Binakako lan-fitxa"
+              },
+              {
+                "names": [
+                  "Ezizenak",
+                  "Martxoko aukera (A/B/C)"
+                ]
+              },
+              {
+                "h": "2020ko azaroaren 6a  /  3. txanda"
+              },
+              {
+                "p": "Jarraitu aurreko partidarekin. Irakurri lehen fitxan martxoan idatzitako arrazoia eta arriskua. Berreskuratu azaroko zorroaren balioa."
+              },
+              {
+                "q": "Txertoari buruzko albiste itxaropentsua iritsiko balitz, zein aktibok erreakzionatuko luke gehien? Zergatik?"
+              },
+              {
+                "h": "Azarotik urtarrilera  /  Egiaztatu"
+              },
+              {
+                "p": "Mantendu zorroko inbertsioak, idatzi arrazoia eta itxi azaroko txanda. Ebazpenean, bilatu txertoari buruzko iragarpena. Jaso bi aldaketak, egun bakarrekoa eta aldi osokoa."
+              },
+              {
+                "data": [
+                  "Txertoaren iragarpenaren data",
+                  "IBEXaren aldaketa egun hartan (%)",
+                  "Turismo-saskiaren aldaketa aldi osoan (%)"
+                ]
+              },
+              {
+                "p": "Ireki 2021eko urtarrilaren 4ko txanda eta jaso zorroaren balioa. Alderatu martxoan beste aukera bat hartu zuen bikote batekin."
+              },
+              {
+                "table": {
+                  "cols": [
+                    "Bikotea",
+                    "Martxoko aukera",
+                    "Azaroaren 6a (€)",
+                    "Urtarrilaren 4a (€)",
+                    "Aldaketa (€)"
+                  ],
+                  "rows": [
+                    "Gure bikotea",
+                    "Beste bikotea"
+                  ]
+                }
+              },
+              {
+                "q": "Zuen emaitzen arteko aldea nola lotzen da martxoan turismo-saskian utzitako diruarekin?"
+              },
+              {
+                "q": "Urtarrileko emaitza ikusita, martxoko arrazoia sendoa iruditzen zaizue? Erabili martxoan zenekiten datu bat."
+              }
+            ]
+          },
+          {
+            "title": "Diru gehiago, gehiago erosi?",
+            "blocks": [
+              {
+                "h": "2022ko inflazioa  /  Erosteko ahalmena"
+              },
+              {
+                "p": "Mantendu zorroa 2021eko urtarrileko txandan, eta joan 2022ko urtarrilaren 3ra. Jaso hasierako balioa beheko A laukian. Mantendu zorroa 2022ko urtarrileko eta martxoko txandetan."
+              },
+              {
+                "p": "Gelditu 2023ko urtarrilaren 2ko txandan. Jaso urte amaierako balioa B laukian, eragiketarik egin aurretik."
+              },
+              {
+                "note": "2022ko abenduan prezioak % 5,7 handiagoak ziren urtebete lehenago baino. INEk 2023ko urtarrilaren 13an argitaratu zuen behin betiko datua."
+              },
+              {
+                "h": "Lehenik, adibide bat"
+              },
+              {
+                "p": "Urte hasieran, erosketa multzo batek 10.000 € balio zuen. Urte amaieran 10.300 € dituzue. Prezioak % 5,7 igo dira."
+              },
+              {
+                "data": [
+                  "Erosketa multzo beraren prezioa urte amaieran (€)",
+                  "Erosketa bera egiteko falta den dirua (€)"
+                ]
+              },
+              {
+                "small": "Biderkatu urte hasierako prezioa 1,057z."
+              },
+              {
+                "q": "Diru gehiago duzue. Erosketa bera egin dezakezue? Zergatik?"
+              },
+              {
+                "h": "Orain, zuen zorroa"
+              },
+              {
+                "data": [
+                  "A. 2022ko urtarrilaren 3ko balioa (€)",
+                  "B. 2023ko urtarrilaren 2ko balioa (€)",
+                  "C. Erosteko ahalmen bera izateko behar dena (A × 1,057)"
+                ]
+              },
+              {
+                "q": "Alderatu B eta C. Zer gertatu da erosteko ahalmenarekin? Erabili bi zenbakiak."
+              },
+              {
+                "h": "Amaierako esaldia"
+              },
+              {
+                "q": "Zuen zorroak zenbat galdu du eurotan, eta zenbat erosteko ahalmenean? Zergatik dira desberdinak bi galerak?"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "route": "saioa-2020-3",
+      "scenario": "2020",
+      "short": "3. saioa",
+      "kicker": "3. saioa · 50 minutu · 2020-2025",
+      "title": "Azken txandatik txostenera",
+      "lead": "Saioa 2023ko urtarrilaren 2an hasten da. Bikoteek zorroa mantentzen dute 2025eko apirilera arte, azken erabaki bat hartzen dute, eta klasearen bigarren erdia txostena interpretatzeko erabiltzen dute.",
+      "sheetNote": "Ikasleen fitxa euskaraz dago, orrialde bikoitzean inprimatzeko: bat bikote bakoitzeko. 0-6 puntuko errubrika barne hartzen du.",
+      "plan": {
+        "alloc": [
+          [
+            "indizea",
+            40
+          ],
+          [
+            "turismoa",
+            30
+          ]
+        ],
+        "options": {
+          "A": [],
+          "B": [
+            [
+              "turismoa",
+              "sell",
+              50
+            ]
+          ],
+          "C": [
+            [
+              "turismoa",
+              "buy",
+              20
+            ]
+          ]
+        },
+        "until": "end"
+      },
+      "vars": {
+        "dep": {
+          "bench": [
+            "deposit",
+            "final"
+          ]
+        },
+        "inf": {
+          "bench": [
+            "inflation",
+            "final"
+          ]
+        }
+      },
+      "before": [
+        "Bikote bakoitzak aurreko fitxak eta gailu bera behar ditu: partida gailu horretako nabigatzailean gordetzen da.",
+        "Partida galdu duen bikoteak beste bikote baten datuekin lan egin dezake."
+      ],
+      "steps": [
+        [
+          "0–5",
+          "Berrekin partida 7. txandan (2023ko urtarrilaren 2a). Berreskuratu aurreko saioko ondorioa zorroaren erosteko ahalmenari buruz."
+        ],
+        [
+          "5–13",
+          "Itxi 2023ko, 2024ko eta 2025eko urtarrileko txandak eragiketarik egin gabe. Txanda bakoitzean nahikoa da arrazoi labur bat. Gelditu 2025eko apirilaren 7an."
+        ],
+        [
+          "13–22",
+          "Irakurri muga-zergei buruzko albisteak eta alderatu bi aktibo nola mugitu diren. Bikote bakoitzak erabakitzen du zorroa mantendu ala eragiketa bakarra egin. Berretsi aurretik, erabakia babesten duen datu bat eta onartzen duen arrisku bat idazten ditu."
+        ],
+        [
+          "22–27",
+          "Itxi azken txanda eta sakatu «Txostena ikusi». Bilatu azken saldoa, urteko errentagarritasun erreala eta baliorik altuenetik izandako jaitsierarik handiena."
+        ],
+        [
+          "27–37",
+          "Alderatu zuen zorroa «Zorro dibertsifikatua»rekin. Zeinek eman zuen gehiago termino errealetan? Zeinek izan zuen jaitsierarik handiena? Gero, alderatu gordailuaren azken saldoa inflazioaren atalasearekin, erosteko ahalmena mantendu zuen jakiteko."
+        ],
+        [
+          "37–46",
+          "«Aztertu berriro zure bi erabaki» atalean, aukeratu 2020ko martxoa eta 2025eko apirila. Erabaki bakoitzerako, idatzi zer gertatu zen eta erantzun: «Une hartan zenuten informazioa kontuan hartuta, berdin erabakiko zenukete?». Arrazoitu erantzuna txanda hartan eskura zegoen datu batekin."
+        ],
+        [
+          "46–50",
+          "Bikote bakoitzak arrisku-arau bat idazten du hurrengo partidarako, txosteneko zifra bati lotzen dio eta fitxa ematen du."
+        ]
+      ],
+      "debateTitle": "Bateratzeko datua",
+      "debate": [
+        [
+          "Gordailua.",
+          "Gordailua {dep}-rekin amaitu zen, hasierako erosteko ahalmena mantentzeko behar ziren {inf}-en azpitik. Datu hau berdina da bikote guztientzat (txostenean, «Dena gordailuan» eta «Inflazioa (atalasea)» lerroak). Bigarren saioko kalkulua partida osoaren emaitzarekin berreskuratzeko modu bat da."
+        ]
+      ],
+      "collect": "Fitxa jasotzean, erabili beheko errubrika. Arrazoibidearen irizpidean, begiratu ea erabakiak orduko datu batekin arrazoitzen dituzten eta arrazoia emaitzatik bereizten duten.",
+      "rubric": {
+        "title": "Errubrika laburra · 6 puntu",
+        "cols": [
+          "Irizpidea",
+          "0 puntu",
+          "1 puntu",
+          "2 puntu"
+        ],
+        "rows": [
+          [
+            "Errentagarritasuna eta arriskua",
+            "Datuak falta dira edo nahasi ditu.",
+            "Adierazle bat zuzen alderatu du.",
+            "Urteko errentagarritasun erreala eta jaitsierarik handiena zuzen alderatu ditu."
+          ],
+          [
+            "Erosteko ahalmena",
+            "Saldoa eta erosteko ahalmena nahasi ditu edo ez du azaldu.",
+            "Inflazioaren atalasea identifikatu du.",
+            "Gordailua atalasearekin alderatu du eta ondorioa azaldu du."
+          ],
+          [
+            "Erabakien arrazoibidea",
+            "Emaitzaren arabera soilik epaitu ditu edo ez ditu azaldu.",
+            "Erabaki bat orduko datu batekin arrazoitu du.",
+            "Bi erabakiak orduko datuekin arrazoitu ditu eta arrazoia emaitzatik bereizi du."
+          ]
+        ]
+      },
+      "refs": [
+        {
+          "title": "Erreferentziako balioak: zuen zorroa eta zorro dibertsifikatua",
+          "lead": "Simulagailuaren datuekin kalkulatuta, dibidenduak kobratuta, martxoaren ondoren eragiketarik egin gabe (2025eko apirilean ere ez). Apirilean eragiketa bat egin duten bikoteen zifrak apur bat desberdinak izango dira.",
+          "cols": [
+            {
+              "l": "Azken balioa",
+              "r": "final"
+            },
+            {
+              "l": "Erreala/urte",
+              "r": "realAnnual"
+            },
+            {
+              "l": "Jaitsiera max.",
+              "r": "drawdown"
+            },
+            {
+              "l": "Dibertsif.: azken balioa",
+              "dv": "final"
+            },
+            {
+              "l": "Dibertsif.: erreala/urte",
+              "dv": "realAnnual"
+            },
+            {
+              "l": "Dibertsif.: jaitsiera max.",
+              "dv": "drawdown"
+            }
+          ],
+          "note": "Dibertsif.: zorro dibertsifikatua. Erreala/urte: urteko errentagarritasun erreala. Jaitsiera max.: baliorik altuenetik izandako jaitsierarik handiena. Gordailua: {dep}. Inflazioaren atalasea: {inf}."
+        }
+      ],
+      "sources": [],
+      "sheet": {
+        "brand": "BURTSA LAB / 2020-2025",
+        "url": "btx2-eus.github.io/burtsa-simulagailua/",
+        "pages": [
+          {
+            "title": "Zer dio azken txostenak?",
+            "blocks": [
+              {
+                "sub": "3. saioa / Binakako lan-fitxa"
+              },
+              {
+                "names": [
+                  "Ezizenak",
+                  "Taldea"
+                ]
+              },
+              {
+                "h": "2023ko urtarrilaren 2a  /  7. txanda"
+              },
+              {
+                "p": "Jarraitu aurreko partidarekin. Mantendu zorroa 2023ko, 2024ko eta 2025eko urtarrileko txandetan. Idatzi arrazoia txanda bakoitzean eta gelditu apirileko txanda berezian."
+              },
+              {
+                "h": "2025eko apirilaren 7a  /  Azken erabakia"
+              },
+              {
+                "p": "Irakurri muga-zergei buruzko albisteak eta alderatu bi aktiboren bilakaera. Gero, mantendu zorroa edo egin eragiketa bakarra."
+              },
+              {
+                "checks": [
+                  "Mantendu",
+                  "Saldu",
+                  "Erosi"
+                ]
+              },
+              {
+                "fields": [
+                  "Aktiboa eta ehunekoa, eragiketarik egin baduzue"
+                ]
+              },
+              {
+                "q": "Zein datuk babesten du zuen erabakia?",
+                "n": 1
+              },
+              {
+                "q": "Zer gertatuz gero aterako litzateke gaizki zuen erabakia?",
+                "n": 1
+              },
+              {
+                "small": "Idatzi arrazoia simulagailuan, berretsi erabakia eta ireki azken txostena."
+              },
+              {
+                "h": "Bi zorro alderatu"
+              },
+              {
+                "p": "Bilatu «Eta dirua banatu izan bazenu?» atala. Jaso bi zorroen emaitzak."
+              },
+              {
+                "table": {
+                  "cols": [
+                    "Zorroa",
+                    "Azken balioa (€)",
+                    "Urteko errentagarritasun erreala (%)",
+                    "Jaitsierarik handiena (%)"
+                  ],
+                  "rows": [
+                    "Zuen zorroa",
+                    "Zorro dibertsifikatua"
+                  ]
+                }
+              },
+              {
+                "small": "Zorro dibertsifikatuak zuen zorroaren burtsako pisu bera du txanda bakoitzean. Burtsan jarritako dirua berdin banatzen da aktiboen artean eta komisioak ez dira kontuan hartzen."
+              },
+              {
+                "q": "Zein zorro izan da errentagarriagoa? Zeinek izan du jaitsierarik handiena? Erabili txosteneko ehunekoak."
+              },
+              {
+                "q": "Gordailuak erosteko ahalmena mantendu al du?",
+                "n": 0
+              },
+              {
+                "fields": [
+                  "Azken balioa (€)",
+                  "Inflazioaren atalasea (€)"
+                ]
+              },
+              {
+                "fields": [
+                  "Ondorioa"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Bi erabaki, bi une",
+            "blocks": [
+              {
+                "p": "Txostenean, ireki «Aztertu berriro zure bi erabaki». Hautatu 2020ko martxoa eta 2025eko apirila. Bete hausnarketa simulagailuan ere."
+              },
+              {
+                "h": "2020ko martxoa"
+              },
+              {
+                "fields": [
+                  "Erabakia eta hurrengo aldiko emaitza"
+                ]
+              },
+              {
+                "q": "Une hartan zenuten informazioa kontuan hartuta, berdin erabakiko zenukete? Aipatu garai hartako datu bat."
+              },
+              {
+                "h": "2025eko apirila"
+              },
+              {
+                "fields": [
+                  "Erabakia eta hurrengo aldiko emaitza"
+                ]
+              },
+              {
+                "q": "Une hartan zenuten informazioa kontuan hartuta, berdin erabakiko zenukete? Aipatu garai hartako datu bat."
+              },
+              {
+                "h": "Hurrengo partidarako araua"
+              },
+              {
+                "p": "Zer arau jarriko zeniokete zeuen buruari arriskua kudeatzeko? Lotu araua txosteneko datu bati."
+              },
+              {
+                "lines": 2
+              },
+              {
+                "h": "Errubrika laburra"
+              },
+              {
+                "small": "Markatu maila bat irizpide bakoitzeko."
+              },
+              {
+                "rubric": {
+                  "cols": [
+                    "Irizpidea",
+                    "0 puntu",
+                    "1 puntu",
+                    "2 puntu"
+                  ],
+                  "rows": [
+                    [
+                      "Errentagarritasuna eta arriskua",
+                      "Datuak falta dira edo nahasi ditu.",
+                      "Adierazle bat zuzen alderatu du.",
+                      "Urteko errentagarritasun erreala eta jaitsierarik handiena zuzen alderatu ditu."
+                    ],
+                    [
+                      "Erosteko ahalmena",
+                      "Saldoa eta erosteko ahalmena nahasi ditu edo ez du azaldu.",
+                      "Inflazioaren atalasea identifikatu du.",
+                      "Gordailua atalasearekin alderatu du eta ondorioa azaldu du."
+                    ],
+                    [
+                      "Erabakien arrazoibidea",
+                      "Emaitzaren arabera soilik epaitu ditu edo ez ditu azaldu.",
+                      "Erabaki bat orduko datu batekin arrazoitu du.",
+                      "Bi erabakiak orduko datuekin arrazoitu ditu eta arrazoia emaitzatik bereizi du."
+                    ]
+                  ]
+                }
+              },
+              {
+                "total": [
+                  "Guztira",
+                  "/ 6"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
 }

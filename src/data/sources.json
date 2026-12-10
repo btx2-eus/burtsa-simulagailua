@@ -13,7 +13,7 @@
   },
   {
     "id": "YAHOO-IBEX",
-    "label": "Yahoo Finance, ^IBEX eguneko itxierak (1993ko uztailetik aurrera): 1998-07-17 (goia, 10.952,5) eta 1998-10-08 (7.195,2)",
+    "label": "Yahoo Finance, ^IBEX eguneko itxierak (1993ko uztailetik aurrera): 1998-07-17 (baliorik altuena, 10.952,5) eta 1998-10-08 (7.195,2)",
     "status": "egiaztatua",
     "planned": "BME: IBEX 35aren serie ofiziala"
   },
@@ -31,19 +31,19 @@
   },
   {
     "id": "IESE-ENPRESAK",
-    "label": "P. Fernández et al., IESE: akziodunentzako urteko errentagarritasuna dibidenduekin, enpresaka. DI-735 (Santander), DI-736 (BBVA), DI-680 (Popular), DI-743 (Endesa, Iberdrola, Unión Fenosa), DI-675 (Repsol), DI-902 (Telefónica): 1992-1999. DI-732, 5. eranskina (Cepsa, Acerinox, FCC, Vallehermoso, Metrovacesa): 1993-1999, %-ra biribildua. Saskiak pisu berdinekoak dira, urtero orekatuak. Prezioaren eta dibidenduaren arteko banaketa: SAN, BBV, Repsol eta Telefónicaren dibidenduak/kapitalizazioa; besteetan merkatuko batez bestekoa",
+    "label": "P. Fernández et al., IESE: akziodunentzako urteko errentagarritasuna dibidenduekin, enpresaka. DI-735 (Santander), DI-736 (BBVA), DI-680 (Popular), DI-743 (Endesa, Iberdrola, Unión Fenosa), DI-675 (Repsol), DI-902 (Telefónica): 1992-1999. DI-732, 5. eranskina (Cepsa, Acerinox, FCC, Vallehermoso, Metrovacesa): 1993-1999, %-ra biribildua. Saskiak pisu berekoak dira, urtero orekatuak. Prezioaren eta dibidenduaren arteko banaketa: SAN, BBV, Repsol eta Telefónicaren dibidenduak/kapitalizazioa; besteetan merkatuko batez bestekoa",
     "status": "egiaztatua",
     "planned": "BME: enpresen kotizazioak eta dibidenduak"
   },
   {
     "id": "CNMV-SEKTOREAK",
-    "label": "CNMV, Informe anual sobre los mercados de valores 1998, A.2.4 eranskina: Bolsa de Madrideko sektore-indizeak (Bancos, Eléctricas, Construcción, Min.-Side., Química, Comunicaciones), 1998ko hiruhilekoko aldaketak. 1998ko udako goia eta urriko jaitsiera sektoreka kokatzeko erabilia",
+    "label": "CNMV, Informe anual sobre los mercados de valores 1998, A.2.4 eranskina: Bolsa de Madrideko sektore-indizeak (Bancos, Eléctricas, Construcción, Min.-Side., Química, Comunicaciones), 1998ko hiruhilekoko aldaketak. 1998ko udako baliorik altuena eta urriko jaitsiera sektoreka kokatzeko erabilia",
     "status": "egiaztatua",
     "planned": "—"
   },
   {
     "id": "IBEX-HURB",
-    "label": "Hurbilekoak: IBEX 35aren dibidenduak 1990-1991n (% 4,5 suposatua); sektoreak 1990-1991n (IBEX 35aren mugimendua, enpresa-daturik ez); industria (Repsol bakarrik) eta eraikuntza (IBEX 35a) 1992an; sektoreen urte barruko mailak (1992-09-17, 1998-07-17, 1998-10-08)",
+    "label": "Gutxi gorabeherakoak: IBEX 35aren dibidenduak 1990-1991n (% 4,5eko estimazioa); sektoreak 1990-1991n (IBEX 35aren mugimendua, enpresa-daturik ez); industria (Repsol bakarrik) eta eraikuntza (IBEX 35a) 1992an; sektoreen urte barruko mailak (1992-09-17, 1998-07-17, 1998-10-08)",
     "status": "egiaztatzeko",
     "planned": "BME edo Sociedad de Bolsas: IBEX 35 dibidenduekin eta enpresen eguneko kotizazioak 1990-1992"
   },
@@ -61,13 +61,13 @@
   },
   {
     "id": "BDE-TASAK",
-    "label": "Gordailu-tasa 1990 eta 1991n: urteko tasa hurbilduak (% 10,5 eta % 10)",
+    "label": "Gordailu-tasa 1990 eta 1991n: gutxi gorabeherako urteko tasak (% 10,5 eta % 10)",
     "status": "egiaztatzeko",
     "planned": "Espainiako Bankua: Boletín Estadístico, 19.33 taula, 1990-1991"
   },
   {
     "id": "YAHOO-2020",
-    "label": "Yahoo Finance, eguneko itxierak 2019-2025: IBEX 35 (^IBEX) eta Santander, BBVA, CaixaBank, Iberdrola, Endesa, Naturgy, IAG, Amadeus, Meliá, Inditex eta Telefónica. Prezioak zatiketekin, scrip dibidenduekin eta kapital-handitzeekin doituta (IAG 2020); dibidenduak barne dituen seriea «adjclose» zutabetik. Saskiak pisu berdinekoak dira, txanda bakoitzean orekatuak. Datu gordinak: tools/raw/yahoo-2020.csv",
+    "label": "Yahoo Finance, eguneko itxierak 2019-2025: IBEX 35 (^IBEX) eta Santander, BBVA, CaixaBank, Iberdrola, Endesa, Naturgy, IAG, Amadeus, Meliá, Inditex eta Telefónica. Prezioak zatiketekin, scrip dibidenduekin eta kapital-handitzeekin doituta (IAG 2020); dibidenduak barne dituen seriea «adjclose» zutabetik. Saskiak pisu berekoak dira, txanda bakoitzean orekatuak. Datu gordinak: tools/raw/yahoo-2020.csv",
     "status": "egiaztatua",
     "planned": "BME: kotizazio ofizialak"
   },
@@ -93,17 +93,17 @@
     "id": "HIBEX",
     "label": "Battilossi, Houpt eta Blanco: H-IBEX (BMEren laburpen exekutiboa)",
     "status": "aurreikusia",
-    "planned": "1991 arteko eszenatokietarako"
+    "planned": "1991 arteko garaietarako"
   },
   {
     "id": "ITBM",
     "label": "Fernández eta Apellániz: ITBM eta S&P 1940-2020",
     "status": "aurreikusia",
-    "planned": "1991 arteko eszenatokietarako"
+    "planned": "1991 arteko garaietarako"
   },
   {
     "id": "YAHOO-2010",
-    "label": "Yahoo Finance, eguneko itxierak 2009-2019: IBEX 35 (^IBEX) eta Santander, BBVA, Sabadell, ACS, FCC, Ferrovial, Iberdrola, Endesa, Gas Natural (Naturgy), Inditex eta Telefónica. Dibidenduak barne dituen seriea «adjclose» zutabetik (scrip dibidendu batzuk ez daude barne). Saskiak pisu berdinekoak dira, txanda bakoitzean orekatuak. Datu gordinak: tools/raw/yahoo-2010.csv",
+    "label": "Yahoo Finance, eguneko itxierak 2009-2019: IBEX 35 (^IBEX) eta Santander, BBVA, Sabadell, ACS, FCC, Ferrovial, Iberdrola, Endesa, Gas Natural (Naturgy), Inditex eta Telefónica. Dibidenduak barne dituen seriea «adjclose» zutabetik (scrip dibidendu batzuk ez daude barne). Saskiak pisu berekoak dira, txanda bakoitzean orekatuak. Datu gordinak: tools/raw/yahoo-2010.csv",
     "status": "egiaztatua",
     "planned": "BME: kotizazio ofizialak"
   },
@@ -115,7 +115,7 @@
   },
   {
     "id": "IBEX-DIV-HURB",
-    "label": "IBEX 35aren dibidenduak 2010-2012: urteko etekin hurbildua (2010ean % 5,5, IESEren azterketaren arabera IBEX 35 dibidenduekin −% 12,9 izan zelako; 2011-2012an % 5). 2013tik aurrera, ETFaren datuak (YAHOO-ETF)",
+    "label": "IBEX 35aren dibidenduak 2010-2012: gutxi gorabeherako urteko etekina (2010ean % 5,5, IESEren azterketaren arabera IBEX 35 dibidenduekin −% 12,9 izan zelako; 2011-2012an % 5). 2013tik aurrera, ETFaren datuak (YAHOO-ETF)",
     "status": "hurbilekoa",
     "planned": "BME: IBEX 35 con dividendos, urteko itxierak"
   }
