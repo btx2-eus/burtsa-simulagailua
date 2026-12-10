@@ -294,3 +294,9 @@ test('2010-2019: Popular zerora iristen da, burtsatik kanpo geratzen da eta kalk
   assert.equal(dv.worst.asset, 'popular');
   assert.equal(dv.worst.final, 0);
 });
+
+test('erregresioa: erabaki berdinek emaitza berdinak ematen dituzte (tests/golden.json)', async () => {
+  const { goldenRuns } = await import('./golden.mjs');
+  const golden = JSON.parse(readFileSync(new URL('./golden.json', import.meta.url), 'utf8'));
+  assert.deepEqual(goldenRuns(), golden);
+});

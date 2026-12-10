@@ -77,6 +77,10 @@
       "id": "1990",
       "label": "1990-1999",
       "title": "Europa, pribatizazioak eta euroa",
+      "card": {
+        "title": "Europa berria",
+        "desc": "Pribatizazioak, hazkunde ekonomikoa eta euroaren sorrera."
+      },
       "available": true,
       "lesson": "Diru-politikak eta Estatuak mugitzen dute merkatua; herri-kapitalismoa.",
       "context": "1990eko urtarrila da. Espainia Europako Erkidegoan dago 1986az geroztik, eta pezeta Europako Diru Sisteman sartu berri da. Hurrengo bi urteetan Sevillako Expo eta Bartzelonako Olinpiar Jokoak etorriko dira. Inflazioa % 7 ingurukoa da eta interes-tasak oso altuak dira: gordailu batek % 10etik gora ematen du. Zuk milioi bat pezeta dituzu inbertitzeko. Hamar urte dituzu aurrean.",
@@ -173,6 +177,10 @@
       "id": "2010",
       "label": "2010-2019",
       "title": "Zorraren eta bankuen krisia",
+      "card": {
+        "title": "Zorraren garaia",
+        "desc": "Krisi ondorengo Espainia: langabezia, defizita, arrisku-prima eta bankuak."
+      },
       "available": true,
       "lesson": "Akzio batek zero balio dezake; dibertsifikatzea ez da hautazkoa.",
       "context": "2010eko urtarrila da. 2008ko finantza-krisiaren ondoren, Espainiako ekonomia atzeraldian dago: etxebizitzaren burbuila lehertu da eta langabezia % 19 ingurukoa da, gora egiten. Estatuak defizit handia du. Burtsa 2009an igo da, eta IBEX 35a 11.940 puntutan dago, baina 2007ko goitik (15.900) urrun. Banku-gordailu batek % 2 inguru ematen du, eta inflazioa % 1 ingurukoa da. Zuk 10.000 euro dituzu inbertitzeko. Hamar urte dituzu aurrean.",
@@ -273,6 +281,10 @@
       "id": "2020",
       "label": "2020-2025",
       "title": "Talka eta berreskuratzea",
+      "card": {
+        "title": "Mundua gelditu zen",
+        "desc": "Pandemia, inflazioa, krisiak eta susperraldia."
+      },
       "available": true,
       "lesson": "Izuak kostua du; berreskuratzeak azkarrak izan daitezke.",
       "context": "2020ko urtarrila da. Espainiako ekonomia hazten ari da eta langabezia jaisten, baina interesak zeroan daude: banku-gordailu batek ia ez du ezer ematen, eta inflazioa % 1 ingurukoa da. Burtsak ez du 2007ko goia berreskuratu: IBEX 35a 9.500 puntu ingurutan dago, orduko 15.900etatik urrun. Zuk 10.000 euro dituzu inbertitzeko. Sei urte dituzu aurrean.",
