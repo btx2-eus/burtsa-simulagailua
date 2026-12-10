@@ -1,0 +1,51 @@
+// Eraikuntza: datuak balidatu eta dist/index.html fitxategi bakarra sortu.
+// Erabilera: node tools/build.mjs
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+import { createRequire } from 'node:module';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const src = (p) => readFileSync(join(root, 'src', p), 'utf8');
+const require = createRequire(import.meta.url);
+const E = require(join(root, 'src/engine.js'));
+
+const catalog = JSON.parse(src('data/scenarios.json'));
+const series = E.parseCSV(src('data/series.csv'));
+const macro = E.parseCSV(src('data/macro.csv'));
+const news = JSON.parse(src('data/news.json'));
+const sources = JSON.parse(src('data/sources.json'));
+const glossary = JSON.parse(src('data/glossary.json'));
+const eu = JSON.parse(src('data/eu.json'));
+const appJs = src('app.js');
+
+// 1. Datuen balidazioa
+const errors = E.validate({ scenarios: catalog.scenarios, assets: catalog.assets, series, macro, news, sources, glossary });
+
+// 2. Interfazeko testu guztiak eu.json-en daude?
+const used = new Set([...appJs.matchAll(/\bt\('([^']+)'/g)].map((m) => m[1]).concat([...appJs.matchAll(/T\['([^']+)'\]/g)].map((m) => m[1])));
+for (const k of used) if (!k.endsWith('.') && !(k in eu)) errors.push(`eu.json: "${k}" gakoa falta da`);
+// Gako dinamikoak: ntype.*, side.*, rel.*, status.*, err.*
+for (const type of E.NEWS_TYPES) if (!eu[`ntype.${type}`]) errors.push(`eu.json: ntype.${type} falta da`);
+for (const s of ['hold', 'buy', 'sell']) if (!eu[`side.${s}`]) errors.push(`eu.json: side.${s} falta da`);
+for (const r of new Set(series.map((x) => x.reliability).concat(macro.flatMap((x) => [x.reliability, x.cpi_reliability, x.rate_reliability]).filter(Boolean)))) if (!eu[`rel.${r}`]) errors.push(`eu.json: rel.${r} falta da`);
+for (const s of new Set(sources.map((x) => x.status))) if (!eu[`status.${s}`]) errors.push(`eu.json: status.${s} falta da`);
+for (const k of ['nothingToSell', 'tooSmall', 'buyOver']) if (!eu[`err.${k}`]) errors.push(`eu.json: err.${k} falta da`);
+
+if (errors.length) {
+  console.error('Balidazio-akatsak:\n - ' + errors.join('\n - '));
+  process.exit(1);
+}
+
+// 3. Fitxategi bakarra
+const logo = 'data:image/png;base64,' + readFileSync(join(root, 'src/img/lasalle-donostia.png')).toString('base64');
+const data = { catalog, series, macro, news, sources, glossary, eu, logo, testData: series.some((r) => r.reliability === 'proba' || r.reliability === 'hurbilekoa') };
+const json = JSON.stringify(data).replace(/</g, '\\u003c');
+const html = src('index.template.html')
+  .replace('/*STYLE*/', () => src('style.css'))
+  .replace('/*DATA*/', () => json)
+  .replace('/*ENGINE*/', () => src('engine.js'))
+  .replace('/*APP*/', () => appJs);
+mkdirSync(join(root, 'dist'), { recursive: true });
+writeFileSync(join(root, 'dist/index.html'), html);
+console.log(`dist/index.html sortuta (${(html.length / 1024).toFixed(0)} KB). Balidazioa: ados.`);

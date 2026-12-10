@@ -1,0 +1,104 @@
+[
+  {
+    "id": "IBEX-OINARRIA",
+    "label": "IBEX 35aren oinarria: 3.000 puntu 1989ko abenduaren 29an (Sociedad de Bolsas; CNMV, «IBEX 35. Treinta y cinco años de la principal referencia del mercado español»)",
+    "status": "egiaztatua",
+    "planned": "—"
+  },
+  {
+    "id": "WIKI-IBEX",
+    "label": "IBEX 35aren urte amaierako itxierak 1992-1999 (Wikipedia, «IBEX 35», Annual returns taula). Yahoo Financeren eguneko datuekin eta IESEren lanekin egiaztatuak",
+    "status": "egiaztatua",
+    "planned": "BME: IBEX 35aren serie ofiziala"
+  },
+  {
+    "id": "YAHOO-IBEX",
+    "label": "Yahoo Finance, ^IBEX eguneko itxierak (1993ko uztailetik aurrera): 1998-07-17 (goia, 10.952,5) eta 1998-10-08 (7.195,2)",
+    "status": "egiaztatua",
+    "planned": "BME: IBEX 35aren serie ofiziala"
+  },
+  {
+    "id": "INVESTING-IBEX",
+    "label": "Investing.com, IBEX 35aren eguneko itxierak (1990etik aurrera): 1990-12-28 (2.248,8) eta 1992-09-17 (2.249,8). Beste iturriekin bat datoz: 1991-12-31 (2.603,3), 1992-10-05eko gutxienekoa (1.873,5)",
+    "status": "egiaztatua",
+    "planned": "BME: IBEX 35aren serie ofiziala"
+  },
+  {
+    "id": "IESE",
+    "label": "P. Fernández et al., IESE DI-587 (2005) eta DI-890 (2011): IBEX 35aren urteko errentagarritasuna dibidenduekin 1992-1999 (1992: % -5 biribildua) eta 1991-12-31ko itxiera (2.603 puntu)",
+    "status": "egiaztatua",
+    "planned": "BME: IBEX 35 con dividendos, eguneko seriea"
+  },
+  {
+    "id": "IESE-ENPRESAK",
+    "label": "P. Fernández et al., IESE: akziodunentzako urteko errentagarritasuna dibidenduekin, enpresaka. DI-735 (Santander), DI-736 (BBVA), DI-680 (Popular), DI-743 (Endesa, Iberdrola, Unión Fenosa), DI-675 (Repsol), DI-902 (Telefónica): 1992-1999. DI-732, 5. eranskina (Cepsa, Acerinox, FCC, Vallehermoso, Metrovacesa): 1993-1999, %-ra biribildua. Saskiak pisu berdinekoak dira, urtero orekatuak. Prezioaren eta dibidenduaren arteko banaketa: SAN, BBV, Repsol eta Telefónicaren dibidenduak/kapitalizazioa; besteetan merkatuko batez bestekoa",
+    "status": "egiaztatua",
+    "planned": "BME: enpresen kotizazioak eta dibidenduak"
+  },
+  {
+    "id": "CNMV-SEKTOREAK",
+    "label": "CNMV, Informe anual sobre los mercados de valores 1998, A.2.4 eranskina: Bolsa de Madrideko sektore-indizeak (Bancos, Eléctricas, Construcción, Min.-Side., Química, Comunicaciones), 1998ko hiruhilekoko aldaketak. 1998ko udako goia eta urriko jaitsiera sektoreka kokatzeko erabilia",
+    "status": "egiaztatua",
+    "planned": "—"
+  },
+  {
+    "id": "IBEX-HURB",
+    "label": "Hurbilekoak: IBEX 35aren dibidenduak 1990-1991n (% 4,5 suposatua); sektoreak 1990-1991n (IBEX 35aren mugimendua, enpresa-daturik ez); industria (Repsol bakarrik) eta eraikuntza (IBEX 35a) 1992an; sektoreen urte barruko mailak (1992-09-17, 1998-07-17, 1998-10-08)",
+    "status": "egiaztatzeko",
+    "planned": "BME edo Sociedad de Bolsas: IBEX 35 dibidenduekin eta enpresen eguneko kotizazioak 1990-1992"
+  },
+  {
+    "id": "INE-IPC92",
+    "label": "INE, KPI orokor nazionala, hileko indizea, IPC oinarria 1992 (serie lotua; «indicesLAU_enlazado.pdf», 4. taula)",
+    "status": "egiaztatua",
+    "planned": "—"
+  },
+  {
+    "id": "BDE-CBE890",
+    "label": "Banco de España, Cuentas financieras de la economía española, 3.3.a taula: bankuen 1-2 urteko gordailuen tasa, urteko batez bestekoa (CBE 8/90; Boletín Estadístico 19.33/13), 1992-1999",
+    "status": "egiaztatua",
+    "planned": "—"
+  },
+  {
+    "id": "BDE-TASAK",
+    "label": "Gordailu-tasa 1990 eta 1991n: urteko tasa hurbilduak (% 10,5 eta % 10)",
+    "status": "egiaztatzeko",
+    "planned": "Espainiako Bankua: Boletín Estadístico, 19.33 taula, 1990-1991"
+  },
+  {
+    "id": "YAHOO-2020",
+    "label": "Yahoo Finance, eguneko itxierak 2019-2025: IBEX 35 (^IBEX) eta Santander, BBVA, CaixaBank, Iberdrola, Endesa, Naturgy, IAG, Amadeus, Meliá, Inditex eta Telefónica. Prezioak zatiketekin, scrip dibidenduekin eta kapital-handitzeekin doituta (IAG 2020); dibidenduak barne dituen seriea «adjclose» zutabetik. Saskiak pisu berdinekoak dira, txanda bakoitzean orekatuak. Datu gordinak: tools/raw/yahoo-2020.csv",
+    "status": "egiaztatua",
+    "planned": "BME: kotizazio ofizialak"
+  },
+  {
+    "id": "YAHOO-ETF",
+    "label": "IBEX 35aren dibidenduak 2020-2025: Amundi IBEX 35 UCITS ETF (LYXIB) funtsaren dibidendu-ekarpena (dibidenduekin doitutako prezioa / prezioa), Yahoo Financetik. Funtsaren kudeaketa-kostua dela eta, urtean % 0,3 inguru gutxiesten du",
+    "status": "egiaztatua",
+    "planned": "BME: IBEX 35 con dividendos, eguneko seriea"
+  },
+  {
+    "id": "INE-IPC25",
+    "label": "INE, KPI orokor nazionala, hileko indizea, oinarria 2025 = 100. Espainiako Bankuaren Boletín Estadístico-tik hartua (25.1 taula), INEren webgunea erabilgarri ez zegoelako",
+    "status": "egiaztatua",
+    "planned": "—"
+  },
+  {
+    "id": "BDE-TEDR",
+    "label": "Espainiako Bankua, Boletín Estadístico, 19.7 taula: etxeen epe-gordailuak urtebete arte, eragiketa berriak (TEDR), hilekoa. Txanda batetik hurrengora bitarteko hilabeteen batez bestekoa",
+    "status": "egiaztatua",
+    "planned": "—"
+  },
+  {
+    "id": "HIBEX",
+    "label": "Battilossi, Houpt eta Blanco: H-IBEX (BMEren laburpen exekutiboa)",
+    "status": "aurreikusia",
+    "planned": "1991 arteko eszenatokietarako"
+  },
+  {
+    "id": "ITBM",
+    "label": "Fernández eta Apellániz: ITBM eta S&P 1940-2020",
+    "status": "aurreikusia",
+    "planned": "1991 arteko eszenatokietarako"
+  }
+]

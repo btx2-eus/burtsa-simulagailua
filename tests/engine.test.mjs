@@ -1,0 +1,246 @@
+// Motorraren proba minimoak. Exekutatu: node --test tests/
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const E = require('../src/engine.js');
+const read = (p) => readFileSync(new URL(`../src/data/${p}`, import.meta.url), 'utf8');
+
+const cat = JSON.parse(read('scenarios.json'));
+const sc0 = cat.scenarios.find((s) => s.id === '1990');
+const series = E.parseCSV(read('series.csv'));
+const macro = E.parseCSV(read('macro.csv'));
+const data = E.buildData(sc0, series, macro);
+const n = data.dates.length - 1;
+
+test('indizea erosi eta ez ukitzeak indizea dibidenduekin erreproduzitzen du (komisiorik gabe)', () => {
+  const sc = { ...sc0, commission: { rate: 0, min: 0 } };
+  const s = E.simulate(sc, data, [{ asset: 'indizea', side: 'buy', pct: 100 }]);
+  const expected = sc.capital * data.tr.indizea[n] / data.tr.indizea[0];
+  // Dibidenduak pezeta osotara biribiltzen dira txanda bakoitzean: errorea < 1 pta txandako.
+  assert.ok(Math.abs(s.history[n].total - expected) <= n, `${s.history[n].total} vs ${expected}`);
+  // Komisioarekin, erreferentziak motor bera erabiltzen du.
+  const bm = E.benchmarks(sc0, data);
+  const withComm = (sc0.capital - E.commissionFor(sc0, sc0.capital)) * data.tr.indizea[n] / data.tr.indizea[0];
+  assert.ok(Math.abs(bm.buyHold[n] - withComm) <= n);
+});
+
+test('errentagarritasun errealak KPIarekin bat egiten du', () => {
+  const s = E.newGame(sc0, data, {});
+  const v = 1_000_000;
+  assert.equal(E.realValue(v, data, 0), v);
+  const r = E.realValue(Math.round(v * data.cpi[n] / data.cpi[0]), data, n);
+  assert.ok(Math.abs(r - v) <= 1);
+  // Inflazioaren erreferentziak balio erreal konstantea du.
+  const bm = E.benchmarks(sc0, data);
+  for (let i = 0; i <= n; i++) assert.ok(Math.abs(E.realValue(bm.inflation[i], data, i) - sc0.capital) <= 1);
+  assert.equal(s.cash, sc0.capital);
+});
+
+test('euroetarako bihurketa truke finkoarekin', () => {
+  assert.equal(E.EUR_PTA, 166.386);
+  assert.equal(Math.round(E.ptaToEur(166386) * 100) / 100, 1000);
+  assert.equal(Math.round(E.ptaToEur(1_000_000) * 100) / 100, 6010.12);
+  assert.ok(E.isEuro(sc0, '1999-01-04'));
+  assert.ok(!E.isEuro(sc0, '1998-10-08'));
+});
+
+test('dena gordailuan: interesak bakarrik', () => {
+  const s = E.simulate(sc0, data, []);
+  let v = sc0.capital;
+  for (let i = 0; i < n; i++) v += Math.round(v * data.rate[i] / 100 * E.yearFrac(data.dates[i], data.dates[i + 1]));
+  assert.equal(s.history[n].total, v);
+});
+
+test('komisioak eta aginduak', () => {
+  let s = E.newGame(sc0, data, {});
+  s = E.applyDecisions(s, sc0, data, [{ asset: 'bankuak', side: 'buy', pct: 50 }, { asset: 'indizea', side: 'buy', pct: 50 }], 'proba');
+  assert.equal(s.ops.length, 2);
+  assert.equal(s.ops[0].commission, 2500);
+  assert.equal(s.cash, 0);
+  assert.equal(E.totalValue(s, data, 0), 1_000_000 - 5000);
+  assert.throws(() => E.applyDecisions(E.newGame(sc0, data, {}), sc0, data, [{ asset: 'bankuak', side: 'buy', pct: 70 }, { asset: 'indizea', side: 'buy', pct: 40 }]), /buyOver/);
+  // Salmenta erdia
+  s = E.closeTurn(s, sc0, data);
+  const before = s.units.bankuak;
+  s = E.applyDecisions(s, sc0, data, [{ asset: 'bankuak', side: 'sell', pct: 50 }], '');
+  assert.ok(Math.abs(s.units.bankuak - before / 2) < 1e-9);
+  // Komisio minimoa
+  assert.equal(E.commissionFor(sc0, 10_000), 500);
+});
+
+test('zero balio duen aktiboa, trukea eta kanporatzea', () => {
+  const sc = { id: 'x', capital: 1000, commission: { rate: 0, min: 0 }, assets: ['a', 'b'], turns: [{ date: '2000-01-01' }, { date: '2001-01-01' }, { date: '2002-01-01', final: true }],
+    events: [{ turn: 2, type: 'swap', from: 'a', to: 'b', ratio: 0.5 }] };
+  const d = { dates: ['2000-01-01', '2001-01-01', '2002-01-01'], price: { a: [100, 50, 0], b: [100, 100, 100] }, tr: { a: [100, 50, 0], b: [100, 100, 100] }, cpi: [100, 100, 100], rate: [0, 0, 0] };
+  let s = E.newGame(sc, d, {});
+  s = E.applyDecisions(s, sc, d, [{ asset: 'a', side: 'buy', pct: 100 }], '');
+  s = E.closeTurn(s, sc, d);
+  assert.equal(E.totalValue(s, d, 1), 500);
+  s = E.closeTurn(s, sc, d);
+  assert.equal(s.units.a, 0);
+  assert.equal(s.units.b, 5);
+  // Kanporatzea, ordainik gabe: balioa zero.
+  const sc2 = { ...sc, events: [{ turn: 2, type: 'delist', asset: 'a', payout: 0 }] };
+  let s2 = E.applyDecisions(E.newGame(sc2, d, {}), sc2, d, [{ asset: 'a', side: 'buy', pct: 100 }], '');
+  s2 = E.closeTurn(E.closeTurn(s2, sc2, d), sc2, d);
+  assert.equal(s2.history[2].total, 0);
+});
+
+test('txostena: jokabidea eta beherakada handiena', () => {
+  let s = E.newGame(sc0, data, { reinvest: false });
+  s = E.applyDecisions(s, sc0, data, [{ asset: 'eraikuntza', side: 'buy', pct: 100 }], 'Expo');
+  s = E.closeTurn(s, sc0, data);
+  s = E.applyDecisions(s, sc0, data, [{ asset: 'eraikuntza', side: 'sell', pct: 100 }], 'izua');
+  while (!s.finished) s = E.closeTurn(s, sc0, data);
+  const r = E.report(s, sc0, data);
+  assert.equal(r.behaviour.ops, 2);
+  assert.equal(r.behaviour.sellsAfterDrop.length, 1);
+  assert.ok(r.behaviour.maxConc.share > 0.99);
+  // 1990: IBEX 35a −% 25; eraikuntzako saskiak indizeari jarraitzen dio urte horretan.
+  assert.ok(r.drawdown.value < -0.2);
+  assert.equal(r.justifications.length, 2);
+});
+
+test('desblokeo-kodeak deterministak dira eta lau zifrakoak', () => {
+  const a = E.unlockCode('1990', 3), b = E.unlockCode('1990', 3);
+  assert.equal(a, b);
+  assert.match(a, /^\d{4}$/);
+  assert.notEqual(E.unlockCode('1990', 3), E.unlockCode('1990', 4));
+});
+
+test('euskarazko datak eta ehunekoak', () => {
+  const ex = { 1987: '1987ko', 1990: '1990eko', 1975: '1975eko', 2008: '2008ko', 2010: '2010eko', 2020: '2020ko', 2001: '2001eko', 2000: '2000ko', 1900: '1900eko', 1992: '1992ko', 1995: '1995eko' };
+  for (const [y, s] of Object.entries(ex)) assert.equal(`${y}${E.yearSuffix(+y)}`, s);
+  const months = ['urtarrila', 'otsaila', 'martxoa', 'apirila', 'maiatza', 'ekaina', 'uztaila', 'abuztua', 'iraila', 'urria', 'azaroa', 'abendua'];
+  assert.equal(E.formatDate('1987-10-19', 'day', months), '1987ko urriaren 19a');
+  assert.equal(E.formatDate('1990-01-02', 'month', months), '1990eko urtarrila');
+  assert.equal(E.formatPct(0.2, 0), '% 20');
+  assert.equal(E.formatPct(-0.043, 1, true), '−% 4,3');
+  assert.equal(E.formatNumber(1234567), '1.234.567');
+});
+
+test('balidatzaileak datu pilotoak onartzen ditu', () => {
+  const errors = E.validate({
+    scenarios: cat.scenarios, assets: cat.assets, series, macro,
+    news: JSON.parse(read('news.json')), sources: JSON.parse(read('sources.json')), glossary: JSON.parse(read('glossary.json'))
+  });
+  assert.deepEqual(errors, []);
+});
+
+test('datu errealak: IBEX 35aren urteko itxierak eta INEren inflazioa', () => {
+  const raw = (d) => +series.find((r) => r.asset === 'indizea' && r.date === d).price;
+  // Argitaratutako urteko aldaketak (Wikipedia / IESE): 1993 % 54,20; 1994 −% 14,59; 1999 % 18,35.
+  assert.ok(Math.abs(raw('1994-01-03') / raw('1993-01-04') - 1.5420) < 0.0005);
+  assert.ok(Math.abs(raw('1995-01-02') / raw('1994-01-03') - 0.8541) < 0.0005);
+  assert.ok(Math.abs(raw('1999-12-31') / raw('1999-01-04') - 1.1835) < 0.0005);
+  // 1998ko udako jaitsiera: uztailaren 17ko goitik urriaren 8ra.
+  assert.ok(Math.abs(raw('1998-10-08') / raw('1998-07-17') - 0.6569) < 0.0005);
+  // INE: abendutik abendurako inflazioa 1990ean % 6,5 eta 1999an % 2,9.
+  const cpi = (d) => +macro.find((r) => r.date === d).cpi;
+  assert.equal((cpi('1991-01-02') / cpi('1990-01-02') - 1).toFixed(3), '0.065');
+  assert.equal((cpi('1999-12-31') / cpi('1999-01-04') - 1).toFixed(3), '0.029');
+});
+
+test('datuen hatz-marka aldatzen da datuak aldatzean', () => {
+  const fp = E.dataFingerprint(data);
+  assert.equal(fp, E.dataFingerprint(E.buildData(sc0, series, macro)));
+  const changed = macro.map((r) => (r.date === '1995-01-02' ? { ...r, deposit_rate: '8.40' } : r));
+  assert.notEqual(fp, E.dataFingerprint(E.buildData(sc0, series, changed)));
+});
+
+test('sektore-saskiek IESEren urteko errentagarritasunak erreproduzitzen dituzte', () => {
+  const tr = (a, d) => +series.find((r) => r.asset === a && r.date === d).tr;
+  const avg = (...xs) => xs.reduce((s, x) => s + 1 + x / 100, 0) / xs.length;
+  // 1997: Santander % 88,0; BBV % 114,6; Popular % 71,6.
+  assert.ok(Math.abs(tr('bankuak', '1998-01-02') / tr('bankuak', '1997-01-02') - avg(88.0, 114.6, 71.6)) < 1e-6);
+  // 1999: Telefónica % 104,3.
+  assert.ok(Math.abs(tr('telefonica', '1999-12-31') / tr('telefonica', '1999-01-04') - 2.043) < 1e-6);
+  // Sektore-serieetan ez dago proba-daturik.
+  assert.equal(series.filter((r) => r.reliability === 'proba').length, 0);
+});
+
+test('2020-2025: datu errealak, saskiak eta euro-zentimoak', () => {
+  const sc = cat.scenarios.find((s) => s.id === '2020');
+  const d = E.buildData(sc, series, macro);
+  const at = (date) => d.dates.indexOf(date);
+  // IBEX 35: 2019-12-31 (9.549,2) -> 2020-12-31 (8.073,7) eta 2025eko urtea (+% 49,3).
+  assert.ok(Math.abs(d.price.indizea[at('2021-01-04')] / 100 - 8073.7 / 9549.2) < 1e-5);
+  assert.ok(Math.abs(d.price.indizea[at('2025-12-31')] / d.price.indizea[at('2025-01-02')] - 17307.8 / 11595.0) < 1e-5);
+  // Dibidenduekin indizeak gehiago ematen du.
+  assert.ok(d.tr.indizea.at(-1) > d.price.indizea.at(-1));
+  // INEren KPIa: 2021 % 6,5 eta 2022 % 5,7 (abendutik abendura).
+  assert.ok(Math.abs(d.cpi[at('2022-01-03')] / d.cpi[at('2021-01-04')] - 1.0655) < 0.001);
+  assert.ok(Math.abs(d.cpi[at('2023-01-02')] / d.cpi[at('2022-01-03')] - 1.0571) < 0.001);
+  // Datu guztiak daude eta ez dago proba-daturik.
+  for (const a of sc.assets) assert.ok(d.price[a].every(Number.isFinite), a);
+  assert.equal(E.validate({ scenarios: [sc], assets: cat.assets, series, macro, news: JSON.parse(read('news.json')), sources: JSON.parse(read('sources.json')), glossary: JSON.parse(read('glossary.json')) }).length, 0);
+  // Kapitala euro-zentimotan: 10.000 € = 1.000.000; komisioa gutxienez 5 €.
+  assert.equal(sc.capital, 1000000);
+  assert.equal(E.commissionFor(sc, 50000), 500);
+  // Izua: 2020-03-16an dena saldu eta gordailuan utzi < ezer ez ukitu.
+  const panic = E.simulate(sc, d, [{ asset: 'indizea', side: 'buy', pct: 100 }]);
+  let s = E.newGame(sc, d, {});
+  s = E.applyDecisions(s, sc, d, [{ asset: 'indizea', side: 'buy', pct: 100 }], 'hasiera');
+  s = E.closeTurn(s, sc, d);
+  s = E.applyDecisions(s, sc, d, [{ asset: 'indizea', side: 'sell', pct: 100 }], 'izua');
+  while (!s.finished) s = E.closeTurn(s, sc, d);
+  assert.ok(s.history.at(-1).total < panic.history.at(-1).total / 1.5);
+});
+
+test('txanda gidatua: iragarpenak gertatutakoarekin alderatzen dira', () => {
+  let s = E.newGame(sc0, data, {});
+  assert.equal(s.options.guided, true);
+  s = E.applyDecisions(s, sc0, data, [], 'Gordailuak % 10 ematen du eta arriskurik ez');
+  s.decisions[0].prediction = { index: 'up', real: 'up' };
+  s = E.closeTurn(s, sc0, data);
+  const cp = E.checkPrediction(s, sc0, data);
+  // 1990: IBEX 35a −% 25 (behera); dena gordailuan: % 10,5 interesa, % 6,5 inflazioa -> erosteko ahalmena gora.
+  assert.equal(cp.index.actual, 'down');
+  assert.equal(cp.real.actual, 'up');
+  assert.ok(Math.abs((1 + cp.nominalChange) / (1 + cp.priceChange) - 1 - cp.realChange) < 1e-3);
+  assert.ok(cp.needed > cp.start);
+  const r = E.report(s, sc0, data);
+  assert.equal(r.justifications[0].prediction.index, 'up');
+  assert.equal(E.direction(0.03, 0.05), 'flat');
+});
+
+test('irabaziaren deskonposizioa: prezioa + dibidenduak + interesak − komisioak = aldaketa', () => {
+  for (const reinvest of [false, true]) {
+    let s = E.newGame(sc0, data, { reinvest });
+    s = E.applyDecisions(s, sc0, data, [{ asset: 'elektrikoak', side: 'buy', pct: 50 }, { asset: 'telefonica', side: 'buy', pct: 30 }], 'a');
+    s = E.closeTurn(s, sc0, data);
+    s = E.applyDecisions(s, sc0, data, [{ asset: 'telefonica', side: 'sell', pct: 100 }, { asset: 'bankuak', side: 'buy', pct: 40 }], 'b');
+    s = E.closeTurn(s, sc0, data);
+    for (const i of [0, 1]) {
+      const b = E.periodBreakdown(s, sc0, data, i);
+      const change = b.after - b.before;
+      // Biribiltzeak: pezeta bat edo bi aktibo bakoitzeko.
+      assert.ok(Math.abs(b.totals.net - change) <= 6, `${reinvest} ${i}: ${b.totals.net} vs ${change}`);
+      assert.ok(b.totals.commission > 0);
+    }
+    const g = E.gameBreakdown(s, sc0, data);
+    assert.ok(Math.abs(g.net - (s.history[2].total - sc0.capital)) <= 12);
+  }
+});
+
+test('hausnarketa: emaitzarik onena eta txarrena proposatzen dira', () => {
+  let s = E.newGame(sc0, data, {});
+  let k = 0;
+  while (!s.finished) {
+    const side = k % 2 ? 'sell' : 'buy';
+    s = E.applyDecisions(s, sc0, data, [{ asset: 'telefonica', side, pct: side === 'buy' ? 60 : 100 }], 'arrazoia ' + k++);
+    s = E.closeTurn(s, sc0, data);
+  }
+  const turns = E.suggestReflection(s, sc0, data);
+  assert.equal(turns.length, 2);
+  const js = E.report(s, sc0, data).justifications;
+  const ch = (t) => js.find((j) => j.turn === t).portfolioChange;
+  assert.equal(ch(turns[0]), Math.max(...js.map((j) => j.portfolioChange)));
+  assert.equal(ch(turns[1]), Math.min(...js.map((j) => j.portfolioChange)));
+  s.reflection = [{ turn: turns[0], verdict: 'keep', why: 'Datuak' }, { turn: turns[1], verdict: 'change', why: '  ' }];
+  assert.equal(E.reflectionsDone(s), 1);
+  assert.equal(E.summary(s, sc0, data).reflections, 1);
+});

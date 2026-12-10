@@ -1,0 +1,197 @@
+[
+  {
+    "term": "Burtsa",
+    "forms": [
+      "burtsa",
+      "burtsan",
+      "burtsak",
+      "burtsara"
+    ],
+    "def": "Akzioak eta beste balore batzuk erosi eta saltzen diren merkatua."
+  },
+  {
+    "term": "Burtsa-indizea",
+    "forms": [
+      "indize"
+    ],
+    "def": "Burtsako enpresa askoren prezioen batez bestekoa. Merkatu osoaren termometroa da."
+  },
+  {
+    "term": "Akzioa / akziodun",
+    "forms": [
+      "akzio",
+      "akziodun"
+    ],
+    "def": "Akzioa enpresa baten zati bat da. Akziodunak enpresaren jabe zati bat da eta haren irabazien parte bat jaso dezake."
+  },
+  {
+    "term": "Inbertsio-zorroa",
+    "forms": [
+      "zorro",
+      "kartera"
+    ],
+    "def": "Pertsona batek dituen inbertsio guztien multzoa."
+  },
+  {
+    "term": "Kotizazioa",
+    "forms": [
+      "kotiza"
+    ],
+    "def": "Akzio baten prezioa burtsan une jakin batean."
+  },
+  {
+    "term": "Dibidendua",
+    "forms": [
+      "dibidendu"
+    ],
+    "def": "Enpresak bere irabazien zati bat akziodunei ordaintzen die. Burtsaren errentagarritasunaren zati handi bat da."
+  },
+  {
+    "term": "Errentagarritasuna",
+    "forms": [
+      "errentagarri"
+    ],
+    "def": "Inbertsio batek ematen duen irabazia, hasierako diruaren ehuneko gisa."
+  },
+  {
+    "term": "Epe finkoko gordailua",
+    "forms": [
+      "gordailu"
+    ],
+    "def": "Bankuan denbora jakin baterako uzten den dirua, interes jakin baten truke. Ia arriskurik gabea."
+  },
+  {
+    "term": "Interes-tasa",
+    "forms": [
+      "interes"
+    ],
+    "def": "Dirua uzteagatik jasotzen den edo dirua maileguan hartzeagatik ordaintzen den prezioa, urteko ehunekotan."
+  },
+  {
+    "term": "KPI (Kontsumoko Prezioen Indizea)",
+    "forms": [
+      "prezioak",
+      "inflazio"
+    ],
+    "def": "Prezioen bilakaera neurtzen duen indizea. KPIa igotzen denean, diruak erosteko ahalmena galtzen du: hori da inflazioa."
+  },
+  {
+    "term": "Komisioa",
+    "forms": [
+      "komisio"
+    ],
+    "def": "Erosi edo saldu bakoitzean bankuari edo artekariari ordaintzen zaion kostua."
+  },
+  {
+    "term": "Dibertsifikazioa",
+    "forms": [
+      "dibertsifika"
+    ],
+    "def": "Dirua aktibo desberdinetan banatzea, bat gaizki ateratzen bada ez galtzeko dena."
+  },
+  {
+    "term": "Burtsaratzea",
+    "forms": [
+      "burtsaratu"
+    ],
+    "def": "Enpresa bat lehen aldiz burtsan sartzea, akzioak publikoari salduz."
+  },
+  {
+    "term": "Porrota",
+    "forms": [
+      "porrot"
+    ],
+    "def": "Enpresa batek bere zorrak ordaindu ezin dituenean gertatzen dena."
+  },
+  {
+    "term": "Arrisku-prima",
+    "forms": [
+      "arrisku-prima"
+    ],
+    "def": "Herrialde baten zorrak Alemaniako zorrarekin alderatuta ordaintzen duen interes gehigarria."
+  },
+  {
+    "term": "Debaluazioa",
+    "forms": [
+      "debaluatu",
+      "debaluazio"
+    ],
+    "def": "Moneta baten balioa ofizialki jaistea beste moneten aldean. Esportazioak merkatzen ditu eta inportazioak garestitzen."
+  },
+  {
+    "term": "Burbuila",
+    "forms": [
+      "burbuila"
+    ],
+    "def": "Prezioak euren benetako balioaren gainetik igotzen direnean, euforiaren ondorioz. Lehertzen direnean, jaitsiera handiak izaten dira."
+  },
+  {
+    "term": "Pribatizazioa",
+    "forms": [
+      "pribatiza",
+      "partaidetza"
+    ],
+    "def": "Estatuak enpresa publiko baten akzioak inbertitzaile pribatuei saltzea."
+  },
+  {
+    "term": "Atzeraldia",
+    "forms": [
+      "atzeraldi"
+    ],
+    "def": "Ekonomia hazten ez den edo txikitzen den aldia."
+  },
+  {
+    "term": "Bonua",
+    "forms": [
+      "bonu"
+    ],
+    "def": "Estatuak edo enpresa batek dirua maileguan hartzeko jaulkitzen duen zor-titulua. Interes finkoa ordaintzen du."
+  },
+  {
+    "term": "Defizita",
+    "forms": [
+      "defizit"
+    ],
+    "def": "Estatuak urtean diru-sarrerak baino gehiago gastatzen duenean, kendura."
+  },
+  {
+    "term": "Errentagarritasun erreala",
+    "forms": [
+      "erreal"
+    ],
+    "def": "Inflazioa kendu ondorengo errentagarritasuna: zenbat gehiago eros dezakezun benetan."
+  },
+  {
+    "term": "Muga-zerga",
+    "forms": [
+      "muga-zerga",
+      "muga-zergak",
+      "muga-zergek",
+      "muga-zergekin",
+      "muga-zergei"
+    ],
+    "def": "Herrialde batek atzerritik datozen produktuei ezartzen dien zerga. Inportazioak garestitzen ditu eta merkataritza-gerrak eragin ditzake."
+  },
+  {
+    "term": "Banku zentrala",
+    "forms": [
+      "banku zentrala",
+      "banku zentralak",
+      "banku zentralaren",
+      "banku zentralek",
+      "Banku Zentralak",
+      "Banku Zentrala"
+    ],
+    "def": "Herrialde edo eremu bateko dirua kudeatzen duen erakundea (euroarentzat, Europako Banku Zentrala). Interes-tasak igo edo jaitsi egiten ditu prezioak egonkor mantentzeko."
+  },
+  {
+    "term": "Pandemia",
+    "forms": [
+      "pandemia",
+      "pandemiak",
+      "pandemiaren",
+      "pandemiaren ondorengo"
+    ],
+    "def": "Mundu osora zabaltzen den gaixotasun kutsakorra. 2020an COVID-19aren pandemiak ekonomia ia osoa geldiarazi zuen hilabete batzuez."
+  }
+]

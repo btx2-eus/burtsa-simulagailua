@@ -1,0 +1,68 @@
+# Burtsa-simulagailua
+
+**Web-orria:** https://btx2-eus.github.io/burtsa-simulagailua/
+
+Batxilergoko ikasleentzako burtsa-simulagailua, euskaraz. Ikasleak zorro bat kudeatzen du Espainiako burtsaren
+benetako aldi batean zehar: garaiko berriak irakurri, erosi, saldu edo mantendu, eta ikusi zer gertatu zen benetan.
+
+- **1990-1999 · Europa, pribatizazioak eta euroa** (pezetak, gero euroak).
+- **2020-2025 · Talka eta berreskuratzea** (euroak).
+
+Fitxategi bakarra da (`dist/index.html`): konexiorik gabe dabil, zerbitzaririk, cookierik eta sare-eskaerarik gabe.
+Partida ordenagailuan bertan gordetzen da.
+
+## Ikasteko diseinua
+
+Kontzeptu bakoitza erabaki bat hartzeko behar denean agertzen da:
+
+1. **Hasierako eszena.** Akzio bat, bi pertsona: nork jasotzen du dirua, noiz lortzen du enpresak dirua,
+   zerk mugitzen du prezioa, zer ematen du akzio batek, eta indizea eta gordailua.
+2. **Lehen txanda gidatua.** Iragarri (indizea eta erosteko ahalmena), erabaki eta arrazoitu, eta azaldu
+   gertatutakoa: zorroaren aldaketa nominala, prezioen aldaketa eta erosteko ahalmena, zenbakiekin.
+3. **Txanda bakoitzean.** «Zer datutan oinarritu zara? Zer arrisku hartzen ari zara?», erosteko ahalmena saldoaren
+   ondoan, eta «Nondik dator aldaketa?»: prezioa, dibidenduak, interesak eta komisioak aktiboz aktibo.
+4. **Txostena.** Erreferentziekin alderaketa (erosi eta mantendu, gordailua, inflazioa), jokabidearen analisia,
+   arrazoiak eta gero gertatu zena, eta **bi erabakiren hausnarketa** (orduko informazioarekin, mantendu ala aldatu).
+5. **Irakaslearen panela** (`#irakaslea`): desblokeo-kodeak, ikasleen JSONak inportatzea, emaitzen banaketa,
+   ikasle bakoitzaren idatziak eta **errubrika** (4 irizpide, 3 maila).
+
+## Datuak
+
+Datu-iturri eta fidagarritasun guztiak aplikazioko «Nola egin dugu» orrian eta `src/data/sources.json`-en daude.
+
+- **1990-1999:** IBEX 35aren itxierak (Espainiako Bankua, Investing.com, Yahoo Finance) eta dibidenduekin
+  errentagarritasuna 1992-1999 (IESE, DI-587 eta DI-890). Sektoreak: hiru enpresako saskiak, pisu berdinarekin,
+  IESEk argitaratutako urteko errentagarritasunetik. Hileko KPIa (INE) eta 1-2 urteko gordailuen interes-tasa
+  (Espainiako Bankua). Hurbilketak (`hurbilekoa`): sektoreak 1990-1991n (IBEXari jarraitzen diote) eta urte
+  barruko zenbait maila.
+- **2020-2025:** Yahoo Finance-ren eguneko itxierak (IBEX 35 eta hamaika enpresa, doitutako prezioak), IBEXaren
+  dibidenduak Amundi IBEX 35 ETFtik, KPIa (INE, 2025 oinarria) eta etxeen epe-gordailuen tasa urtebetera arte
+  (Espainiako Bankua).
+- **Berriak** garaiko gertaeretan oinarrituta idatzi dira; ohar bakoitzak iturria du. Txanda bakoitzean berri
+  bat «zarata» da, nahita asmatua.
+
+Sinplifikazioak: ez dago zergarik, maileguz inbertitzerik ezta saltze motzik ere; saskiak txanda bakoitzean
+orekatzen dira; 1990ean Espainian ez zegoen indizea erosteko produktu errazik (lehen ETFa 2006koa da), baina
+jokoan eros daiteke.
+
+## Garapena
+
+```bash
+node tools/build.mjs                # datuak balidatu eta dist/index.html sortu
+node --test tests/engine.test.mjs   # motorraren probak
+node tools/datuak-1990.mjs          # series.csv eta macro.csv: 1990-1999ko errenkadak
+node tools/datuak-2020.mjs          # 2020-2025eko errenkadak (tools/raw/*.csv irakurtzen ditu)
+```
+
+| Bidea | Edukia |
+| --- | --- |
+| `src/engine.js` | Funtzio puruen motorra: erabakiak, txanda ixtea, balorazioa, deflatorea, erreferentziak, txostena, deskonposizioa, iragarpenak |
+| `src/app.js` | Interfazea: hasiera, eszena, sarrera, txanda, ebazpena, txostena, «Nola egin dugu», glosarioa, irakaslearen panela |
+| `src/style.css` | Estiloak (argiak, mugikorra, inprimatzea) |
+| `src/data/scenarios.json` | Aktiboak, eszenatokiak, txandak, komisioak eta egunkariaren goiburua |
+| `src/data/series.csv`, `macro.csv` | Prezioak eta dibidenduekin indizea; KPIa eta gordailuaren tasa (fidagarritasuna eta iturria) |
+| `src/data/news.json` | Berriak txandaka, irakaslearentzako oharrarekin eta «Zer gertatu zen» atalarekin |
+| `src/data/eu.json`, `glossary.json`, `sources.json` | Interfazeko testuak, glosarioa eta iturriak |
+
+Zenbatekoak unitate osoetan gordetzen dira: pezetak edo euro-zentimoak. 1999tik aurrera pezetak euroetan
+erakusten dira (166,386).

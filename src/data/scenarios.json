@@ -1,0 +1,262 @@
+{
+  "assets": {
+    "indizea": {
+      "name": "Burtsa-indizea",
+      "desc": "Burtsako enpresa handien multzoa. Dibidenduak barne.",
+      "color": "#c99a1a"
+    },
+    "bankuak": {
+      "name": "Bankuak",
+      "desc": "Banku handien saskia.",
+      "color": "#4a7fe0"
+    },
+    "elektrikoak": {
+      "name": "Elektrikoak",
+      "desc": "Enpresa elektrikoen saskia. Dibidendu handiak ohi dituzte.",
+      "color": "#f08c3a"
+    },
+    "industria": {
+      "name": "Industria eta energia",
+      "desc": "Siderurgia, kimika eta petrolioa.",
+      "color": "#8a6fd1"
+    },
+    "eraikuntza": {
+      "name": "Eraikuntza eta higiezinak",
+      "desc": "Eraikuntza-enpresak eta higiezinen enpresak.",
+      "color": "#b07a55"
+    },
+    "telefonica": {
+      "name": "Telefonica",
+      "desc": "Enpresa bakarra: telefonia-konpainia nagusia.",
+      "color": "#2fa37c"
+    },
+    "turismoa": {
+      "name": "Turismoa eta bidaiak",
+      "desc": "Hegazkin-konpainiak, bidaia-erreserbak eta hotelak.",
+      "color": "#e0628e"
+    },
+    "inditex": {
+      "name": "Inditex",
+      "desc": "Enpresa bakarra: arropa-saltzaile handia.",
+      "color": "#8a6fd1"
+    },
+    "gordailua": {
+      "name": "Gordailua",
+      "desc": "Epe finkoko banku-gordailua. Inbertitu gabeko dirua hemen dago eta garaiko interesa ematen du.",
+      "color": "#98a2b3"
+    }
+  },
+  "scenarios": [
+    {
+      "id": "1960",
+      "label": "1960-1969",
+      "title": "Desarrollismoa",
+      "available": false,
+      "lesson": "Hazkunde ekonomikoa burtsara iristen da, baina merkatu estu batean eta askatasunik gabe."
+    },
+    {
+      "id": "1970",
+      "label": "1970-1979",
+      "title": "Estanflazioa eta Trantsizioa",
+      "available": false,
+      "lesson": "Nominala ala erreala; jaitsiera batek urteak iraun ditzake."
+    },
+    {
+      "id": "1980",
+      "label": "1980-1989",
+      "title": "Hondotik euforiara",
+      "available": false,
+      "lesson": "Hondoan saltzen duenak berreskuratzea galtzen du."
+    },
+    {
+      "id": "1990",
+      "label": "1990-1999",
+      "title": "Europa, pribatizazioak eta euroa",
+      "available": true,
+      "lesson": "Diru-politikak eta Estatuak mugitzen dute merkatua; herri-kapitalismoa.",
+      "context": "1990eko urtarrila da. Espainia Europako Erkidegoan dago 1986az geroztik, eta pezeta Europako Diru Sisteman sartu berri da. Hurrengo bi urteetan Sevillako Expo eta Bartzelonako Olinpiar Jokoak etorriko dira. Inflazioa % 7 ingurukoa da eta interes-tasak oso altuak dira: gordailu batek % 10etik gora ematen du. Zuk milioi bat pezeta dituzu inbertitzeko. Hamar urte dituzu aurrean.",
+      "capital": 1000000,
+      "currency": "PTA",
+      "euroFrom": "1999-01-01",
+      "commission": {
+        "rate": 0.005,
+        "min": 500
+      },
+      "thresholds": {
+        "drop": 15,
+        "rise": 20,
+        "concentration": 60
+      },
+      "assets": [
+        "indizea",
+        "bankuak",
+        "elektrikoak",
+        "industria",
+        "eraikuntza",
+        "telefonica"
+      ],
+      "assetDesc": {
+        "indizea": "IBEX 35: burtsako 35 enpresa handienak. Dibidenduak barne.",
+        "bankuak": "Hiru bankuren saskia: Santander, Bilbao Vizcaya eta Popular.",
+        "elektrikoak": "Hiru elektrikoren saskia: Endesa, Iberdrola eta Unión Fenosa. Dibidendu handiak ohi dituzte.",
+        "industria": "Hiru enpresaren saskia: Repsol eta Cepsa (petrolioa) eta Acerinox (altzairua).",
+        "eraikuntza": "Hiru enpresaren saskia: FCC eta Vallehermoso (eraikuntza) eta Metrovacesa (higiezinak).",
+        "telefonica": "Enpresa bakarra: telefonia-konpainia nagusia."
+      },
+      "masthead": {
+        "name": "Burtsa Kronika",
+        "font": "Georgia, 'Times New Roman', serif",
+        "color": "#1b2a63",
+        "paper": "#fbf0e8",
+        "paperDark": "#2b211c"
+      },
+      "turns": [
+        {
+          "date": "1990-01-02"
+        },
+        {
+          "date": "1991-01-02"
+        },
+        {
+          "date": "1992-01-02"
+        },
+        {
+          "date": "1992-09-17",
+          "extra": true
+        },
+        {
+          "date": "1993-01-04"
+        },
+        {
+          "date": "1994-01-03"
+        },
+        {
+          "date": "1995-01-02"
+        },
+        {
+          "date": "1996-01-02"
+        },
+        {
+          "date": "1997-01-02"
+        },
+        {
+          "date": "1998-01-02"
+        },
+        {
+          "date": "1998-10-08",
+          "extra": true,
+          "refDate": "1998-07-17"
+        },
+        {
+          "date": "1999-01-04"
+        },
+        {
+          "date": "1999-12-31",
+          "final": true
+        }
+      ],
+      "howNote": "Urteko txandek aurreko saioko itxiera erabiltzen dute (urte amaierako itxiera ofiziala); txanda bereziek egun horretakoa. «Kalkulatua» errenkadetan puntuak egiaztatuak dira; dibidenduen seriea IESEk argitaratutako urteko errentagarritasunetik kalkulatu da. KPIa INEren hileko indizea da (1992 = 100): urtarrileko txandetan aurreko abendukoa, besteetan hilabete horretakoa."
+    },
+    {
+      "id": "2000",
+      "label": "2000-2009",
+      "title": "Bi burbuila",
+      "available": false,
+      "lesson": "Kontzentrazioa eta euforia; errekor bat ez da berme bat."
+    },
+    {
+      "id": "2010",
+      "label": "2010-2019",
+      "title": "Zorraren eta bankuen krisia",
+      "available": false,
+      "lesson": "Akzio batek zero balio dezake; dibertsifikatzea ez da hautazkoa."
+    },
+    {
+      "id": "2020",
+      "label": "2020-2025",
+      "title": "Talka eta berreskuratzea",
+      "available": true,
+      "lesson": "Izuak kostua du; berreskuratzeak azkarrak izan daitezke.",
+      "context": "2020ko urtarrila da. Espainiako ekonomia hazten ari da eta langabezia jaisten, baina interesak zeroan daude: banku-gordailu batek ia ez du ezer ematen, eta inflazioa % 1 ingurukoa da. Burtsak ez du 2007ko goia berreskuratu: IBEX 35a 9.500 puntu ingurutan dago, orduko 15.900etatik urrun. Zuk 10.000 euro dituzu inbertitzeko. Sei urte dituzu aurrean.",
+      "capital": 1000000,
+      "currency": "EUR",
+      "commission": {
+        "rate": 0.005,
+        "min": 500
+      },
+      "thresholds": {
+        "drop": 15,
+        "rise": 20,
+        "concentration": 60
+      },
+      "assets": [
+        "indizea",
+        "bankuak",
+        "elektrikoak",
+        "turismoa",
+        "inditex",
+        "telefonica"
+      ],
+      "assetDesc": {
+        "indizea": "IBEX 35: burtsako 35 enpresa handienak. Dibidenduak barne.",
+        "bankuak": "Hiru bankuren saskia: Santander, BBVA eta CaixaBank.",
+        "elektrikoak": "Hiru energia-enpresaren saskia: Iberdrola, Endesa eta Naturgy. Dibidendu handiak ohi dituzte.",
+        "turismoa": "Hiru enpresaren saskia: IAG (Iberia eta British Airways), Amadeus (bidaia-erreserbak) eta Meliá (hotelak).",
+        "inditex": "Enpresa bakarra: Zararen jabea, munduko arropa-saltzaile handienetako bat.",
+        "telefonica": "Enpresa bakarra: telefonia-konpainia nagusia."
+      },
+      "howNote": "Urteko txandek aurreko urteko azken saioko itxiera erabiltzen dute; txanda bereziek egun horretakoa. Puntuak Yahoo Financeren eguneko itxierak dira; dibidenduen seriea IBEX 35eko ETF baten dibidenduekin kalkulatu da. KPIa INEren hileko indizea da (2025 = 100), Espainiako Bankuaren Boletín Estadísticoaren bidez: urtarrileko txandetan aurreko abendukoa, besteetan hilabete horretakoa.",
+      "masthead": {
+        "name": "Burtsa Kronika",
+        "font": "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+        "color": "#1b2a63",
+        "paper": "#eaf1fb",
+        "paperDark": "#1b2230"
+      },
+      "turns": [
+        {
+          "date": "2020-01-02"
+        },
+        {
+          "date": "2020-03-16",
+          "extra": true,
+          "refDate": "2020-02-19"
+        },
+        {
+          "date": "2020-11-06",
+          "extra": true,
+          "refDate": "2020-02-19"
+        },
+        {
+          "date": "2021-01-04"
+        },
+        {
+          "date": "2022-01-03"
+        },
+        {
+          "date": "2022-03-07",
+          "extra": true,
+          "refDate": "2022-02-10"
+        },
+        {
+          "date": "2023-01-02"
+        },
+        {
+          "date": "2024-01-02"
+        },
+        {
+          "date": "2025-01-02"
+        },
+        {
+          "date": "2025-04-07",
+          "extra": true,
+          "refDate": "2025-03-25"
+        },
+        {
+          "date": "2025-12-31",
+          "final": true
+        }
+      ]
+    }
+  ]
+}
