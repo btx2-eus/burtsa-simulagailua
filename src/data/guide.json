@@ -1087,6 +1087,341 @@
           }
         ]
       }
+    },
+    {
+      "route": "saioa-2020-3",
+      "scenario": "2020",
+      "short": "3. saioa",
+      "kicker": "3. saioa · 50 minutu · 2020-2025",
+      "title": "Azken txandatik txostenera",
+      "lead": "Saioa 2023ko urtarrilaren 2an hasten da. Bikoteek zorroa mantentzen dute 2025eko apirilera arte, azken erabaki bat hartzen dute, eta klasearen bigarren erdia txostena interpretatzeko erabiltzen dute.",
+      "sheetNote": "Ikasleen fitxa euskaraz dago, orrialde bikoitzean inprimatzeko: bat bikote bakoitzeko. 0-6 puntuko errubrika barne hartzen du.",
+      "plan": {
+        "alloc": [
+          [
+            "indizea",
+            40
+          ],
+          [
+            "turismoa",
+            30
+          ]
+        ],
+        "options": {
+          "A": [],
+          "B": [
+            [
+              "turismoa",
+              "sell",
+              50
+            ]
+          ],
+          "C": [
+            [
+              "turismoa",
+              "buy",
+              20
+            ]
+          ]
+        },
+        "until": "end"
+      },
+      "vars": {
+        "dep": {
+          "bench": [
+            "deposit",
+            "final"
+          ]
+        },
+        "inf": {
+          "bench": [
+            "inflation",
+            "final"
+          ]
+        }
+      },
+      "before": [
+        "Bikote bakoitzak aurreko fitxak eta gailu bera behar ditu: partida gailu horretako nabigatzailean gordetzen da.",
+        "Partida galdu duen bikoteak beste bikote baten datuekin lan egin dezake."
+      ],
+      "steps": [
+        [
+          "0–5",
+          "Berrekin partida 7. txandan (2023ko urtarrilaren 2a). Berreskuratu aurreko saioko ondorioa zorroaren erosteko ahalmenari buruz."
+        ],
+        [
+          "5–13",
+          "Itxi 2023ko, 2024ko eta 2025eko urtarrileko txandak posizioak mantenduz. Txanda bakoitzean nahikoa da justifikazio labur bat. Gelditu 2025eko apirilaren 7an."
+        ],
+        [
+          "13–22",
+          "Irakurri muga-zergei buruzko berriak eta alderatu bi aktibo nola mugitu diren. Bikote bakoitzak erabakitzen du zorroa mantendu ala eragiketa bakarra egin. Berretsi aurretik, erabakia babesten duen datu bat eta onartzen duen arrisku bat idazten ditu."
+        ],
+        [
+          "22–27",
+          "Itxi azken txanda eta sakatu «Txostena ikusi». Bilatu azken saldoa, urteko errentagarritasun erreala eta goi batetik izandako galera handiena."
+        ],
+        [
+          "27–37",
+          "Alderatu zuen zorroa «Zorro banatua»rekin. Zeinek eman zuen gehiago termino errealetan? Zeinek izan zuen galera handiena? Gero, alderatu gordailuaren azken saldoa inflazioaren atalasearekin, erosteko ahalmena mantendu zuen jakiteko."
+        ],
+        [
+          "37–46",
+          "«Begiratu atzera: bi erabaki» atalean, aukeratu 2020ko martxoa eta 2025eko apirila. Erabaki bakoitzerako, idatzi zer gertatu zen eta erantzun: «Orduan zenekitenarekin, berdin erabakiko zenukete?». Justifikatu erantzuna txanda hartan eskura zegoen datu batekin."
+        ],
+        [
+          "46–50",
+          "Bikote bakoitzak arrisku-arau bat idazten du hurrengo partidarako, txosteneko zifra bati lotzen dio eta fitxa ematen du."
+        ]
+      ],
+      "debateTitle": "Bateratzeko datua",
+      "debate": [
+        [
+          "Gordailua.",
+          "Gordailua {dep}-rekin amaitu zen, hasierako erosteko ahalmena mantentzeko behar ziren {inf}-en azpitik. Datu hau berdina da bikote guztientzat (txostenean, «Dena gordailuan» eta «Inflazioa (atalasea)» lerroak). Bigarren saioko kalkulua partida osoaren emaitzarekin berreskuratzeko modu bat da."
+        ]
+      ],
+      "collect": "Fitxa jasotzean, erabili beheko errubrika. Arrazoibidearen irizpidean, begiratu ea erabakiak orduko datu batekin justifikatzen dituzten eta arrazoia emaitzatik bereizten duten.",
+      "rubric": {
+        "title": "Errubrika laburra · 6 puntu",
+        "cols": [
+          "Irizpidea",
+          "0 puntu",
+          "1 puntu",
+          "2 puntu"
+        ],
+        "rows": [
+          [
+            "Errentagarritasuna eta arriskua",
+            "Datuak falta dira edo nahasi ditu.",
+            "Adierazle bat zuzen alderatu du.",
+            "Urteko errentagarritasun erreala eta galera handiena zuzen alderatu ditu."
+          ],
+          [
+            "Erosteko ahalmena",
+            "Saldoa eta erosteko ahalmena nahasi ditu edo ez du azaldu.",
+            "Inflazioaren atalasea identifikatu du.",
+            "Gordailua atalasearekin alderatu du eta ondorioa azaldu du."
+          ],
+          [
+            "Erabakien arrazoibidea",
+            "Emaitzaren arabera soilik epaitu ditu edo ez ditu azaldu.",
+            "Erabaki bat orduko datu batekin justifikatu du.",
+            "Bi erabakiak orduko datuekin justifikatu ditu eta arrazoia emaitzatik bereizi du."
+          ]
+        ]
+      },
+      "refs": [
+        {
+          "title": "Erreferentziako balioak: zuen zorroa eta zorro banatua",
+          "lead": "Simulagailuaren datuekin kalkulatuta, dibidenduak kobratuta, martxotik aurrera posizioak mantenduta eta 2025eko apirilean eragiketarik egin gabe. Apirilean eragiketa bat egin duten bikoteen zifrak apur bat desberdinak izango dira.",
+          "cols": [
+            {
+              "l": "Azken balioa",
+              "r": "final"
+            },
+            {
+              "l": "Urteko erreala",
+              "r": "realAnnual"
+            },
+            {
+              "l": "Galera handiena",
+              "r": "drawdown"
+            },
+            {
+              "l": "Banatua: azken balioa",
+              "dv": "final"
+            },
+            {
+              "l": "Banatua: urteko erreala",
+              "dv": "realAnnual"
+            },
+            {
+              "l": "Banatua: galera handiena",
+              "dv": "drawdown"
+            }
+          ],
+          "note": "Gordailua: {dep}. Inflazioaren atalasea: {inf}."
+        }
+      ],
+      "sources": [],
+      "sheet": {
+        "brand": "BURTSA LAB / 2020-2025",
+        "url": "btx2-eus.github.io/burtsa-simulagailua/",
+        "pages": [
+          {
+            "title": "Zer dio azken txostenak?",
+            "blocks": [
+              {
+                "sub": "3. saioa / Binakako lan-fitxa"
+              },
+              {
+                "names": [
+                  "Ezizenak",
+                  "Taldea"
+                ]
+              },
+              {
+                "h": "2023ko urtarrilaren 2a  /  7. txanda"
+              },
+              {
+                "p": "Jarraitu aurreko partidarekin. Mantendu zorroa 2023ko, 2024ko eta 2025eko urtarrileko txandetan. Idatzi arrazoia txanda bakoitzean eta gelditu apirileko txanda berezian."
+              },
+              {
+                "h": "2025eko apirilaren 7a  /  Azken erabakia"
+              },
+              {
+                "p": "Irakurri muga-zergei buruzko berriak eta alderatu bi aktiboren bilakaera. Gero, mantendu zorroa edo egin eragiketa bakarra."
+              },
+              {
+                "checks": [
+                  "Mantendu",
+                  "Saldu",
+                  "Erosi"
+                ]
+              },
+              {
+                "fields": [
+                  "Aktiboa eta ehunekoa, eragiketarik egin baduzue"
+                ]
+              },
+              {
+                "q": "Zein datuk babesten du zuen erabakia?",
+                "n": 1
+              },
+              {
+                "q": "Zer gertatuz gero aterako litzateke gaizki zuen erabakia?",
+                "n": 1
+              },
+              {
+                "small": "Idatzi arrazoia simulagailuan, berretsi erabakia eta ireki azken txostena."
+              },
+              {
+                "h": "Bi zorro alderatu"
+              },
+              {
+                "p": "Bilatu «Eta dirua banatu izan bazenu?» atala. Jaso bi zorroen emaitzak."
+              },
+              {
+                "table": {
+                  "cols": [
+                    "Zorroa",
+                    "Azken balioa (€)",
+                    "Urteko erreala (%)",
+                    "Galera handiena (%)"
+                  ],
+                  "rows": [
+                    "Zuen zorroa",
+                    "Zorro banatua"
+                  ]
+                }
+              },
+              {
+                "small": "Zorro banatuak zuen zorroaren burtsako pisu bera du txanda bakoitzean. Burtsan jarritako dirua berdin banatzen da aktiboen artean eta komisioak ez dira kontuan hartzen."
+              },
+              {
+                "q": "Zein zorro izan da errentagarriagoa? Zeinek izan du galera handiena? Erabili txosteneko ehunekoak."
+              },
+              {
+                "q": "Gordailuak erosteko ahalmena mantendu al du?",
+                "n": 0
+              },
+              {
+                "fields": [
+                  "Azken balioa (€)",
+                  "Inflazioaren atalasea (€)"
+                ]
+              },
+              {
+                "fields": [
+                  "Ondorioa"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Bi erabaki, bi une",
+            "blocks": [
+              {
+                "p": "Txostenean, ireki «Begiratu atzera: bi erabaki». Hautatu 2020ko martxoa eta 2025eko apirila. Bete hausnarketa simulagailuan ere."
+              },
+              {
+                "h": "2020ko martxoa"
+              },
+              {
+                "fields": [
+                  "Erabakia eta hurrengo aldiko emaitza"
+                ]
+              },
+              {
+                "q": "Orduan zenekitenarekin, berdin erabakiko zenukete? Aipatu garai hartako datu bat."
+              },
+              {
+                "h": "2025eko apirila"
+              },
+              {
+                "fields": [
+                  "Erabakia eta hurrengo aldiko emaitza"
+                ]
+              },
+              {
+                "q": "Orduan zenekitenarekin, berdin erabakiko zenukete? Aipatu garai hartako datu bat."
+              },
+              {
+                "h": "Hurrengo partidarako araua"
+              },
+              {
+                "p": "Zer arau jarriko zeniokete zeuen buruari arriskua kudeatzeko? Lotu araua txosteneko datu bati."
+              },
+              {
+                "lines": 2
+              },
+              {
+                "h": "Errubrika laburra"
+              },
+              {
+                "small": "Markatu maila bat irizpide bakoitzeko."
+              },
+              {
+                "rubric": {
+                  "cols": [
+                    "Irizpidea",
+                    "0 puntu",
+                    "1 puntu",
+                    "2 puntu"
+                  ],
+                  "rows": [
+                    [
+                      "Errentagarritasuna eta arriskua",
+                      "Datuak falta dira edo nahasi ditu.",
+                      "Adierazle bat zuzen alderatu du.",
+                      "Urteko errentagarritasun erreala eta galera handiena zuzen alderatu ditu."
+                    ],
+                    [
+                      "Erosteko ahalmena",
+                      "Saldoa eta erosteko ahalmena nahasi ditu edo ez du azaldu.",
+                      "Inflazioaren atalasea identifikatu du.",
+                      "Gordailua atalasearekin alderatu du eta ondorioa azaldu du."
+                    ],
+                    [
+                      "Erabakien arrazoibidea",
+                      "Emaitzaren arabera soilik epaitu ditu edo ez ditu azaldu.",
+                      "Erabaki bat orduko datu batekin justifikatu du.",
+                      "Bi erabakiak orduko datuekin justifikatu ditu eta arrazoia emaitzatik bereizi du."
+                    ]
+                  ]
+                }
+              },
+              {
+                "total": [
+                  "Guztira",
+                  "/ 6"
+                ]
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

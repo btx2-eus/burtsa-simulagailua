@@ -666,6 +666,15 @@ body.proj .news h3 { font-size: 24px; }
 .sh-data div { display: grid; grid-template-rows: 1fr auto; gap: 22px; font-size: 13px; }
 .sh-small { font-size: 13px; color: var(--muted); }
 .sh-note { background: #eef2f6; border-radius: 8px; padding: 10px 14px; }
+.sh-checks { list-style: none; padding: 0; margin: 6px 0; display: flex; gap: 48px; flex-wrap: wrap; }
+.sh-checks li { display: flex; gap: 8px; align-items: center; }
+.sh-fields { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 24px; margin: 8px 0; }
+.sh-fields div { display: flex; gap: 10px; align-items: flex-end; font-size: 13px; }
+.sh-fields span { flex: none; max-width: 70%; }
+.sh-fields i, .sh-total i { flex: 1; border-bottom: 1px solid #8a97ab; height: 18px; display: block; min-width: 60px; }
+.sh-rubric td, .sh-rubric th { height: auto; vertical-align: top; font-size: 12.5px; line-height: 1.35; }
+.sh-table.sh-rubric tbody th { font-weight: 700; }
+.sh-total { display: flex; gap: 10px; align-items: flex-end; max-width: 260px; }
 .lesson-sw { display: flex; gap: 6px; flex-wrap: wrap; margin: var(--s4) 0 0; }
 .lesson-sw a { padding: 8px 16px; border-radius: 99px; border: 1.5px solid var(--line); background: var(--card); font-weight: 650; color: var(--navy-2); text-decoration: none; }
 .lesson-sw a[aria-current] { background: var(--navy); border-color: var(--navy); color: #fff; }
@@ -685,6 +694,8 @@ body.proj .news h3 { font-size: 24px; }
   .sheet-page { padding: 24px 18px; }
   .sh-title { font-size: 26px; }
   .sh-alloc, .sh-data, .sh-names { grid-template-columns: minmax(0, 1fr); }
+  .sh-fields { grid-auto-flow: row; }
+  .sh-checks { gap: 20px; }
   .sh-table { font-size: 11px; table-layout: fixed; }
   .sh-table th, .sh-table td { padding: 4px; overflow-wrap: anywhere; }
 }
@@ -707,6 +718,7 @@ body.proj .news h3 { font-size: 24px; }
   .sh-lines i { height: 24px; }
   .sh-lines { margin-bottom: 4px; }
   .sh-note { padding: 6px 12px; }
+  .sh-rubric td, .sh-rubric th { font-size: 9pt; padding: 5px 7px; }
   .sh-alloc div, .sh-data, .sh-note, .sh-table thead th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .lesson-steps tr, .lesson-debate li { break-inside: avoid; }
   .enter, .enter * { animation: none !important; opacity: 1 !important; }

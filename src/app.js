@@ -187,7 +187,7 @@
     if (h) return { glosarioa: 'hiztegia' }[h] || h;
     return !G || atHome || G.view === 'hasiera' ? 'hasiera' : 'simulazioa';
   }
-  const TEACHER_ROUTES = ['irakaslea', 'gida', 'saioa-2020', 'saioa-2020-2', 'nola-egin-dugu'];
+  const TEACHER_ROUTES = ['irakaslea', 'gida', 'saioa-2020', 'saioa-2020-2', 'saioa-2020-3', 'nola-egin-dugu'];
   function shell(inner, opts) {
     opts = opts || {};
     const r = route();
@@ -274,7 +274,8 @@
     else if (r === 'gida') html = renderGuide();
     else if (lessonByRoute(r)) html = renderLesson(lessonByRoute(r));
     else if (r === 'hasiera') html = renderHome();
-    else html = { eszena: renderScene, sarrera: renderIntro, blokeoa: renderLock, txanda: renderTurn, ebazpena: renderResolution, txostena: renderReport }[G.view]();
+    // Ezezaguna den helbide bat (#zerbait) partidarik gabe: hasiera.
+    else html = G ? { eszena: renderScene, sarrera: renderIntro, blokeoa: renderLock, txanda: renderTurn, ebazpena: renderResolution, txostena: renderReport }[G.view]() : renderHome();
     app.innerHTML = html;
     const main = document.getElementById('main');
     if (main && r !== lastRoute + ':' + (G?.view || '')) main.classList.add('enter');
@@ -1373,25 +1374,34 @@
       const vals = [s.history.length ? s.history[s.history.length - 1].total : null];
       const orders = (i) => i === 0 ? L.plan.alloc.map(([asset, p]) => ({ asset, side: 'buy', pct: p }))
         : i === 1 ? (L.plan.options[opt] || []).map(([asset, side, p]) => ({ asset, side, pct: p })) : [];
-      while (!s.finished && s.turn < L.plan.until) {
+      const lim = L.plan.until === 'end' ? Infinity : L.plan.until;
+      while (!s.finished && s.turn < lim) {
         const i = s.turn;
         s = E.closeTurn(E.applyDecisions(s, sc, data, orders(i), ''), sc, data);
         vals[i + 1] = s.history[s.history.length - 1].total;
       }
+      if (s.finished) { vals.rep = E.report(s, sc, data); vals.dv = E.diversification(s, sc, data).spread; }
       return vals;
     };
     const opts = Object.keys(L.plan.options).map((k) => ({ k, vals: run(k) }));
-    const date = sc.turns[Math.min(L.plan.until, sc.turns.length - 1)].date;
+    const date = sc.turns[L.plan.until === 'end' ? sc.turns.length - 1 : Math.min(L.plan.until, sc.turns.length - 1)].date;
     const m = (x) => money(Math.round(x), date, sc);
     const sm = (x) => (x > 0 ? '+' : '') + m(x);
     const v = {};
     for (const [k, d] of Object.entries(L.vars || {})) {
       if (d.v) v[k] = m(opts.find((o) => o.k === d.v[0]).vals[d.v[1]]);
       else if (d.chg) { const r = data.price[d.chg[0]][d.chg[2]] / data.price[d.chg[0]][d.chg[1]] - 1; v[k] = d.abs ? pctU(Math.abs(r)) : pct(r); }
+      else if (d.bench) v[k] = m(opts[0].vals.rep.benchmarks[d.bench[0]][d.bench[1]]);
       else if (d.cpi) v[k] = pctU(data.cpi[d.cpi[1]] / data.cpi[d.cpi[0]] - 1, 1);
     }
     const cell = (c, vals) => {
       if (c.t != null) return { s: m(vals[c.t]) };
+      if (c.r || c.dv) {
+        const o = c.r ? vals.rep : vals.dv, f = c.r || c.dv;
+        if (f === 'final') return { s: m(o.final) };
+        if (f === 'realAnnual') return { s: pct(o.realAnnual), x: o.realAnnual };
+        if (f === 'drawdown') return { s: pct(o.drawdown.value), x: o.drawdown.value };
+      }
       if (c.d) { const x = vals[c.d[1]] - vals[c.d[0]]; return { s: sm(x), x }; }
       if (c.m) return { s: m(vals[c.m[0]] * c.m[1]) };
       if (c.dm) { const x = vals[c.dm[0]] - vals[c.dm[1]] * c.dm[2]; return { s: sm(x), x }; }
@@ -1416,6 +1426,11 @@
       if (b.note != null) return `<p class="sh-note">${esc(nb(b.note))}</p>`;
       if (b.q != null) return `<p class="sh-q">${esc(nb(b.q))}</p>${b.d ? `<p>${esc(nb(b.d))}</p>` : ''}${lines(b.n ?? 2)}`;
       if (b.lines) return lines(b.lines);
+      if (b.checks) return `<ul class="sh-checks">${b.checks.map((x) => `<li><span class="sh-box" aria-hidden="true"></span>${esc(x)}</li>`).join('')}</ul>`;
+      if (b.fields) return `<div class="sh-fields">${b.fields.map((x) => `<div><span>${esc(nb(x))}</span><i></i></div>`).join('')}</div>`;
+      if (b.rubric) return `<table class="sh-table sh-rubric"><thead><tr>${b.rubric.cols.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead>
+          <tbody>${b.rubric.rows.map(([c, ...lv]) => `<tr><th scope="row">${esc(c)}</th>${lv.map((x) => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+      if (b.total) return `<p class="sh-total"><b>${esc(b.total[0])}</b><i></i><b>${esc(b.total[1])}</b></p>`;
       if (b.alloc) return `<div class="sh-alloc">${b.alloc.map(([n, w, x]) => `<div><b>${esc(n)}</b><span>${esc(nb(w))}</span><strong>${esc(x)}</strong></div>`).join('')}</div>`;
       if (b.data) return `<div class="sh-data" style="--n:${b.data.length}">${b.data.map((x) => `<div><b>${esc(x)}</b><i></i></div>`).join('')}</div>`;
       if (b.opts) return `<ul class="sh-opts">${b.opts.map((x) => `<li><span class="sh-box" aria-hidden="true"></span>${esc(nb(x))}</li>`).join('')}</ul>`;
@@ -1455,6 +1470,8 @@
         <h2>${esc(L.debateTitle)}</h2>
         <ol class="lesson-debate">${L.debate.map(([q, d]) => `<li><strong>${esc(q)}</strong> ${esc(fill(d, R.v))}</li>`).join('')}</ol>
         <p class="principle-s">${esc(fill(L.collect, R.v))}</p>
+        ${L.rubric ? `<h2>${esc(L.rubric.title)}</h2><div class="scroll"><table class="stack rubric"><thead><tr>${L.rubric.cols.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead>
+          <tbody>${L.rubric.rows.map(([c, ...lv]) => `<tr><td><strong>${esc(c)}</strong></td>${lv.map((x) => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}
         ${R.tables}
         ${(L.sources || []).length ? `<h2>${esc(t('lesson.sources'))}</h2><ul class="beh">${L.sources.map(([l, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a></li>`).join('')}</ul>` : ''}
       </div>
