@@ -888,7 +888,7 @@
         ],
         [
           "43–50",
-          "Itxi galdera honekin: «Nola gerta daiteke zorroak eurotan gora egitea eta erosteko ahalmena galtzea?» Bikote bakoitzak esaldi batean erantzuten du eta fitxako bi zifrarekin justifikatzen du. Utzi partida 2023ko urtarrilean."
+          "Itxi galdera honekin: «Zuen zorroak zenbat galdu du eurotan, eta zenbat erosteko ahalmenean? Zergatik dira desberdinak bi galerak?» Bikote bakoitzak esaldi batean erantzuten du eta fitxako bi zifrarekin justifikatzen du. Utzi partida 2023ko urtarrilean."
         ]
       ],
       "debateTitle": "Bateratzeko gakoak",
@@ -902,7 +902,7 @@
           "10.000 € balio zuen erosketa multzo batek 10.570 € balio zituen % 5,7ko inflazioarekin. 10.300 € badituzu, 300 € gehiago dituzu, baina 270 € falta zaizkizu erosketa bera egiteko. Atzera begirako kalkulu honetan 2022ko abenduko behin betiko KPIa erabiltzen da, INEk 2023ko urtarrilaren 13an argitaratua."
         ]
       ],
-      "collect": "Kontuz itxierako galderarekin: simulagailuko datuekin, hiru aukeren zorroak eurotan ere jaitsi ziren 2022an (ikus beheko taula). Adibideko kasua (10.000 € → 10.300 €) ez da ikasleena: haiek eurotan eta erosteko ahalmenean galdu zuten. Galdera adibidearen gainean eztabaida daiteke, edo ikasleen zorroari egokitu.",
+      "collect": "Itxierako galderarako: simulagailuko datuekin, hiru aukeren zorroak eurotan ere jaitsi ziren 2022an (ikus beheko taula). Galera bikoitza da: eurotan (A − B) eta erosteko ahalmenean (C − B), eta bigarrena handiagoa da. Bi galeren arteko aldea A × 0,057 da: inflazioak urte hasierako diruari kendu zion erosteko ahalmena. Adibideko kasuan (10.000 € → 10.300 €), aldiz, dirua hazi zen eta erosteko ahalmena galdu.",
       "refs": [
         {
           "title": "Erreferentziako balioak: txertoa",
@@ -1081,7 +1081,7 @@
                 "h": "Amaierako esaldia"
               },
               {
-                "q": "Nola gerta daiteke zorroak eurotan gora egitea eta erosteko ahalmena galtzea?"
+                "q": "Zuen zorroak zenbat galdu du eurotan, eta zenbat erosteko ahalmenean? Zergatik dira desberdinak bi galerak?"
               }
             ]
           }
