@@ -12,7 +12,7 @@
     },
     "elektrikoak": {
       "name": "Elektrikoak",
-      "desc": "Enpresa elektrikoen saskia. Dibidendu handiak ohi dituzte.",
+      "desc": "Enpresa elektrikoen saskia. Dibidendu handiak banatu ohi dituzte.",
       "color": "#f08c3a"
     },
     "industria": {
@@ -26,7 +26,7 @@
       "color": "#b07a55"
     },
     "telefonica": {
-      "name": "Telefonica",
+      "name": "Telefónica",
       "desc": "Enpresa bakarra: telefonia-konpainia nagusia.",
       "color": "#2fa37c"
     },
@@ -42,7 +42,7 @@
     },
     "gordailua": {
       "name": "Gordailua",
-      "desc": "Epe finkoko banku-gordailua. Inbertitu gabeko dirua hemen dago eta garaiko interesa ematen du.",
+      "desc": "Epe finkoko banku-gordailua. Inbertitu gabeko dirua hemen dago, eta garai hartako interes-tasaren araberako etekina ematen du.",
       "color": "#98a2b3"
     },
     "popular": {
@@ -105,9 +105,9 @@
         "telefonica"
       ],
       "assetDesc": {
-        "indizea": "IBEX 35: burtsako 35 enpresa handienak. Dibidenduak barne.",
+        "indizea": "IBEX 35: Espainiako burtsan gehien negoziatzen diren 35 enpresa nagusiak. Dibidenduak barne.",
         "bankuak": "Hiru bankuren saskia: Santander, Bilbao Vizcaya eta Popular.",
-        "elektrikoak": "Hiru elektrikoren saskia: Endesa, Iberdrola eta Unión Fenosa. Dibidendu handiak ohi dituzte.",
+        "elektrikoak": "Hiru elektrikoren saskia: Endesa, Iberdrola eta Unión Fenosa. Dibidendu handiak banatu ohi dituzte.",
         "industria": "Hiru enpresaren saskia: Repsol eta Cepsa (petrolioa) eta Acerinox (altzairua).",
         "eraikuntza": "Hiru enpresaren saskia: FCC eta Vallehermoso (eraikuntza) eta Metrovacesa (higiezinak).",
         "telefonica": "Enpresa bakarra: telefonia-konpainia nagusia."
@@ -179,11 +179,11 @@
       "title": "Zorraren eta bankuen krisia",
       "card": {
         "title": "Zorraren garaia",
-        "desc": "Krisi ondorengo Espainia: langabezia, defizita, arrisku-prima eta bankuak."
+        "desc": "Krisiaren osteko Espainia: langabezia, defizita, arrisku-prima eta bankuak."
       },
       "available": true,
       "lesson": "Akzio batek zero balio dezake; dibertsifikatzea ez da hautazkoa.",
-      "context": "2010eko urtarrila da. 2008ko finantza-krisiaren ondoren, Espainiako ekonomia atzeraldian dago: etxebizitzaren burbuila lehertu da eta langabezia % 19 ingurukoa da, gora egiten. Estatuak defizit handia du. Burtsa 2009an igo da, eta IBEX 35a 11.940 puntutan dago, baina 2007ko goitik (15.900) urrun. Banku-gordailu batek % 2 inguru ematen du, eta inflazioa % 1 ingurukoa da. Zuk 10.000 euro dituzu inbertitzeko. Hamar urte dituzu aurrean.",
+      "context": "2010eko urtarrila da. 2008ko finantza-krisiaren ondoren, Espainiako ekonomia atzeraldian dago: etxebizitzaren burbuila lehertu da eta langabezia % 19 ingurukoa da, gora egiten. Estatuak defizit handia du. Burtsa 2009an igo da, eta IBEX 35a 11.940 puntutan dago, baina 2007ko baliorik altuenetik (15.900) urrun. Banku-gordailu batek % 2 inguru ematen du, eta inflazioa % 1 ingurukoa da. Zuk 10.000 euro dituzu inbertitzeko. Hamar urte dituzu aurrean.",
       "capital": 1000000,
       "currency": "EUR",
       "commission": {
@@ -205,11 +205,11 @@
         "telefonica"
       ],
       "assetDesc": {
-        "indizea": "IBEX 35: burtsako 35 enpresa handienak. Dibidenduak barne.",
+        "indizea": "IBEX 35: Espainiako burtsan gehien negoziatzen diren 35 enpresa nagusiak. Dibidenduak barne.",
         "bankuak": "Hiru bankuren saskia: Santander, BBVA eta Sabadell.",
         "popular": "Enpresa bakarra: Banco Popular, Espainiako seigarren bankua. Eraikuntzari eta higiezinei mailegu asko eman dizkie.",
         "eraikuntza": "Hiru enpresaren saskia: ACS, FCC eta Ferrovial. Eraikuntza, azpiegiturak eta zerbitzuak, Espainian eta atzerrian.",
-        "elektrikoak": "Hiru energia-enpresaren saskia: Iberdrola, Endesa eta Gas Natural. Dibidendu handiak ohi dituzte.",
+        "elektrikoak": "Hiru energia-enpresaren saskia: Iberdrola, Endesa eta Gas Natural. Dibidendu handiak banatu ohi dituzte.",
         "inditex": "Enpresa bakarra: Zararen jabea, munduko arropa-saltzaile handienetako bat.",
         "telefonica": "Enpresa bakarra: telefonia-konpainia nagusia, Latinoamerikan ere oso presente."
       },
@@ -275,7 +275,7 @@
           "final": true
         }
       ],
-      "howNote": "Urteko txandek aurreko urteko azken saioko itxiera erabiltzen dute; txanda bereziek egun horretakoa. Puntuak eta saskiak Yahoo Financeren eguneko itxierak dira. Banco Popularren seriea hurbilekoa da: Investing.com-eko serie historikoa, kapital-handitzeekin eta 2013ko contrasplitarekin doitua, dibidendurik gabe; 2017ko ekainean bankua ebatzi zen eta akzioek zero balio izan zuten. IBEX 35aren dibidenduak ETF batetik kalkulatu dira 2013tik aurrera; 2010-2012an urteko % 5 inguruko etekin hurbildua erabili da. KPIa INEren hileko indizea da (2025 = 100), Espainiako Bankuaren Boletín Estadísticoaren bidez."
+      "howNote": "Urteko txandek aurreko urteko azken saioko itxiera erabiltzen dute; txanda bereziek egun horretakoa. Puntuak eta saskiak Yahoo Financeren eguneko itxierak dira. Banco Popularren seriea gutxi gorabeherakoa da: Investing.com-eko serie historikoa, kapital-handitzeekin eta 2013ko contrasplitarekin doitua, dibidendurik gabe; 2017ko ekainean bankua ebatzi zen eta akzioek zero balio izan zuten. IBEX 35aren dibidenduak ETF batetik kalkulatu dira 2013tik aurrera; 2010-2012an urteko % 5 inguruko etekina erabili da, gutxi gorabehera. KPIa INEren hileko indizea da (2025 = 100), Espainiako Bankuaren Boletín Estadísticoaren bidez."
     },
     {
       "id": "2020",
@@ -287,7 +287,7 @@
       },
       "available": true,
       "lesson": "Izuak kostua du; berreskuratzeak azkarrak izan daitezke.",
-      "context": "2020ko urtarrila da. Espainiako ekonomia hazten ari da eta langabezia jaisten, baina interesak zeroan daude: banku-gordailu batek ia ez du ezer ematen, eta inflazioa % 1 ingurukoa da. Burtsak ez du 2007ko goia berreskuratu: IBEX 35a 9.500 puntu ingurutan dago, orduko 15.900etatik urrun. Zuk 10.000 euro dituzu inbertitzeko. Sei urte dituzu aurrean.",
+      "context": "2020ko urtarrila da. Espainiako ekonomia hazten ari da eta langabezia jaisten, baina interesak zeroan daude: banku-gordailu batek ia ez du ezer ematen, eta inflazioa % 1 ingurukoa da. Burtsak ez du 2007ko baliorik altuena berreskuratu: IBEX 35a 9.500 puntu ingurutan dago, orduko 15.900etatik urrun. Zuk 10.000 euro dituzu inbertitzeko. Sei urte dituzu aurrean.",
       "capital": 1000000,
       "currency": "EUR",
       "commission": {
@@ -308,9 +308,9 @@
         "telefonica"
       ],
       "assetDesc": {
-        "indizea": "IBEX 35: burtsako 35 enpresa handienak. Dibidenduak barne.",
+        "indizea": "IBEX 35: Espainiako burtsan gehien negoziatzen diren 35 enpresa nagusiak. Dibidenduak barne.",
         "bankuak": "Hiru bankuren saskia: Santander, BBVA eta CaixaBank.",
-        "elektrikoak": "Hiru energia-enpresaren saskia: Iberdrola, Endesa eta Naturgy. Dibidendu handiak ohi dituzte.",
+        "elektrikoak": "Hiru energia-enpresaren saskia: Iberdrola, Endesa eta Naturgy. Dibidendu handiak banatu ohi dituzte.",
         "turismoa": "Hiru enpresaren saskia: IAG (Iberia eta British Airways), Amadeus (bidaia-erreserbak) eta Meliá (hotelak).",
         "inditex": "Enpresa bakarra: Zararen jabea, munduko arropa-saltzaile handienetako bat.",
         "telefonica": "Enpresa bakarra: telefonia-konpainia nagusia."

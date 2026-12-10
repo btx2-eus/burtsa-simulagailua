@@ -649,6 +649,7 @@ body.proj .news h3 { font-size: 24px; }
 .ref-t { width: 100%; border-collapse: collapse; background: var(--card); font-variant-numeric: tabular-nums; }
 .ref-t th, .ref-t td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; }
 .ref-t .num { text-align: right; white-space: nowrap; }
+.ref-t thead th, .ref-t thead th.num { white-space: normal; vertical-align: bottom; }
 .ref-t tbody th { text-transform: none; letter-spacing: 0; font-size: 15px; font-weight: 650; color: var(--ink); }
 .sheet { margin-top: var(--s6); }
 .sheet-page { background: #fff; color: #172033; max-width: 800px; margin: 0 0 var(--s5); padding: 44px 52px 28px; border: 1px solid var(--line); border-radius: var(--r-s); box-shadow: 0 8px 24px rgba(17, 29, 49, .08); font-size: 15px; line-height: 1.45; display: flow-root; }
@@ -723,6 +724,9 @@ body.proj .news h3 { font-size: 24px; }
   .lesson-steps tr, .lesson-debate li { break-inside: avoid; }
   .enter, .enter * { animation: none !important; opacity: 1 !important; }
   .ref-block { break-inside: avoid; }
+  .ref-t { table-layout: fixed; }
+  .ref-t th, .ref-t td, .ref-t tbody th { padding: 5px 4px; font-size: 9pt; overflow-wrap: break-word; }
+  .ref-t thead th { font-size: 8pt; }
   body.print-guide .lesson-guide { font-size: 10.5pt; }
   body.print-guide .lesson-guide .lead { font-size: 11pt; }
   body.print-guide .lesson-guide h2 { margin-top: 14px; }
