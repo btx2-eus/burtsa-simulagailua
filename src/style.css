@@ -659,12 +659,16 @@ body.proj .news h3 { font-size: 24px; }
 .sh-sub { font-weight: 700; }
 .sh-names { display: grid; grid-template-columns: auto minmax(0, 2fr) auto minmax(0, 1fr); gap: 10px; align-items: end; font-size: 13px; font-weight: 700; margin: 8px 0 12px; }
 .sh-names i, .sh-data i { display: block; border-bottom: 1px solid #8a97ab; height: 18px; }
-.sh-alloc, .sh-data { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 10px 0 6px; }
+.sh-alloc, .sh-data { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 10px; margin: 10px 0 6px; }
 .sh-alloc div { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; display: grid; gap: 2px; background: #f7f9fc; }
 .sh-alloc strong { font-size: 17px; color: var(--navy); }
 .sh-data { background: #eef2f6; border-radius: 8px; padding: 12px 14px 16px; }
 .sh-data div { display: grid; grid-template-rows: 1fr auto; gap: 22px; font-size: 13px; }
 .sh-small { font-size: 13px; color: var(--muted); }
+.sh-note { background: #eef2f6; border-radius: 8px; padding: 10px 14px; }
+.lesson-sw { display: flex; gap: 6px; flex-wrap: wrap; margin: var(--s4) 0 0; }
+.lesson-sw a { padding: 8px 16px; border-radius: 99px; border: 1.5px solid var(--line); background: var(--card); font-weight: 650; color: var(--navy-2); text-decoration: none; }
+.lesson-sw a[aria-current] { background: var(--navy); border-color: var(--navy); color: #fff; }
 .sh-q { font-weight: 700; margin-top: 12px !important; }
 .sh-lines i { display: block; height: 30px; border-bottom: 1px solid #a7b2c2; }
 .sh-lines { margin-bottom: 10px; }
@@ -702,7 +706,8 @@ body.proj .news h3 { font-size: 24px; }
   body.print-sheet .sheet { margin: 0; }
   .sh-lines i { height: 24px; }
   .sh-lines { margin-bottom: 4px; }
-  .sh-alloc div, .sh-data, .sh-table thead th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sh-note { padding: 6px 12px; }
+  .sh-alloc div, .sh-data, .sh-note, .sh-table thead th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .lesson-steps tr, .lesson-debate li { break-inside: avoid; }
   .enter, .enter * { animation: none !important; opacity: 1 !important; }
   .ref-block { break-inside: avoid; }

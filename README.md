@@ -31,8 +31,9 @@ Kontzeptu bakoitza erabaki bat hartzeko behar denean agertzen da:
    ikasle bakoitzaren idatziak eta **errubrika** (4 irizpide, 3 maila).
 6. **Irakaslearen gida** (`#gida`, inprimagarria): hiru saioko plana, une gakoak eszenatoki bakoitzean,
    ebaluazioa eta bi adibide-partida errubrikarekin ebaluatzen praktikatzeko (`src/data/guide.json`).
-7. **Saio zehatza** (`#saioa-2020`): 2020-2025eko lehen saioa (50 min), bikoteka, irakaslearen gida minutuz minutu,
-   erreferentziako balioak (motorrarekin kalkulatuak) eta ikasleen fitxa inprimagarria (bi orrialde).
+7. **Saio zehatzak** (`#saioa-2020`, `#saioa-2020-2`): 2020-2025eko bi saio (50 min), bikoteka: 1) martxoko erabakia
+   eta azaroa; 2) txertoa eta 2022ko inflazioa. Irakaslearen gida minutuz minutu, erreferentziako balioak (motorrarekin
+   kalkulatuak) eta ikasleen fitxa inprimagarria (bi orrialde). Saio berriak `src/data/guide.json`-eko `lessons` zerrendan.
 
 ## Datuak
 

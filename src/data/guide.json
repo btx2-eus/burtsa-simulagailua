@@ -498,180 +498,595 @@
       }
     }
   },
-  "lesson2020": {
-    "scenario": "2020",
-    "kicker": "1. saioa · 50 minutu · 2020-2025",
-    "title": "Saldu, mantendu ala erosi?",
-    "question": "Nola jakin dezakegu erabaki bat arrazoizkoa izan zen, emaitza oraindik ezagutzen ez dugunean?",
-    "lead": "Bikote guztiek zorro berarekin hasten dira. Martxoan, turismoari buruz erabaki desberdinak hartzen dituzte; azaroaren 6ra iristean, gertatutakoa alderatzen dute eta erabaki aurretik idatzitakoa berriro irakurtzen dute.",
-    "sheetNote": "Ikasleen fitxa euskaraz dago, orrialde bikoitzean inprimatzeko: bat bikote bakoitzeko.",
-    "plan": {
-      "alloc": [
+  "lessons": [
+    {
+      "route": "saioa-2020",
+      "scenario": "2020",
+      "short": "1. saioa",
+      "kicker": "1. saioa · 50 minutu · 2020-2025",
+      "title": "Saldu, mantendu ala erosi?",
+      "question": "Nola jakin dezakegu erabaki bat arrazoizkoa izan zen, emaitza oraindik ezagutzen ez dugunean?",
+      "lead": "Bikote guztiek zorro berarekin hasten dira. Martxoan, turismoari buruz erabaki desberdinak hartzen dituzte; azaroaren 6ra iristean, gertatutakoa alderatzen dute eta erabaki aurretik idatzitakoa berriro irakurtzen dute.",
+      "sheetNote": "Ikasleen fitxa euskaraz dago, orrialde bikoitzean inprimatzeko: bat bikote bakoitzeko.",
+      "plan": {
+        "alloc": [
+          [
+            "indizea",
+            40
+          ],
+          [
+            "turismoa",
+            30
+          ]
+        ],
+        "options": {
+          "A": [],
+          "B": [
+            [
+              "turismoa",
+              "sell",
+              50
+            ]
+          ],
+          "C": [
+            [
+              "turismoa",
+              "buy",
+              20
+            ]
+          ]
+        },
+        "until": 2
+      },
+      "vars": {
+        "mar": {
+          "v": [
+            "A",
+            1
+          ]
+        },
+        "idx": {
+          "chg": [
+            "indizea",
+            0,
+            1
+          ],
+          "abs": true
+        },
+        "tur": {
+          "chg": [
+            "turismoa",
+            0,
+            1
+          ],
+          "abs": true
+        },
+        "idx2": {
+          "chg": [
+            "indizea",
+            1,
+            2
+          ]
+        },
+        "tur2": {
+          "chg": [
+            "turismoa",
+            1,
+            2
+          ]
+        }
+      },
+      "before": [
+        "Gailu bat bikote bakoitzeko. Simulagailuan, aukeratu 2020-2025, «Erraza» maila eta «Bakarka, librea» modua.",
+        "«Aukera aurreratuak» atalean, aktibatu «Hasierako eszena», «Lehen txanda gidatua» eta «Arrazoia derrigorrezkoa». Utzi desaktibatuta «Kontu atzera txanda berezietan» eta «Dibidenduak berrinbertitu».",
+        "Bikote bakoitzean, batek berriak irakurtzen ditu eta besteak simulagailua erabiltzen du. Martxoan rolak trukatzen dituzte."
+      ],
+      "steps": [
         [
-          "indizea",
-          40
+          "0–4",
+          "Planteatu saioaren galdera. Aurkeztu abiapuntuko hiru aukerak: indizea, turismo-saskia eta gordailua."
         ],
         [
-          "turismoa",
-          30
+          "4–10",
+          "Bikoteek «Burtsa bost minututan» ataleko bost galderei erantzuten diete. Amaitzean, galdetu: inbertitzaile batek akzio bat beste bati saltzen dionean, nork jasotzen du dirua?"
+        ],
+        [
+          "10–18",
+          "Urtarrilaren 2a. Bi titular gutxienez irakurtzen dituzte eta iragarpenak jasotzen dituzte. Bikote guztiek 10.000 €-ak berdin banatzen dituzte: % 40 indizean, % 30 turismoan eta % 30 gordailuan."
+        ],
+        [
+          "18–24",
+          "Lehen txanda ixten dute. Banaketa horrekin, zorroa {mar}-rekin iristen da martxora. Urtarriletik, indizea {idx} jaitsi da eta turismoa {tur}. Eskatu azaltzeko zorroaren zein zati jaitsi den gehien eta zergatik leundu duen galera eskudiruak."
+        ],
+        [
+          "24–33",
+          "Martxoaren 16a. Bikote bakoitzak erabakitzen du turismo-saskia mantendu (A), bere posizioaren erdia saldu (B) edo gordailuko diruaren % 20rekin gehiago erosi (C). Berretsi aurretik, erabakia babesten duen datu bat eta onartzen duen arrisku bat idazten dituzte. Saiatu gutxienez bi aukera ordezkatuta egon daitezen."
+        ],
+        [
+          "33–39",
+          "Azaroaren 6a. Hirugarren txanda irekitzean gelditzen dira, eragiketarik egin aurretik. Zorroaren balioa idazten dute eta martxoan beste aukera bat hautatu zuen bikote batenarekin alderatzen dute."
+        ],
+        [
+          "39–47",
+          "Eztabaida, beheko galderekin. Eskatu lehenik martxoan zuten datua, eta gero azaroan ikusi duten emaitza."
+        ],
+        [
+          "47–50",
+          "Bikote bakoitzak irteera-esaldi bat idazten du: erabakia errepikatuko luketen, eta martxoan eskura zegoen zein datutan oinarritzen diren."
         ]
       ],
-      "options": {
-        "A": [],
-        "B": [
-          [
-            "turismoa",
-            "sell",
-            50
-          ]
+      "debateTitle": "Azaroko eztabaidarako galderak",
+      "debate": [
+        [
+          "Martxoan, zein datuk babesten zuen zuen erabakia?",
+          "Eskatu bikote bakoitzari beste bikotearen aukerarentzat ere arrazoi defendagarri bat aurkitzeko."
         ],
-        "C": [
-          [
-            "turismoa",
-            "buy",
-            20
-          ]
+        [
+          "Zerk azal dezake emaitzen arteko aldea?",
+          "Turismo-saskiak azaroa baino lehen gora egin izan balu, zein aukeraren alde egingo zukeen? Zer arrisku hartzen zuen aukera hori hautatu zuen bikoteak?"
+        ],
+        [
+          "Zer dakigu txertoaz azaroaren 6an? Zer dago baieztatzeko?",
+          "Irakurri Pfizerri buruzko titularra eta galdetu zein datu berrik aldaraziko liekeen iritzia. Saioa egun hartan eskura zegoen informazioarekin amaitzen da."
+        ]
+      ],
+      "collect": "Fitxa jasotzean, begiratu hiru gauzari: datu zehatz bat aipatzen duten, zer atera zitekeen gaizki azaltzen duten, eta martxoko arrazoiketa azaroko emaitzatik bereizten duten. Bi bikotek erabaki desberdinak har ditzakete eta biak zorroztasunez justifikatu.",
+      "refs": [
+        {
+          "title": "Erreferentziako balioak",
+          "lead": "Simulagailuaren datuekin kalkulatuta, dibidenduak kobratuta. Ez erakutsi eztabaida amaitu arte: emaitza ez da ebaluatzen. Hamarren batzuk alda daitezke ehunekoak zehatz sartzen ez badira.",
+          "cols": [
+            {
+              "l": "Martxoa",
+              "t": 1
+            },
+            {
+              "l": "Azaroa",
+              "t": 2
+            },
+            {
+              "l": "Aldaketa",
+              "d": [
+                1,
+                2
+              ]
+            }
+          ],
+          "note": "Martxotik azarora, indizearen aldaketa {idx2} izan zen eta turismo-saskiarena {tur2}: turismo-saski gutxien zuen aukerak (B) lortu zuen igoera handiena, eta gehien zuenak (C) txikiena. Turismoak gora egin izan balu, ordena alderantzizkoa izango zen."
+        }
+      ],
+      "sources": [],
+      "sheet": {
+        "brand": "BURTSA LAB / 2020-2025",
+        "url": "btx2-eus.github.io/burtsa-simulagailua/",
+        "pages": [
+          {
+            "title": "Saldu, mantendu ala erosi?",
+            "blocks": [
+              {
+                "sub": "Binakako lan-fitxa"
+              },
+              {
+                "names": [
+                  "Ezizenak",
+                  "Taldea"
+                ]
+              },
+              {
+                "p": "Batek berriak irakurri eta datuak aukeratuko ditu. Besteak simulagailua erabiliko du. Martxoan trukatu rolak."
+              },
+              {
+                "h": "Urtarrilaren 2a  /  Abiapuntu bera"
+              },
+              {
+                "p": "Egin hasierako bost galderak. Irakurri bi titular gutxienez, eta jaso simulagailuan indizeari eta erosteko ahalmenari buruzko iragarpenak."
+              },
+              {
+                "alloc": [
+                  [
+                    "Burtsa-indizea",
+                    "% 40 erosi",
+                    "4.000 €"
+                  ],
+                  [
+                    "Turismoa eta bidaiak",
+                    "% 30 erosi",
+                    "3.000 €"
+                  ],
+                  [
+                    "Gordailua",
+                    "% 30 bertan utzi",
+                    "3.000 €"
+                  ]
+                ]
+              },
+              {
+                "small": "Aplikatu banaketa bera bikote guztiek. Erosketen zenbatekoek komisioak barne hartzen dituzte."
+              },
+              {
+                "q": "Zein titularrek eragin du zuen iragarpenean? Zergatik?"
+              },
+              {
+                "h": "Martxoaren 16a  /  Erabakia hartu"
+              },
+              {
+                "p": "Itxi urtarrileko txanda eta azaldu emaitza zuen hitzekin. Martxoko txandan, jaso hiru datu erabakia berretsi aurretik."
+              },
+              {
+                "data": [
+                  "Zorroaren balioa (€)",
+                  "Indizea urtarriletik (%)",
+                  "Turismo-saskia urtarriletik (%)"
+                ]
+              },
+              {
+                "q": "Markatu aukera bat. Mantendu indizeko posizioa.",
+                "n": 0
+              },
+              {
+                "opts": [
+                  "A. Mantendu turismo-saskia.",
+                  "B. Saldu daukazuen turismo-saskiaren % 50.",
+                  "C. Erosi turismo-saski gehiago gordailuko diruaren % 20rekin."
+                ]
+              },
+              {
+                "q": "Zein datuk babesten du zuen erabakia?"
+              },
+              {
+                "q": "Zer gertatuz gero aterako litzateke gaizki zuen erabakia?"
+              },
+              {
+                "small": "Idatzi arrazoia simulagailuan ere, eta berretsi erabakia."
+              }
+            ]
+          },
+          {
+            "title": "Zer dakigu azaroan?",
+            "blocks": [
+              {
+                "h": "Azaroaren 6a  /  Gelditu 3. txandan"
+              },
+              {
+                "p": "Jaso zuen zorroaren balioa azaroko eragiketak egin aurretik. Alderatu zuen emaitza martxoan beste aukera bat hartu duen bikote batenarekin."
+              },
+              {
+                "p": "Aldaketa kalkulatzeko, kendu martxoko balioa azarokoari. Erabili martxoan eragiketa berretsi aurretik idatzitako balioa."
+              },
+              {
+                "table": {
+                  "cols": [
+                    "Bikotea",
+                    "Aukera (A/B/C)",
+                    "Martxoa (€)",
+                    "Azaroa (€)",
+                    "Aldaketa (€)"
+                  ],
+                  "rows": [
+                    "Gure bikotea",
+                    "Beste bikotea"
+                  ]
+                }
+              },
+              {
+                "h": "Eztabaidatu martxoko erabakiak"
+              },
+              {
+                "q": "1. Martxoan, zer zen arrazoizkoa?",
+                "d": "Zein datuk babesten zuen zuen aukera? Eman beste bikotearen aukera babesten zuen arrazoi bat ere."
+              },
+              {
+                "q": "2. Zerk azal dezake emaitzen arteko aldea?",
+                "d": "Azarora arte turismo-saskiak gora egin izan balu, zein aukerak irabaziko zukeen gehien? Zer arrisku hartu zuen aukera hori hautatu zuenak?"
+              },
+              {
+                "q": "3. Zer dakigu txertoaz azaroaren 6an?",
+                "d": "Irakurri Pfizerri buruzko berria. Zer dago baieztatuta eta zer dago baieztatzeko? Zein datuk eragingo lizueke martxoko erabakia berrikustea?"
+              },
+              {
+                "h": "Amaierako esaldia"
+              },
+              {
+                "p": "Martxoko erabakia mantenduko zenukete? Erantzun esaldi batean, martxoan eskura zenuten datu bat aipatuta."
+              },
+              {
+                "lines": 2
+              }
+            ]
+          }
         ]
       }
     },
-    "before": [
-      "Gailu bat bikote bakoitzeko. Simulagailuan, aukeratu 2020-2025, «Erraza» maila eta «Bakarka, librea» modua.",
-      "«Aukera aurreratuak» atalean, aktibatu «Hasierako eszena», «Lehen txanda gidatua» eta «Arrazoia derrigorrezkoa». Utzi desaktibatuta «Kontu atzera txanda berezietan» eta «Dibidenduak berrinbertitu».",
-      "Bikote bakoitzean, batek berriak irakurtzen ditu eta besteak simulagailua erabiltzen du. Martxoan rolak trukatzen dituzte."
-    ],
-    "steps": [
-      [
-        "0–4",
-        "Planteatu saioaren galdera. Aurkeztu abiapuntuko hiru aukerak: indizea, turismo-saskia eta gordailua."
-      ],
-      [
-        "4–10",
-        "Bikoteek «Burtsa bost minututan» ataleko bost galderei erantzuten diete. Amaitzean, galdetu: inbertitzaile batek akzio bat beste bati saltzen dionean, nork jasotzen du dirua?"
-      ],
-      [
-        "10–18",
-        "Urtarrilaren 2a. Bi titular gutxienez irakurtzen dituzte eta iragarpenak jasotzen dituzte. Bikote guztiek 10.000 €-ak berdin banatzen dituzte: % 40 indizean, % 30 turismoan eta % 30 gordailuan."
-      ],
-      [
-        "18–24",
-        "Lehen txanda ixten dute. Banaketa horrekin, zorroa {mar}-rekin iristen da martxora. Urtarriletik, indizea {idx} jaitsi da eta turismoa {tur}. Eskatu azaltzeko zorroaren zein zati jaitsi den gehien eta zergatik leundu duen galera eskudiruak."
-      ],
-      [
-        "24–33",
-        "Martxoaren 16a. Bikote bakoitzak erabakitzen du turismo-saskia mantendu (A), bere posizioaren erdia saldu (B) edo gordailuko diruaren % 20rekin gehiago erosi (C). Berretsi aurretik, erabakia babesten duen datu bat eta onartzen duen arrisku bat idazten dituzte. Saiatu gutxienez bi aukera ordezkatuta egon daitezen."
-      ],
-      [
-        "33–39",
-        "Azaroaren 6a. Hirugarren txanda irekitzean gelditzen dira, eragiketarik egin aurretik. Zorroaren balioa idazten dute eta martxoan beste aukera bat hautatu zuen bikote batenarekin alderatzen dute."
-      ],
-      [
-        "39–47",
-        "Eztabaida, beheko galderekin. Eskatu lehenik martxoan zuten datua, eta gero azaroan ikusi duten emaitza."
-      ],
-      [
-        "47–50",
-        "Bikote bakoitzak irteera-esaldi bat idazten du: erabakia errepikatuko luketen, eta martxoan eskura zegoen zein datutan oinarritzen diren."
-      ]
-    ],
-    "debate": [
-      [
-        "Martxoan, zein datuk babesten zuen zuen erabakia?",
-        "Eskatu bikote bakoitzari beste bikotearen aukerarentzat ere arrazoi defendagarri bat aurkitzeko."
-      ],
-      [
-        "Zerk azal dezake emaitzen arteko aldea?",
-        "Turismo-saskiak azaroa baino lehen gora egin izan balu, zein aukeraren alde egingo zukeen? Zer arrisku hartzen zuen aukera hori hautatu zuen bikoteak?"
-      ],
-      [
-        "Zer dakigu txertoaz azaroaren 6an? Zer dago baieztatzeko?",
-        "Irakurri Pfizerri buruzko titularra eta galdetu zein datu berrik aldaraziko liekeen iritzia. Saioa egun hartan eskura zegoen informazioarekin amaitzen da."
-      ]
-    ],
-    "collect": "Fitxa jasotzean, begiratu hiru gauzari: datu zehatz bat aipatzen duten, zer atera zitekeen gaizki azaltzen duten, eta martxoko arrazoiketa azaroko emaitzatik bereizten duten. Bi bikotek erabaki desberdinak har ditzakete eta biak zorroztasunez justifikatu.",
-    "refTitle": "Erreferentziako balioak",
-    "refLead": "Simulagailuaren datuekin kalkulatuta, dibidenduak kobratuta. Ez erakutsi eztabaida amaitu arte: emaitza ez da ebaluatzen. Hamarren batzuk alda daitezke ehunekoak zehatz sartzen ez badira.",
-    "refNote": "Martxotik azarora, indizearen aldaketa {idx2} izan zen eta turismo-saskiarena {tur2}: turismo-saski gutxien zuen aukerak (B) lortu zuen igoera handiena, eta gehien zuenak (C) txikiena. Turismoak gora egin izan balu, ordena alderantzizkoa izango zen.",
-    "sheet": {
-      "brand": "BURTSA LAB / 2020-2025",
-      "url": "btx2-eus.github.io/burtsa-simulagailua/",
-      "p1": {
-        "title": "Saldu, mantendu ala erosi?",
-        "sub": "Binakako lan-fitxa",
-        "names": "Ezizenak",
-        "group": "Taldea",
-        "roles": "Batek berriak irakurri eta datuak aukeratuko ditu. Besteak simulagailua erabiliko du. Martxoan trukatu rolak.",
-        "jan": "Urtarrilaren 2a  /  Abiapuntu bera",
-        "janText": "Egin hasierako bost galderak. Irakurri bi titular gutxienez, eta jaso simulagailuan indizeari eta erosteko ahalmenari buruzko iragarpenak.",
+    {
+      "route": "saioa-2020-2",
+      "scenario": "2020",
+      "short": "2. saioa",
+      "kicker": "2. saioa · 50 minutu · 2020-2025",
+      "title": "Txertoaren berria eta 2022ko inflazioa",
+      "lead": "Bikoteek 2020ko azaroaren 6ko partidarekin jarraitzen dute, martxoko erabakiak susperraldiarekiko esposizioa nola aldatu zuen egiaztatzen dute, eta kalkulatzen dute zenbat hazi behar zuen zorroak 2022an erosteko ahalmena mantentzeko.",
+      "sheetNote": "Ikasleen fitxa euskaraz dago, orrialde bikoitzean inprimatzeko: bat bikote bakoitzeko.",
+      "plan": {
         "alloc": [
           [
-            "Burtsa-indizea",
-            "% 40 erosi",
-            "4.000 €"
+            "indizea",
+            40
           ],
           [
-            "Turismoa eta bidaiak",
-            "% 30 erosi",
-            "3.000 €"
-          ],
-          [
-            "Gordailua",
-            "% 30 bertan utzi",
-            "3.000 €"
+            "turismoa",
+            30
           ]
         ],
-        "allocNote": "Aplikatu banaketa bera bikote guztiek. Erosketen zenbatekoek komisioak barne hartzen dituzte.",
-        "janQ": "Zein titularrek eragin du zuen iragarpenean? Zergatik?",
-        "mar": "Martxoaren 16a  /  Erabakia hartu",
-        "marText": "Itxi urtarrileko txanda eta azaldu emaitza zuen hitzekin. Martxoko txandan, jaso hiru datu erabakia berretsi aurretik.",
-        "marData": [
-          "Zorroaren balioa (€)",
-          "Indizea urtarriletik (%)",
-          "Turismo-saskia urtarriletik (%)"
-        ],
-        "marChoose": "Markatu aukera bat. Mantendu indizeko posizioa.",
-        "marOpts": [
-          "A. Mantendu turismo-saskia.",
-          "B. Saldu daukazuen turismo-saskiaren % 50.",
-          "C. Erosi turismo-saski gehiago gordailuko diruaren % 20rekin."
-        ],
-        "marQ1": "Zein datuk babesten du zuen erabakia?",
-        "marQ2": "Zer gertatuz gero aterako litzateke gaizki zuen erabakia?",
-        "marEnd": "Idatzi arrazoia simulagailuan ere, eta berretsi erabakia."
+        "options": {
+          "A": [],
+          "B": [
+            [
+              "turismoa",
+              "sell",
+              50
+            ]
+          ],
+          "C": [
+            [
+              "turismoa",
+              "buy",
+              20
+            ]
+          ]
+        },
+        "until": 6
       },
-      "p2": {
-        "title": "Zer dakigu azaroan?",
-        "nov": "Azaroaren 6a  /  Gelditu 3. txandan",
-        "novText": "Jaso zuen zorroaren balioa azaroko eragiketak egin aurretik. Alderatu zuen emaitza martxoan beste aukera bat hartu duen bikote batenarekin.",
-        "novCalc": "Aldaketa kalkulatzeko, kendu martxoko balioa azarokoari. Erabili martxoan eragiketa berretsi aurretik idatzitako balioa.",
-        "cols": [
-          "Bikotea",
-          "Aukera (A/B/C)",
-          "Martxoa (€)",
-          "Azaroa (€)",
-          "Aldaketa (€)"
-        ],
-        "rows": [
-          "Gure bikotea",
-          "Beste bikotea"
-        ],
-        "debate": "Eztabaidatu martxoko erabakiak",
-        "qs": [
-          [
-            "1. Martxoan, zer zen arrazoizkoa?",
-            "Zein datuk babesten zuen zuen aukera? Eman beste bikotearen aukera babesten zuen arrazoi bat ere."
-          ],
-          [
-            "2. Zerk azal dezake emaitzen arteko aldea?",
-            "Azarora arte turismo-saskiak gora egin izan balu, zein aukerak irabaziko zukeen gehien? Zer arrisku hartu zuen aukera hori hautatu zuenak?"
-          ],
-          [
-            "3. Zer dakigu txertoaz azaroaren 6an?",
-            "Irakurri Pfizerri buruzko berria. Zer dago baieztatuta eta zer dago baieztatzeko? Zein datuk eragingo lizueke martxoko erabakia berrikustea?"
+      "vars": {
+        "tur23": {
+          "chg": [
+            "turismoa",
+            2,
+            3
           ]
+        },
+        "idx23": {
+          "chg": [
+            "indizea",
+            2,
+            3
+          ]
+        },
+        "cpi46": {
+          "cpi": [
+            4,
+            6
+          ]
+        }
+      },
+      "before": [
+        "Bikote bakoitzak lehen saioko fitxa eta gailu bera behar ditu: partida gailu horretako nabigatzailean gordetzen da.",
+        "Partida galdu duen bikoteak beste bikote baten datuekin lan egin dezake."
+      ],
+      "steps": [
+        [
+          "0–5",
+          "Berrekin partida 2020ko azaroaren 6an, 3. txandan. Bikote bakoitzak martxoko erabakia, idatzi zuen arriskua eta azaroko zorroaren balioa berreskuratzen ditu. Partida galdu duen bikoteak beste bikote baten datuekin lan egin dezake."
         ],
-        "exit": "Amaierako esaldia",
-        "exitText": "Martxoko erabakia mantenduko zenukete? Erantzun esaldi batean, martxoan eskura zenuten datu bat aipatuta."
+        [
+          "5–10",
+          "Txanda itxi aurretik, galdetu: «Txertoari buruzko albiste itxaropentsua iritsiko balitz, zein aktibok erreakzionatuko luke gehien? Zergatik?» Bikote bakoitzak bere hipotesia idazten du."
+        ],
+        [
+          "10–18",
+          "Bikote guztiek posizioak mantentzen dituzte eta azaroko txanda ixten dute. Ebazpenean, Pfizerren eta BioNTechen azaroaren 9ko aurretiazko iragarpena bilatzen dute. Bereiz jasotzen dituzte IBEXaren aldaketa egun hartan eta turismo-saskiaren aldaketa txanda osoan. Gero, zorroaren balioa idazten dute 2021eko urtarrilaren 4an."
+        ],
+        [
+          "18–24",
+          "Alderatu martxoan erabaki desberdinak hartu zituzten bi bikote. Nola eragin zuen turismoan inbertituta utzi zutenak? Zer arrazoi zuten martxoan, eta zer informazio iritsi zen gero? Eskatu emaitza azaltzeko eta jatorrizko arrazoia berriro baloratzeko."
+        ],
+        [
+          "24–32",
+          "Aurrera egin posizioak mantenduz. Idatzi saldoa 2022ko urtarrilaren 3a irekitzean. Itxi urtarrileko eta martxoko txandak, eta gelditu 2023ko urtarrilaren 2a irekitzean. Idatzi saldo berria eragiketarik egin aurretik."
+        ],
+        [
+          "32–43",
+          "Ebatzi inflazioaren adibidea eta aplikatu kontu bera zorro bakoitzari: biderkatu 2022ko hasierako saldoa 1,057z eta alderatu emaitza amaierako saldoarekin. Horrela, bikote bakoitzak egiaztatzen du erosteko ahalmena irabazi ala galdu duen."
+        ],
+        [
+          "43–50",
+          "Itxi galdera honekin: «Nola gerta daiteke zorroak eurotan gora egitea eta erosteko ahalmena galtzea?» Bikote bakoitzak esaldi batean erantzuten du eta fitxako bi zifrarekin justifikatzen du. Utzi partida 2023ko urtarrilean."
+        ]
+      ],
+      "debateTitle": "Bateratzeko gakoak",
+      "debate": [
+        [
+          "Txertoa.",
+          "Simulagailuak dio IBEXak % 8,6 egin zuela gora iragarpenaren egunean. Fitxako turismoaren aldaketak azaroaren 6tik urtarrilaren 4ra bitarteko aldia hartzen du ({tur23}). Eskatu ikasleei ehuneko bat aipatzean aldia beti adierazteko."
+        ],
+        [
+          "Inflazioa.",
+          "10.000 € balio zuen erosketa multzo batek 10.570 € balio zituen % 5,7ko inflazioarekin. 10.300 € badituzu, 300 € gehiago dituzu, baina 270 € falta zaizkizu erosketa bera egiteko. Atzera begirako kalkulu honetan 2022ko abenduko behin betiko KPIa erabiltzen da, INEk 2023ko urtarrilaren 13an argitaratua."
+        ]
+      ],
+      "collect": "Kontuz itxierako galderarekin: simulagailuko datuekin, hiru aukeren zorroak eurotan ere jaitsi ziren 2022an (ikus beheko taula). Adibideko kasua (10.000 € → 10.300 €) ez da ikasleena: haiek eurotan eta erosteko ahalmenean galdu zuten. Galdera adibidearen gainean eztabaida daiteke, edo ikasleen zorroari egokitu.",
+      "refs": [
+        {
+          "title": "Erreferentziako balioak: txertoa",
+          "lead": "Simulagailuaren datuekin kalkulatuta, dibidenduak kobratuta, martxotik aurrera posizioak mantenduta. Hamarren batzuk alda daitezke ehunekoak zehatz sartu ez badira.",
+          "cols": [
+            {
+              "l": "Azaroaren 6a",
+              "t": 2
+            },
+            {
+              "l": "Urtarrilaren 4a",
+              "t": 3
+            },
+            {
+              "l": "Aldaketa",
+              "d": [
+                2,
+                3
+              ]
+            }
+          ],
+          "note": "Azaroaren 6tik urtarrilaren 4ra, indizearen aldaketa {idx23} izan zen eta turismo-saskiarena {tur23}."
+        },
+        {
+          "title": "Erreferentziako balioak: 2022ko erosteko ahalmena",
+          "lead": "A: 2022ko urtarrilaren 3a. B: 2023ko urtarrilaren 2a. C: erosteko ahalmen bera izateko behar dena (A × 1,057).",
+          "cols": [
+            {
+              "l": "A",
+              "t": 4
+            },
+            {
+              "l": "B",
+              "t": 6
+            },
+            {
+              "l": "C = A × 1,057",
+              "m": [
+                4,
+                1.057
+              ]
+            },
+            {
+              "l": "B − C",
+              "dm": [
+                6,
+                4,
+                1.057
+              ]
+            }
+          ],
+          "note": "Simulagailuaren KPIarekin, prezioak {cpi46} igo ziren bi txanda horien artean."
+        }
+      ],
+      "sources": [
+        [
+          "Pfizer eta BioNTech, 2020-11-09: txertoaren aurretiazko emaitzak",
+          "https://www.pfizer.com/news/press-release/press-release-detail/pfizer-and-biontech-announce-vaccine-candidate-against"
+        ],
+        [
+          "INE, 2022ko abenduko KPIa (2023-01-13)",
+          "https://www.ine.es/daco/daco42/daco421/ipc1222.pdf#page=1"
+        ]
+      ],
+      "sheet": {
+        "brand": "BURTSA LAB / 2020-2025",
+        "url": "btx2-eus.github.io/burtsa-simulagailua/",
+        "pages": [
+          {
+            "title": "Txertoaren berria eta burtsa",
+            "blocks": [
+              {
+                "sub": "2. saioa / Binakako lan-fitxa"
+              },
+              {
+                "names": [
+                  "Ezizenak",
+                  "Martxoko aukera (A/B/C)"
+                ]
+              },
+              {
+                "h": "2020ko azaroaren 6a  /  3. txanda"
+              },
+              {
+                "p": "Jarraitu aurreko partidarekin. Irakurri lehen fitxan martxoan idatzitako arrazoia eta arriskua. Berreskuratu azaroko zorroaren balioa."
+              },
+              {
+                "q": "Txertoari buruzko albiste itxaropentsua iritsiko balitz, zein aktibok erreakzionatuko luke gehien? Zergatik?"
+              },
+              {
+                "h": "Azarotik urtarrilera  /  Egiaztatu"
+              },
+              {
+                "p": "Mantendu zorroko posizioak, idatzi arrazoia eta itxi azaroko txanda. Ebazpenean, bilatu txertoari buruzko iragarpena. Jaso bi aldaketak, egun bakarrekoa eta aldi osokoa."
+              },
+              {
+                "data": [
+                  "Txertoaren iragarpenaren data",
+                  "IBEXaren aldaketa egun hartan (%)",
+                  "Turismo-saskiaren aldaketa aldi osoan (%)"
+                ]
+              },
+              {
+                "p": "Ireki 2021eko urtarrilaren 4ko txanda eta jaso zorroaren balioa. Alderatu martxoan beste aukera bat hartu zuen bikote batekin."
+              },
+              {
+                "table": {
+                  "cols": [
+                    "Bikotea",
+                    "Martxoko aukera",
+                    "Azaroaren 6a (€)",
+                    "Urtarrilaren 4a (€)",
+                    "Aldaketa (€)"
+                  ],
+                  "rows": [
+                    "Gure bikotea",
+                    "Beste bikotea"
+                  ]
+                }
+              },
+              {
+                "q": "Zuen emaitzen arteko aldea nola lotzen da martxoan turismo-saskian utzitako diruarekin?"
+              },
+              {
+                "q": "Urtarrileko emaitza ikusita, martxoko arrazoia sendoa iruditzen zaizue? Erabili martxoan zenekiten datu bat."
+              }
+            ]
+          },
+          {
+            "title": "Diru gehiago, gehiago erosi?",
+            "blocks": [
+              {
+                "h": "2022ko inflazioa  /  Erosteko ahalmena"
+              },
+              {
+                "p": "Mantendu zorroa 2021eko urtarrileko txandan, eta joan 2022ko urtarrilaren 3ra. Jaso hasierako balioa beheko A laukian. Mantendu zorroa 2022ko urtarrileko eta martxoko txandetan."
+              },
+              {
+                "p": "Gelditu 2023ko urtarrilaren 2ko txandan. Jaso urte amaierako balioa B laukian, eragiketarik egin aurretik."
+              },
+              {
+                "note": "2022ko abenduan prezioak % 5,7 handiagoak ziren urtebete lehenago baino. INEk 2023ko urtarrilaren 13an argitaratu zuen behin betiko datua."
+              },
+              {
+                "h": "Lehenik, adibide bat"
+              },
+              {
+                "p": "Urte hasieran, erosketa multzo batek 10.000 € balio zuen. Urte amaieran 10.300 € dituzue. Prezioak % 5,7 igo dira."
+              },
+              {
+                "data": [
+                  "Erosketa multzo beraren prezioa urte amaieran (€)",
+                  "Erosketa bera egiteko falta den dirua (€)"
+                ]
+              },
+              {
+                "small": "Biderkatu urte hasierako prezioa 1,057z."
+              },
+              {
+                "q": "Diru gehiago duzue. Erosketa bera egin dezakezue? Zergatik?"
+              },
+              {
+                "h": "Orain, zuen zorroa"
+              },
+              {
+                "data": [
+                  "A. 2022ko urtarrilaren 3ko balioa (€)",
+                  "B. 2023ko urtarrilaren 2ko balioa (€)",
+                  "C. Erosteko ahalmen bera izateko behar dena (A × 1,057)"
+                ]
+              },
+              {
+                "q": "Alderatu B eta C. Zer gertatu da erosteko ahalmenarekin? Erabili bi zenbakiak."
+              },
+              {
+                "h": "Amaierako esaldia"
+              },
+              {
+                "q": "Nola gerta daiteke zorroak eurotan gora egitea eta erosteko ahalmena galtzea?"
+              }
+            ]
+          }
+        ]
       }
     }
-  }
+  ]
 }

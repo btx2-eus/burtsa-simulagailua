@@ -25,10 +25,11 @@ const errors = E.validate({ scenarios: catalog.scenarios, assets: catalog.assets
 
 // 2. Interfazeko testu guztiak eu.json-en daude?
 // Gidako adibide-partidak: eszenatokiko aktiboak eta txanda kopurua.
-if (guide.lesson2020) {
-  const L = guide.lesson2020, sc = catalog.scenarios.find((x) => x.id === L.scenario);
-  if (!sc || sc.turns.length < 3) errors.push(`guide.json: lesson2020 eszenatokia (${L.scenario}) ez dago edo txanda gutxiegi ditu`);
-  else for (const [a] of [...L.plan.alloc, ...Object.values(L.plan.options).flat()]) if (!sc.assets.includes(a)) errors.push(`guide.json: lesson2020 ${a} aktiboa ez dago`);
+for (const L of guide.lessons || []) {
+  const sc = catalog.scenarios.find((x) => x.id === L.scenario);
+  if (!sc || sc.turns.length <= L.plan.until) { errors.push(`guide.json: ${L.route} eszenatokia (${L.scenario}) ez dago edo txanda gutxiegi ditu`); continue; }
+  for (const [a] of [...L.plan.alloc, ...Object.values(L.plan.options).flat()]) if (!sc.assets.includes(a)) errors.push(`guide.json: ${L.route} ${a} aktiboa ez dago`);
+  for (const R of L.refs || []) for (const c of R.cols) for (const i of [c.t, ...(c.d || []), c.m?.[0], c.dm?.[0], c.dm?.[1]]) if (i != null && i > L.plan.until) errors.push(`guide.json: ${L.route} ${i}. txanda ez da kalkulatzen`);
 }
 for (const [sid, ex] of Object.entries(guide.examples)) {
   const sc = catalog.scenarios.find((x) => x.id === sid);

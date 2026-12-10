@@ -581,8 +581,8 @@
   "help.more.gloss": "Bilatu kontzeptuak eta ikusi adibideak.",
   "help.more.how": "Datuen iturriak, fidagarritasuna eta ereduaren sinplifikazioak.",
   "help.more.teacher": "Irakasleentzako panela, gida eta ebaluazio-errubrika.",
-  "nav.lesson": "1. saioa · 2020",
-  "guide.lesson.link": "Saio zehatza: 2020-2025eko lehen saioa, ikasleen fitxarekin",
+  "nav.lesson": "2020: saioak",
+  "guide.lesson.link": "Saio zehatzak: 2020-2025, bi saio ikasleen fitxarekin",
   "lesson.question": "Saioaren galdera:",
   "lesson.plan": "Saioaren plana",
   "lesson.min": "Minutuak",
@@ -598,5 +598,7 @@
   "lesson.sheet": "Ikasleen fitxa",
   "lesson.sheet.lead": "Bi orrialde, orrialde bikoitzean inprimatzeko. «Inprimatu ikasleen fitxa» botoiak fitxa bakarrik inprimatzen du, gidarik gabe.",
   "lesson.print.sheet": "Inprimatu ikasleen fitxa",
-  "lesson.print.guide": "Inprimatu gida"
+  "lesson.print.guide": "Inprimatu gida",
+  "lesson.sw": "2020-2025eko saioak",
+  "lesson.sources": "Iturriak"
 }
