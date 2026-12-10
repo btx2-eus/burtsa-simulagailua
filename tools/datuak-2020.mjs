@@ -128,7 +128,7 @@ for (const d of allDates) {
 }
 
 // ---------- Idatzi (beste eszenatokien errenkadak gorde) ----------
-const mine = (date) => date >= '2019-06-01' && date <= '2026-12-31';
+const mine = (date) => date >= '2020-01-01' && date <= '2026-12-31';
 function merge(file, newRows) {
   const [head, ...old] = readFileSync(join(root, file), 'utf8').trim().split('\n');
   const keep = old.filter((l) => {

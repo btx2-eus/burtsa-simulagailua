@@ -7,7 +7,7 @@
   "nav.teacher": "Irakaslearen panela",
   "nav.back": "← Itzuli",
   "nav.close": "Itxi",
-  "flag.testdata": "Bertsio pilotua: datu gehienak errealak dira (IBEX 35a, enpresen saskiak, KPIa, gordailu-tasa), baina batzuk hurbilekoak dira, batez ere 1990-1991koak.",
+  "flag.testdata": "Bertsio pilotua: datu gehienak errealak dira (IBEX 35a, enpresen saskiak, KPIa, gordailu-tasa), baina batzuk hurbilekoak dira: 1990-1991ko sektoreak eta Banco Popularren seriea.",
   "flag.more": "Xehetasunak",
   "real.unit": "{year} prezioetan",
   "home.title": "Burtsa-simulagailua",
@@ -389,13 +389,16 @@
   "guide.moments.lead": "Gelditu eta eztabaidatu une hauetan. Txanda bereziak ezustean iristen dira: ikasleek ez dakite zer datorren.",
   "guide.grading": "Nola ebaluatu",
   "guide.examples": "Adibide-partidak: praktikatu ebaluatzen",
-  "guide.examples.lead": "Bi ikasle asmatu, eszenatoki bakoitzeko bat. Gehitu panelera, ireki haien idatziak, ebaluatu errubrikarekin eta alderatu zure ebaluazioa hemengo proposamenarekin.",
+  "guide.examples.lead": "Ikasle asmatuak, eszenatoki bakoitzeko bat. Gehitu panelera, ireki haien idatziak, ebaluatu errubrikarekin eta alderatu zure ebaluazioa hemengo proposamenarekin.",
   "guide.examples.add": "Gehitu adibide-partidak panelera",
   "guide.ex.level": "Maila",
   "guide.ex.why": "Zergatik",
-  "teach.examples": "Adibide-partidak gehitu (2)",
+  "teach.examples": "Adibide-partidak gehitu",
   "teach.examples.added": "{n} adibide-partida gehitu dira. Ireki haien idatziak eta ebaluatu errubrikarekin.",
   "teach.extag": "adibidea",
   "guide.practical": "Ohar praktikoak",
-  "guide.ex.show": "Ikusi gure proposamena (zuk ebaluatu ondoren)"
+  "guide.ex.show": "Ikusi gure proposamena (zuk ebaluatu ondoren)",
+  "status.hurbilekoa": "Hurbilekoa",
+  "asset.dead": "Burtsatik kanpo",
+  "div.extremes.zero": "Dena aktibo bakar batean jartzea txanpon bat botatzea bezalakoa da: {best} aukeratuta, urteko {bestReal} erreala; {worst} aukeratuta, dena galduko zenuen. Hasieran inork ez zekien zein izango zen onena. Banatzeak ez dizu emaitzarik onena ematen, baina txarrenetik babesten zaitu."
 }

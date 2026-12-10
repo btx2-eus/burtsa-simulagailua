@@ -6,6 +6,7 @@ Batxilergoko ikasleentzako burtsa-simulagailua, euskaraz. Ikasleak zorro bat kud
 benetako aldi batean zehar: garaiko berriak irakurri, erosi, saldu edo mantendu, eta ikusi zer gertatu zen benetan.
 
 - **1990-1999 · Europa, pribatizazioak eta euroa** (pezetak, gero euroak).
+- **2010-2019 · Zorraren eta bankuen krisia** (euroak; Banco Popularren desagerpena).
 - **2020-2025 · Talka eta berreskuratzea** (euroak).
 
 Fitxategi bakarra da (`dist/index.html`): konexiorik gabe dabil, zerbitzaririk, cookierik eta sare-eskaerarik gabe.
@@ -37,6 +38,9 @@ Datu-iturri eta fidagarritasun guztiak aplikazioko «Nola egin dugu» orrian eta
   IESEk argitaratutako urteko errentagarritasunetik. Hileko KPIa (INE) eta 1-2 urteko gordailuen interes-tasa
   (Espainiako Bankua). Hurbilketak (`hurbilekoa`): sektoreak 1990-1991n (IBEXari jarraitzen diote) eta urte
   barruko zenbait maila.
+- **2010-2019:** Yahoo Finance-ren eguneko itxierak (IBEX 35 eta hamaika enpresa). Banco Popular (`hurbilekoa`):
+  Investing.com-eko serie historikoa, kapital-handitzeekin eta contrasplitarekin doitua, dibidendurik gabe; 2017ko
+  ekainetik 0. IBEXaren dibidenduak ETFtik 2013tik aurrera; 2010-2012an urteko % 5 inguruko etekin hurbildua.
 - **2020-2025:** Yahoo Finance-ren eguneko itxierak (IBEX 35 eta hamaika enpresa, doitutako prezioak), IBEXaren
   dibidenduak Amundi IBEX 35 ETFtik, KPIa (INE, 2025 oinarria) eta etxeen epe-gordailuen tasa urtebetera arte
   (Espainiako Bankua).
@@ -53,7 +57,8 @@ jokoan eros daiteke.
 node tools/build.mjs                # datuak balidatu eta dist/index.html sortu
 node --test tests/engine.test.mjs   # motorraren probak
 node tools/datuak-1990.mjs          # series.csv eta macro.csv: 1990-1999ko errenkadak
-node tools/datuak-2020.mjs          # 2020-2025eko errenkadak (tools/raw/*.csv irakurtzen ditu)
+node tools/datuak-2010.mjs          # 2010-2019ko errenkadak (tools/raw/*.csv irakurtzen ditu)
+node tools/datuak-2020.mjs          # 2020-2025eko errenkadak
 ```
 
 | Bidea | Edukia |

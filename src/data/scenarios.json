@@ -44,6 +44,11 @@
       "name": "Gordailua",
       "desc": "Epe finkoko banku-gordailua. Inbertitu gabeko dirua hemen dago eta garaiko interesa ematen du.",
       "color": "#98a2b3"
+    },
+    "popular": {
+      "name": "Banco Popular",
+      "desc": "Enpresa bakarra: Espainiako seigarren bankua.",
+      "color": "#d1495b"
     }
   },
   "scenarios": [
@@ -168,8 +173,101 @@
       "id": "2010",
       "label": "2010-2019",
       "title": "Zorraren eta bankuen krisia",
-      "available": false,
-      "lesson": "Akzio batek zero balio dezake; dibertsifikatzea ez da hautazkoa."
+      "available": true,
+      "lesson": "Akzio batek zero balio dezake; dibertsifikatzea ez da hautazkoa.",
+      "context": "2010eko urtarrila da. 2008ko finantza-krisiaren ondoren, Espainiako ekonomia atzeraldian dago: etxebizitzaren burbuila lehertu da eta langabezia % 19 ingurukoa da, gora egiten. Estatuak defizit handia du. Burtsa 2009an igo da, eta IBEX 35a 11.940 puntutan dago, baina 2007ko goitik (15.900) urrun. Banku-gordailu batek % 2 inguru ematen du, eta inflazioa % 1 ingurukoa da. Zuk 10.000 euro dituzu inbertitzeko. Hamar urte dituzu aurrean.",
+      "capital": 1000000,
+      "currency": "EUR",
+      "commission": {
+        "rate": 0.005,
+        "min": 500
+      },
+      "thresholds": {
+        "drop": 15,
+        "rise": 20,
+        "concentration": 60
+      },
+      "assets": [
+        "indizea",
+        "bankuak",
+        "popular",
+        "eraikuntza",
+        "elektrikoak",
+        "inditex",
+        "telefonica"
+      ],
+      "assetDesc": {
+        "indizea": "IBEX 35: burtsako 35 enpresa handienak. Dibidenduak barne.",
+        "bankuak": "Hiru bankuren saskia: Santander, BBVA eta Sabadell.",
+        "popular": "Enpresa bakarra: Banco Popular, Espainiako seigarren bankua. Eraikuntzari eta higiezinei mailegu asko eman dizkie.",
+        "eraikuntza": "Hiru enpresaren saskia: ACS, FCC eta Ferrovial. Eraikuntza, azpiegiturak eta zerbitzuak, Espainian eta atzerrian.",
+        "elektrikoak": "Hiru energia-enpresaren saskia: Iberdrola, Endesa eta Gas Natural. Dibidendu handiak ohi dituzte.",
+        "inditex": "Enpresa bakarra: Zararen jabea, munduko arropa-saltzaile handienetako bat.",
+        "telefonica": "Enpresa bakarra: telefonia-konpainia nagusia, Latinoamerikan ere oso presente."
+      },
+      "events": [
+        {
+          "type": "delist",
+          "asset": "popular",
+          "turn": 10,
+          "payout": 0
+        }
+      ],
+      "masthead": {
+        "name": "Burtsa Kronika",
+        "font": "'Helvetica Neue', Arial, sans-serif",
+        "color": "#1b2a63",
+        "paper": "#eef6ef",
+        "paperDark": "#1c2620"
+      },
+      "turns": [
+        {
+          "date": "2010-01-04"
+        },
+        {
+          "date": "2011-01-03"
+        },
+        {
+          "date": "2012-01-02"
+        },
+        {
+          "date": "2012-07-24",
+          "extra": true,
+          "refDate": "2012-02-09"
+        },
+        {
+          "date": "2013-01-02"
+        },
+        {
+          "date": "2014-01-02"
+        },
+        {
+          "date": "2015-01-02"
+        },
+        {
+          "date": "2016-01-04"
+        },
+        {
+          "date": "2017-01-02"
+        },
+        {
+          "date": "2017-06-02",
+          "extra": true,
+          "refDate": "2017-05-10",
+          "alertAsset": "popular"
+        },
+        {
+          "date": "2018-01-02"
+        },
+        {
+          "date": "2019-01-02"
+        },
+        {
+          "date": "2019-12-31",
+          "final": true
+        }
+      ],
+      "howNote": "Urteko txandek aurreko urteko azken saioko itxiera erabiltzen dute; txanda bereziek egun horretakoa. Puntuak eta saskiak Yahoo Financeren eguneko itxierak dira. Banco Popularren seriea hurbilekoa da: Investing.com-eko serie historikoa, kapital-handitzeekin eta 2013ko contrasplitarekin doitua, dibidendurik gabe; 2017ko ekainean bankua ebatzi zen eta akzioek zero balio izan zuten. IBEX 35aren dibidenduak ETF batetik kalkulatu dira 2013tik aurrera; 2010-2012an urteko % 5 inguruko etekin hurbildua erabili da. KPIa INEren hileko indizea da (2025 = 100), Espainiako Bankuaren Boletín Estadísticoaren bidez."
     },
     {
       "id": "2020",

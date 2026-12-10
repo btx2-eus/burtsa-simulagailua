@@ -106,7 +106,9 @@
   {
     "term": "Arrisku-prima",
     "forms": [
-      "arrisku-prima"
+      "arrisku-prima",
+      "Arrisku-prima",
+      "arrisku-primak"
     ],
     "def": "Herrialde baten zorrak Alemaniako zorrarekin alderatuta ordaintzen duen interes gehigarria."
   },
@@ -193,5 +195,44 @@
       "pandemiaren ondorengo"
     ],
     "def": "Mundu osora zabaltzen den gaixotasun kutsakorra. 2020an COVID-19aren pandemiak ekonomia ia osoa geldiarazi zuen hilabete batzuez."
+  },
+  {
+    "term": "Erreskatea",
+    "forms": [
+      "erreskatea",
+      "erreskatatu",
+      "erreskatatzeko",
+      "erreskate-programa",
+      "erreskatearen",
+      "Erreskatea"
+    ],
+    "def": "Herrialde edo banku batek bere zorrak ordaintzeko edo galerak estaltzeko jasotzen duen laguntza, beste herrialde edo erakunde batzuen eskutik, baldintzekin."
+  },
+  {
+    "term": "Kapital-handitzea",
+    "forms": [
+      "kapital-handitzea",
+      "kapital-handitzean",
+      "kapital-handitzeak",
+      "kapital-handitze"
+    ],
+    "def": "Enpresa batek akzio berriak saltzen ditu dirua biltzeko. Enpresa sendotzen du, baina akzio berri asko merke saltzen badira, akziodun zaharren zatia eta balioa txikitzen dira (diluzioa)."
+  },
+  {
+    "term": "Bankuaren ebazpena",
+    "forms": [
+      "ebatzi",
+      "ebazpen-agintaritzak",
+      "bideraezina"
+    ],
+    "def": "Banku bat bideraezina denean, agintariek kontrola hartzen dute eta saldu edo itxi egiten dute. Lehenik akziodunek galtzen dute, gero bonu batzuen jabeek; gordailuak 100.000 euro arte bermatuta daude."
+  },
+  {
+    "term": "Deflazioa",
+    "forms": [
+      "deflazioa",
+      "deflazio"
+    ],
+    "def": "Prezioak oro har jaisten direnean. Luzaroan irauten badu arriskutsua da: jendeak erosketak atzeratzen ditu eta zorrak ordaintzea zailagoa da."
   }
 ]

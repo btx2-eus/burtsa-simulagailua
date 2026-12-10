@@ -67,3 +67,16 @@ Gainera, 33 iturriri «Egiaztatzeko:» aurrizkia kendu zaie.
 - **Euskararen bigarren irakurketa** sailean (berriak, oharrak eta interfazeko testuak).
 - Leundutako hiru zifrak (1992ko langabezia, 1993ko tasa ofiziala, 1996ko tasa) Espainiako Bankuaren
   Boletín Económico-arekin egiaztatu, zehaztasuna nahi bada.
+
+## 2010-2019 eszenatokia (2026ko abendua)
+
+Berriak idazterakoan bertan egiaztatu dira. Txanda bakoitzeko aldaketa guztiak (IBEX 35a, saskiak, Popular,
+KPIa eta gordailu-tasa) simulagailuaren datuekin alderatu dira, eta bat datoz. Prentsarekin alderatuta zehaztu
+diren xehetasunak: 2009ko BPGa (−% 3,6 inguru), Greziaren 2009ko defizita («% 12 baino gehiago»), gazteen
+langabezia 2011n («ia erdia»), petrolioaren 2016ko gutxienekoa (urtarrilean), langabeen jaitsiera 2013tik 2017ra
+(2 milioi) eta bitcoinaren 2017ko igoera («hamar aldiz baino gehiago»).
+
+Popularren urteko aldaketak prentsarekin bat datoz: 2015ean −% 26 (prentsan −% 25) eta 2016an −% 66 (prentsan
+−% 66 eta −% 70 artean, iturriaren arabera).
+
+Zain: euskara-zuzenketa.

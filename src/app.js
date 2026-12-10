@@ -356,10 +356,11 @@
 
     let alert = '';
     if (turnCfg.extra) {
-      const raw = (d) => +(D.series.find((r) => r.asset === idx && r.date === d)?.price);
+      const al = turnCfg.alertAsset || idx;
+      const raw = (d) => +(D.series.find((r) => r.asset === al && r.date === d)?.price);
       const ref = turnCfg.refDate && raw(turnCfg.refDate) ? turnCfg.refDate : null;
-      const fall = ref ? raw(date) / raw(ref) - 1 : data.price[idx][i] / data.price[idx][i - 1] - 1;
-      const txt = ref ? t('extra.textPeak', { asset: assetName(idx), change: pct(fall), date: fdate(ref) }) : t('extra.text', { asset: assetName(idx), change: pct(fall) });
+      const fall = ref ? raw(date) / raw(ref) - 1 : data.price[al][i] / data.price[al][i - 1] - 1;
+      const txt = ref ? t('extra.textPeak', { asset: assetName(al), change: pct(fall), date: fdate(ref) }) : t('extra.text', { asset: assetName(al), change: pct(fall) });
       alert = `<div class="alert" role="alert"><strong>${esc(t('extra.title'))}</strong>
         <span>${esc(txt)}</span>
         ${state.options.countdown ? `<span class="count" id="count" aria-live="off" role="timer">60</span>` : ''}</div>`;
@@ -368,14 +369,15 @@
     const rows = sc.assets.map((a) => {
       const o = G.pending.orders[a] || { side: 'hold', pct: 0 };
       const v = values[a];
-      const ch = i > 0 ? data.price[a][i] / data.price[a][i - 1] - 1 : null;
+      const dead = !(data.price[a][i] > 0);
+      const ch = i > 0 && data.price[a][i - 1] > 0 ? data.price[a][i] / data.price[a][i - 1] - 1 : null;
       const share = total > 0 ? v / total : 0;
       const seg = ['hold', 'buy', 'sell'].map((sd) => {
-        const dis = (sd === 'sell' && !(state.units[a] > 0)) || (sd === 'buy' && state.cash <= 0 && !sc.assets.some((b) => (G.pending.orders[b]?.side === 'sell')));
+        const dis = (dead && sd !== 'hold') || (sd === 'sell' && !(state.units[a] > 0)) || (sd === 'buy' && state.cash <= 0 && !sc.assets.some((b) => (G.pending.orders[b]?.side === 'sell')));
         return `<label class="seg-o${o.side === sd ? ' on' : ''}${dis ? ' dis' : ''}"><input type="radio" name="side-${a}" value="${sd}" data-asset="${a}" data-field="side" ${o.side === sd ? 'checked' : ''} ${dis ? 'disabled' : ''}>${esc(t('side.' + sd))}</label>`;
       }).join('');
       return `<div class="arow">
-        <div class="aname"><span class="dot" style="background:${assetColor(a)}"></span><span>${esc(assetName(a))}</span></div>
+        <div class="aname"><span class="dot" style="background:${assetColor(a)}"></span><span>${esc(assetName(a))}</span>${dead ? ` <span class="tag">${esc(t('asset.dead'))}</span>` : ''}</div>
         <div class="aval"><strong>${esc(money(v, date))}</strong><small>${esc(pctU(share))}${ch != null ? ` · <span class="${ch >= 0 ? 'up' : 'down'}">${esc(pct(ch))}</span>` : ''}</small></div>
         <div class="adec">
           <div class="seg" role="radiogroup" aria-label="${esc(t('turn.decisionFor', { asset: assetName(a) }))}">${seg}</div>
@@ -506,7 +508,7 @@
     const chNom = h1.total / h0.after.total - 1;
     const real0 = E.realValue(h0.after.total, data, i), real1 = E.realValue(h1.total, data, j);
     const chReal = real1 / real0 - 1;
-    const changes = sc.assets.map((a) => ({ a, c: data.price[a][j] / data.price[a][i] - 1 }));
+    const changes = sc.assets.filter((a) => data.price[a][i] > 0).map((a) => ({ a, c: data.price[a][j] / data.price[a][i] - 1 }));
     const maxAbs = Math.max(...changes.map((x) => Math.abs(x.c)), 0.01);
     const bars = changes.map(({ a, c }) => `<div class="brow"><span class="bname">${esc(assetName(a))}</span>
       <span class="btrack"><span class="bar ${c >= 0 ? 'pos' : 'neg'}" style="width:${(Math.abs(c) / maxAbs * 50).toFixed(2)}%"></span></span>
@@ -635,7 +637,7 @@
       concl.push(t(dDD < -0.02 ? 'div.dd.worse' : dDD > 0.02 ? 'div.dd.better' : 'div.dd.same', { you: pct(r.drawdown.value), spread: pct(dv.spread.drawdown.value) }));
       concl.push(t(dR > 0.005 ? 'div.ret.better' : dR < -0.005 ? 'div.ret.worse' : 'div.ret.same', { diff: pp(dR) }));
     }
-    concl.push(t('div.extremes', { best: assetName(dv.best.asset), bestReal: pct(dv.best.realAnnual), worst: assetName(dv.worst.asset), worstReal: pct(dv.worst.realAnnual), worstDD: pct(dv.worst.drawdown.value) }));
+    concl.push(t(dv.worst.final <= 0 ? 'div.extremes.zero' : 'div.extremes', { best: assetName(dv.best.asset), bestReal: pct(dv.best.realAnnual), worst: assetName(dv.worst.asset), worstReal: pct(dv.worst.realAnnual), worstDD: pct(dv.worst.drawdown.value) }));
     const divHTML = `<h2>${esc(t('div.title'))}</h2>
       <p class="lead small">${esc(noStocks ? t('div.lead.none') : t('div.lead', { eq: pctU(dv.avgEquity) }))}</p>
       <div class="scroll"><table class="stack div-t"><thead><tr><th>${esc(t('div.col.port'))}</th><th class="num">${esc(t('rep.col.final'))}</th><th class="num">${esc(t('rep.col.real'))}</th><th class="num">${esc(t('div.col.dd'))}</th></tr></thead><tbody>${divRows}</tbody></table></div>

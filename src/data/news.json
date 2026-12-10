@@ -553,6 +553,680 @@
       ]
     }
   ],
+  "2010": [
+    {
+      "turn": 0,
+      "reveal": "Maiatzean Grezia erreskatatu zuten (110.000 milioi euro), eta zorraren krisia Europa osora zabaldu zen; azaroan Irlanda ere erreskatatu behar izan zuten. Espainiako Gobernuak murrizketak iragarri zituen, funtzionarioen soldatak % 5 jaistea barne. IBEX 35ak urtea 9.859 puntutan amaitu zuen (−% 17,4), eta bankuen saskia % 31 jaitsi zen. Inditex, aldiz, % 29 igo zen.",
+      "news": [
+        {
+          "type": "makro",
+          "title": "Langabeek lau milioiak gainditu dituzte",
+          "body": "Hirugarren hiruhilekoan 4,1 milioi langabe zeuden, biztanleria aktiboaren % 17,9. Etxebizitzen eraikuntza ia gelditu da, eta ekonomia % 3,6 inguru uzkurtu da 2009an.",
+          "note": {
+            "why": "Langabezia handia: familiek gutxiago kontsumitzen dute eta maileguak ordaintzeko zailtasunak dituzte. Bankuentzat arriskua.",
+            "after": "Langabeziak gora egiten jarraitu zuen: 2013 hasieran % 27ra iritsi zen.",
+            "source": "INE, Biztanleria Aktiboaren Inkesta, 2009ko hirugarren hiruhilekoa"
+          }
+        },
+        {
+          "type": "nazioartekoa",
+          "title": "Greziak aitortu du bere defizita uste baino askoz handiagoa dela",
+          "body": "Greziako gobernu berriak dio aurtengo defizita BPGaren % 12 baino gehiago izango dela, aurreko gobernuak esandakoaren bikoitza baino gehiago. Kalifikazio-agentziek Greziaren zorraren nota jaitsi dute.",
+          "note": {
+            "why": "Estatu batek bere zorra ordaindu ezin badu, beste herrialde zordunetara zabal daiteke beldurra. Espainiak ere defizit handia du.",
+            "after": "Maiatzean Grezia erreskatatu zuten. Zorraren krisia Irlandara, Portugalera, Espainiara eta Italiara zabaldu zen.",
+            "source": "Greziako Gobernua, 2009ko urria; garaiko prentsa"
+          }
+        },
+        {
+          "type": "sektorea",
+          "title": "Kutxen bateratzeak: Gobernuak FROB funtsa prest du",
+          "body": "Banku Antolaketa Ordenatuko Funtsak (FROB) 99.000 milioi euro arte erabil ditzake kutxen bateratzeak laguntzeko. Higiezinen enpresen zorrek bankuak eta kutxak kezkatzen dituzte.",
+          "note": {
+            "why": "Bankuek eta kutxek eraikuntzari eta higiezinei mailegu asko eman zizkieten. Etxebizitzen prezioak jaisten badira, mailegu horietako asko ez dira itzuliko.",
+            "after": "2010ean kutxa askok bat egin zuten. 2012an Bankia erreskatatu behar izan zuten.",
+            "source": "BOE, 9/2009 Errege Lege-dekretua, 2009ko ekaina"
+          }
+        },
+        {
+          "type": "enpresa",
+          "title": "Inditexek denda berriak irekitzen jarraitzen du, krisian ere",
+          "body": "Zararen jabeak 300 denda baino gehiago ireki ditu aurten, gehienak Espainiatik kanpo, eta irabaziak mantendu ditu. Salmenten erdiak baino gehiago atzerrian ditu.",
+          "note": {
+            "why": "Krisia Espainian dago; atzerrian saltzen duen enpresa bat gutxiago jasaten du.",
+            "after": "Inditex izan zen hamarkadako akziorik onenetako bat: 2010ean % 29 igo zen.",
+            "source": "Inditex, 2009ko hiruhilekoko emaitzak"
+          }
+        },
+        {
+          "type": "zarata",
+          "title": "Ekonomista batek: «Espainiak Mundiala irabazten badu, burtsa igo egingo da»",
+          "body": "Telebistako saio batean ekonomista batek esan du futbol-garaipen batek konfiantza emango duela eta horrek burtsa bultzatuko duela.",
+          "note": {
+            "why": "Futbolak ez ditu enpresen irabaziak aldatzen: zarata.",
+            "after": "Espainiak Mundiala irabazi zuen uztailean. IBEX 35a % 17 jaitsi zen urtean.",
+            "source": "Asmatutako berria (zarata)"
+          }
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "reveal": "Maiatzean Portugal erreskatatu zuten. Abuztuan Espainiaren arrisku-prima 400 puntu ingurura igo zen, eta Europako Banku Zentralak Espainiako eta Italiako bonuak erosi behar izan zituen. Azaroan Rajoyk hauteskundeak irabazi zituen gehiengo osoz. IBEX 35ak −% 13,1 egin zuen; Telefonica % 21 jaitsi zen eta Inditex % 13 igo zen.",
+      "news": [
+        {
+          "type": "makro",
+          "title": "Prezioak % 3 igo dira 2010ean, petrolioagatik",
+          "body": "Inflazioa % 3ra igo da, garraio eta energiaren prezioengatik. Gordailuek % 2,5 inguru ematen dute.",
+          "note": {
+            "why": "Gordailuak inflazioa baino gutxiago ematen du: gordailuan dagoen diruak erosteko ahalmena galtzen du.",
+            "after": "2011n prezioak % 2,4 igo ziren.",
+            "source": "INE, KPIaren aurrerapena, 2010eko abendua"
+          }
+        },
+        {
+          "type": "nazioartekoa",
+          "title": "Irlandak 85.000 milioi euroko erreskatea onartu du",
+          "body": "Irlandako bankuen galerak estaltzeko, Europar Batasunak eta Nazioarteko Diru Funtsak 85.000 milioi euroko mailegua eman diote. Greziaren ondoren, bigarren erreskatea da.",
+          "note": {
+            "why": "Merkatuak galdetzen ari dira nor izango den hurrengoa. Portugal eta Espainia aipatzen dira.",
+            "after": "Portugal maiatzean erreskatatu zuten. Espainia ez, baina udan arrisku-prima asko igo zen.",
+            "source": "Eurotaldea, 2010eko azaroaren 28a"
+          }
+        },
+        {
+          "type": "politika",
+          "title": "Gobernuak erretiro-adina 67 urtera atzeratu nahi du",
+          "body": "Zapateroren gobernuak pentsioen erreforma proposatu du defizita murrizteko: erretiroa 65 urtetik 67ra, pixkanaka.",
+          "note": {
+            "why": "Defizita murrizteko neurriak: merkatuek ongi ikusten dituzte, baina kontsumoa ahul dezakete.",
+            "after": "Sindikatuekin akordioa urtarrilaren amaieran lortu zen.",
+            "source": "Garaiko prentsa, 2010eko abendua"
+          }
+        },
+        {
+          "type": "enpresa",
+          "title": "Telefonicak Brasilgo Vivo erosi du 7.500 milioi euroan",
+          "body": "Telefonica Brasilgo mugikor-konpainia handienaren jabe bakarra izango da. Diru-sarreren gehiengoa Espainiatik kanpo izango ditu, batez ere Latinoamerikan.",
+          "note": {
+            "why": "Hazkundea Latinoamerikan dago, baina erosketa zorrarekin ordaindu da. Gainera, han irabazten dena beste dibisa batzuetan dago.",
+            "after": "Telefonica % 21 jaitsi zen 2011n: zor handia eta Espainiako negozioaren ahultasuna.",
+            "source": "Telefonica, CNMVri jakinarazpena, 2010eko uztaila"
+          }
+        },
+        {
+          "type": "zarata",
+          "title": "Maien egutegiaren arabera, mundua 2012an amaituko da",
+          "body": "Interneten zabaltzen ari den teoria baten arabera, maien egutegi zahar batek 2012ko abenduan munduaren amaiera iragartzen du.",
+          "note": {
+            "why": "Ez du zerikusirik ekonomiarekin: zarata.",
+            "after": "Ez zen ezer gertatu.",
+            "source": "Asmatutako berria (zarata)"
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "reveal": "Maiatzean Bankia nazionalizatu zuten: 19.000 milioi euro behar zituen. Ekainean Espainiak 100.000 milioi euro arteko laguntza eskatu zion Europari bankuak erreskatatzeko. Arrisku-prima 600 puntutik gora igo da. Gaur, uztailaren 24an, IBEX 35a 5.956 puntutan itxi da: otsaileko goitik % 33 behera eta 2003tik ez zegoen hain baxu. Popular % 63 jaitsi da urtarriletik.",
+      "news": [
+        {
+          "type": "makro",
+          "title": "Langabezia % 21,5era iritsi da",
+          "body": "Hirugarren hiruhilekoan 4,98 milioi langabe zeuden. Gazteen ia erdiak ez du lanik.",
+          "note": {
+            "why": "Langabezia handia: familiek gutxiago kontsumitzen dute eta etxebizitzen maileguak ordaintzeko arazoak dituzte.",
+            "after": "2013 hasieran langabezia % 27ra iritsi zen, inoizko handiena.",
+            "source": "INE, Biztanleria Aktiboaren Inkesta, 2011ko hirugarren hiruhilekoa"
+          }
+        },
+        {
+          "type": "politika",
+          "title": "Gobernu berriak 8.900 milioi euroko murrizketak eta zerga-igoerak onartu ditu",
+          "body": "Rajoyren gobernuak, bere lehen bileran, gastua murriztu eta errenta-zerga igo du. Dio defizita uste baino handiagoa dela.",
+          "note": {
+            "why": "Murrizketek defizita jaisten dute, baina ekonomia ahul dezakete atzeraldian.",
+            "after": "Ekonomia atzeraldian sartu zen berriro 2012an.",
+            "source": "Ministroen Kontseilua, 2011ko abenduaren 30a"
+          }
+        },
+        {
+          "type": "nazioartekoa",
+          "title": "Europako Banku Zentralak 489.000 milioi euro utzi dizkie bankuei hiru urterako",
+          "body": "Interes baxuan, % 1ean, eman ditu maileguak. Banku askok diru hori bere herrialdeko zor publikoa erosteko erabil dezakete.",
+          "note": {
+            "why": "Banku zentralak bankuei arnasa ematen die, baina ez du arazoa konpontzen: bankuak eta estatuak elkarri lotuta daude.",
+            "after": "Hilabete batzuk lasaiago egon ziren, baina udaberrian krisia itzuli zen.",
+            "source": "EBZ, 2011ko abenduaren 21a"
+          }
+        },
+        {
+          "type": "sektorea",
+          "title": "Gobernuak bankuen «adreilu» arriskua garbitu nahi du",
+          "body": "Ekonomia ministro berriak dio lehentasuna dela bankuek higiezinen mailegu txarrengatik hornidura gehiago egitea. Popular eta beste banku ertain batzuk dira higiezinekin lotuen daudenak.",
+          "note": {
+            "why": "Hornidurak galerak dira kontabilitatean: bankuen irabaziak murrizten dituzte, eta kapital gehiago behar izan dezakete.",
+            "after": "Otsailean eta maiatzean bi dekretu onartu ziren. Popular % 63 jaitsi zen uztailera arte.",
+            "source": "Ekonomia Ministerioa, 2012ko urtarrila; garaiko prentsa"
+          }
+        },
+        {
+          "type": "zarata",
+          "title": "Famatu batek sare sozialetan: «Erosi Telefonica, bikoiztu egingo da»",
+          "body": "Telebistako aurkezle ezagun batek dio Telefonica oso merke dagoela eta urtebetean bikoiztuko dela.",
+          "note": {
+            "why": "Iritzi bat da, daturik gabe: zarata.",
+            "after": "Telefonica % 35 jaitsi zen uztailera arte.",
+            "source": "Asmatutako berria (zarata)"
+          }
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "reveal": "Bi egun geroago, uztailaren 26an, Mario Draghik (EBZ) esan zuen «euroa salbatzeko behar den guztia» egingo zuela. Arrisku-prima jaisten hasi zen eta burtsa igo: urte amaierara arte IBEX 35a % 37 igo zen, eta bankuen saskia % 52. Popular, ordea, % 16 jaitsi zen: 2.500 milioi euroko kapital-handitzea egin behar izan zuen, akzio berriak oso merke salduta.",
+      "news": [
+        {
+          "type": "makro",
+          "title": "Arrisku-prima 600 puntutik gora: Espainiak % 7,5 ordaindu behar du",
+          "body": "Hamar urteko bonuengatik Espainiak % 7,5 baino gehiago ordaintzen du, Alemaniak baino sei puntu gehiago. Adituek diote maila hori ezin dela luzaroan jasan.",
+          "note": {
+            "why": "Txanda berezia: burtsa otsaileko goitik % 33 jaitsi da. Espainia osoa erreskatatu beharko dute?",
+            "after": "Bi egun geroago Draghiren hitzek dena aldatu zuten. Arrisku-prima jaitsi egin zen, eta 2014an 150 puntutik behera zegoen.",
+            "source": "Garaiko prentsa, 2012ko uztailaren 24a"
+          }
+        },
+        {
+          "type": "politika",
+          "title": "BEZa % 21era igoko da irailean",
+          "body": "Gobernuak 65.000 milioi euroko doikuntza-plana onartu du: BEZaren igoera, funtzionarioen Gabonetako ordainsaria kentzea eta langabezia-prestazioen murrizketa.",
+          "note": {
+            "why": "Kontsumoa garestitzen da: dendentzat eta enpresa txikientzat txarra. Baina defizita jaisteko konpromisoa da.",
+            "after": "Atzeraldiak 2013ko erdialdera arte iraun zuen.",
+            "source": "BOE, 20/2012 Errege Lege-dekretua, 2012ko uztailaren 13a"
+          }
+        },
+        {
+          "type": "nazioartekoa",
+          "title": "Eurotaldeak Espainiako bankuentzako 100.000 milioi arteko laguntza onartu du",
+          "body": "Dirua bankuak saneatzeko da, ez Estatuarentzat. Baldintza gisa, laguntza jasotzen duten bankuek higiezinak «banku txar» batera eraman beharko dituzte.",
+          "note": {
+            "why": "Erreskatea bankuentzat da. Akziodunek eta bonu batzuen jabeek galerak hartu beharko dituzte laguntza jasotzen duten bankuetan.",
+            "after": "Azkenean 41.000 milioi inguru erabili ziren, Bankia eta nazionalizatutako kutxentzat.",
+            "source": "Eurotaldea, 2012ko uztailaren 20a"
+          }
+        },
+        {
+          "type": "sektorea",
+          "title": "Auditoreak: bankuek 62.000 milioi euro behar ditzakete egoera txarrenean",
+          "body": "Bi aholkularitza-enpresak Espainiako bankuen azterketa egin dute. Santanderrek, BBVAk eta Caixak ez dute ezer behar; beste batzuek, bai.",
+          "note": {
+            "why": "Banku guztiak ez dira berdinak: handiek eta dibertsifikatuek hobeto jasaten dute. Popularrek kapital gehiago behar izango du.",
+            "after": "Irailean azterketa zehatzagoa egin zen: Popularrek 3.200 milioi behar zituen, eta azaroan kapital-handitzea egin zuen.",
+            "source": "Oliver Wyman eta Roland Berger, 2012ko ekainaren 21a"
+          }
+        },
+        {
+          "type": "zarata",
+          "title": "Olinpiar Jokoak ostiralean hasiko dira Londresen",
+          "body": "Komentarista batek dio domina asko irabazteak konfiantza emango diola ekonomiari.",
+          "note": {
+            "why": "Kirola ez da ekonomia: zarata.",
+            "after": "Domina-kopuruak ez zuen eraginik izan burtsan.",
+            "source": "Asmatutako berria (zarata)"
+          }
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "reveal": "2013ko bigarren erdian Espainia atzeralditik atera zen. Arrisku-prima 400 puntu ingurutik 220 ingurura jaitsi zen urtean zehar. IBEX 35a % 21 igo zen; eraikuntzaren saskia % 43 eta Popular % 50. Inditex % 14 igo zen.",
+      "news": [
+        {
+          "type": "makro",
+          "title": "Langabezia % 25era iritsi da",
+          "body": "Hirugarren hiruhilekoan 5,8 milioi langabe zeuden. Ekonomia atzeraldian dago bigarren aldiz krisia hasi zenetik.",
+          "note": {
+            "why": "Datu txarrak, baina burtsak aurrera begiratzen du: zer espero da hemendik urtebetera?",
+            "after": "Langabezia 2013ko lehen hiruhilekoan iritsi zen goira (% 27), eta gero jaisten hasi zen.",
+            "source": "INE, Biztanleria Aktiboaren Inkesta, 2012ko hirugarren hiruhilekoa"
+          }
+        },
+        {
+          "type": "nazioartekoa",
+          "title": "AEBk «amildegi fiskala» saihestu du azken orduan",
+          "body": "Kongresuak akordioa onartu du urte berriko lehen egunean, zerga-igoera eta gastu-murrizketa automatiko handiak saihesteko.",
+          "note": {
+            "why": "Munduko ekonomia handienak ez du kolpe handirik jasoko. Ziurgabetasuna jaitsi da.",
+            "after": "Wall Streetek % 30 egin zuen gora 2013an.",
+            "source": "AEBetako Kongresua, 2013ko urtarrilaren 1a"
+          }
+        },
+        {
+          "type": "enpresa",
+          "title": "Popularrek 2.500 milioi euro bildu ditu kapital-handitzean",
+          "body": "Bankuak akzio berriak saldu ditu 0,40 euroan, oso merke, kapitala indartzeko. Akziodun zaharren zatia txikiagoa da orain.",
+          "note": {
+            "why": "Kapital-handitze batek bankua sendotzen du, baina akzio berri askok akziodun zaharren balioa diluitzen dute.",
+            "after": "2013an Popular % 50 igo zen, baina higiezinen arazoak ez ziren desagertu.",
+            "source": "Banco Popular, CNMVri jakinarazpena, 2012ko abendua"
+          }
+        },
+        {
+          "type": "sektorea",
+          "title": "Eraikuntza-enpresak atzerrira: ACS eta Ferrovial, Espainiatik kanpo",
+          "body": "Espainian obra publikoa ia gelditu da. Eraikuntza-enpresa handiek diru-sarreren gehiengoa atzerrian dute: AEB, Kanada, Australia, Erresuma Batua.",
+          "note": {
+            "why": "Izenak engainatu dezake: «eraikuntza» ez da Espainiako adreilua bakarrik. Enpresa hauek mundu osoan egiten dute lan.",
+            "after": "Eraikuntzaren saskia % 43 igo zen 2013an.",
+            "source": "Enpresen urteko txostenak, 2012"
+          }
+        },
+        {
+          "type": "zarata",
+          "title": "Aholkulari batek: «2013an burtsa erdira jaitsiko da»",
+          "body": "Interneteko bideo batean, aholkulari batek dio euroa desegingo dela eta burtsak balioaren erdia galduko duela.",
+          "note": {
+            "why": "Iragarpen ikusgarriak, daturik gabe: zarata.",
+            "after": "IBEX 35a % 21 igo zen 2013an.",
+            "source": "Asmatutako berria (zarata)"
+          }
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "reveal": "Irailean Europako Banku Zentralak interesak % 0,05era jaitsi zituen. Urtearen bigarren erdian petrolioaren prezioa erdira jaitsi zen. Endesak 14 euro inguruko dibidendu berezia ordaindu zuen akzio bakoitzeko, Latinoamerikako negozioa Enel bere jabeari saldu ondoren. IBEX 35a % 3,7 igo zen.",
+      "news": [
+        {
+          "type": "makro",
+          "title": "Prezioak % 0,3 bakarrik igo dira 2013an",
+          "body": "Inflazioa ia zero da. Banku-gordailuek % 1 baino gutxiago ematen dute orain.",
+          "note": {
+            "why": "Gordailuak gero eta gutxiago ematen du: akzioen dibidenduak erakargarriagoak dira.",
+            "after": "2014an prezioak jaitsi egin ziren (−% 1).",
+            "source": "INE, KPIaren aurrerapena, 2013ko abendua"
+          }
+        },
+        {
+          "type": "nazioartekoa",
+          "title": "Espainiak bankuen erreskate-programa amaitu du",
+          "body": "Europak ez dio laguntza gehiago emango Espainiako bankuei. Arrisku-prima 220 puntu ingurura jaitsi da.",
+          "note": {
+            "why": "Konfiantza itzultzen ari da. Atzerriko inbertitzaileak Espainiako akzioak erosten ari dira.",
+            "after": "Arrisku-prima 100 puntu ingurura jaitsi zen 2014aren amaieran.",
+            "source": "Eurotaldea, 2013ko azaroa"
+          }
+        },
+        {
+          "type": "sektorea",
+          "title": "Gobernuak argindarraren enkantea baliogabetu du",
+          "body": "Abenduko enkanteak argindarraren prezioa % 11 igotzea ekarriko zuen. Gobernuak bertan behera utzi du eta prezioak finkatzeko sistema aldatuko du.",
+          "note": {
+            "why": "Gobernuaren erabakiek asko eragiten diete enpresa elektrikoei: arrisku arautzailea.",
+            "after": "Elektrikoen prezioak ia ez ziren aldatu 2014an, baina Endesak dibidendu berezi handia ordaindu zuen.",
+            "source": "Industria Ministerioa, 2013ko abendua"
+          }
+        },
+        {
+          "type": "enpresa",
+          "title": "Telefonicak Alemaniako E-Plus erosiko du",
+          "body": "Telefonicak 8.100 milioi euro ordainduko ditu Alemaniako mugikor-konpainia baten truke, eta herrialde horretako operadore handiena izango da.",
+          "note": {
+            "why": "Erosketa handiak zorrarekin ordaintzen dira: arriskua eta aukera.",
+            "after": "Telefonica ia ez zen aldatu 2014an (+% 1).",
+            "source": "Telefonica, 2013ko uztaila"
+          }
+        },
+        {
+          "type": "zarata",
+          "title": "Astrologoak: «Zaldiaren urtea azkarra izango da burtsan»",
+          "body": "Txinako horoskopoan Zaldiaren urtea urtarrilaren 31n hasiko da. Astrologo batek dio burtsak «galopean» igoko direla.",
+          "note": {
+            "why": "Ez du zerikusirik ekonomiarekin: zarata.",
+            "after": "IBEX 35a % 3,7 baino ez zen igo.",
+            "source": "Asmatutako berria (zarata)"
+          }
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "reveal": "Martxoan Europako Banku Zentralak bonu-erosketa handiak hasi zituen. Udan Greziak bankuak itxi zituen eta ia euroa utzi zuen. Abuztuan Txinako burtsaren jaitsierak mundu osoa kutsatu zuen. Abenduko hauteskundeetan inork ez zuen gehiengorik lortu. IBEX 35a % 7,2 jaitsi zen; bankuak % 19 eta Popular % 26. Inditex, berriz, % 34 igo zen.",
+      "news": [
+        {
+          "type": "makro",
+          "title": "Prezioak jaitsi egin dira: deflazioa",
+          "body": "Prezioak % 1 jaitsi dira 2014an, petrolioa merkatu delako. Gordailuek % 0,5 inguru ematen dute.",
+          "note": {
+            "why": "Prezioak jaisten badira, gordailuko diruak erosteko ahalmena irabazten du. Baina deflazio luzea ekonomiarentzat arriskutsua da.",
+            "after": "2015ean prezioak ez ziren aldatu (% 0).",
+            "source": "INE, KPIaren aurrerapena, 2014ko abendua"
+          }
+        },
+        {
+          "type": "nazioartekoa",
+          "title": "Greziak hauteskundeak urtarrilaren 25ean; Syrizak irabaz dezake",
+          "body": "Inkesten arabera, ezkerreko Syriza alderdiak irabaz dezake. Erreskatearen baldintzak berriro negoziatu nahi ditu.",
+          "note": {
+            "why": "Grezia eurotik aterako balitz, beldurra beste herrialdeetara zabal liteke.",
+            "after": "Syrizak irabazi zuen. Uztailean Greziak bankuak itxi zituen, baina azkenean hirugarren erreskatea onartu zuen.",
+            "source": "Greziako Parlamentua, 2014ko abenduaren 29a"
+          }
+        },
+        {
+          "type": "politika",
+          "title": "Hauteskunde-urtea: alderdi berriak indartzen",
+          "body": "Inkesten arabera, Podemos eta Ciudadanos alderdi berriek boto asko lortuko dituzte maiatzeko eta abenduko hauteskundeetan.",
+          "note": {
+            "why": "Ziurgabetasun politikoa: gobernua osatzea zaila izan daiteke.",
+            "after": "Abenduko hauteskundeetan inork ez zuen gehiengorik lortu, eta 2016ko ekainean errepikatu behar izan ziren.",
+            "source": "CIS eta garaiko inkestak, 2014ko abendua"
+          }
+        },
+        {
+          "type": "sektorea",
+          "title": "Europako Banku Zentralak bonu-erosketak iragar ditzake",
+          "body": "Inbertitzaile askok uste dute EBZk estatuen bonuak erosiko dituela, Estatu Batuetan egin zen bezala, prezioak igo daitezen.",
+          "note": {
+            "why": "Interes are baxuagoak: bankuek gutxiago irabazten dute maileguetan.",
+            "after": "Urtarrilaren 22an iragarri zuen, hilean 60.000 milioi. Bankuak % 19 jaitsi ziren 2015ean.",
+            "source": "Garaiko prentsa, 2015eko urtarrila"
+          }
+        },
+        {
+          "type": "zarata",
+          "title": "Bideo batek: «Euroa 2015ean desagertuko da»",
+          "body": "Sare sozialetan zabaldutako bideo batek dio euroa urte amaierarako desegingo dela eta pezetara itzuliko garela.",
+          "note": {
+            "why": "Iragarpen ikusgarria, daturik gabe: zarata.",
+            "after": "Euroak bizirik jarraitu zuen, Greziaren krisia gorabehera.",
+            "source": "Asmatutako berria (zarata)"
+          }
+        }
+      ]
+    },
+    {
+      "turn": 7,
+      "reveal": "Maiatzean Popularrek 2.500 milioi euroko kapital-handitzea iragarri zuen eta galera handiak aitortu zituen. Ekainaren 23an britainiarrek Europar Batasuna uztea erabaki zuten (Brexit): biharamunean IBEX 35a % 12 jaitsi zen, bere jaitsiera handiena egun bakar batean. Azaroan Trumpek AEBko hauteskundeak irabazi zituen. IBEX 35a % 2 jaitsi zen urtean; Popular % 66.",
+      "news": [
+        {
+          "type": "makro",
+          "title": "Prezioak ez dira igo 2015ean",
+          "body": "Inflazioa % 0 izan da. Gordailuek % 0,2 baino gutxiago ematen dute.",
+          "note": {
+            "why": "Gordailuak ia ez du ezer ematen: inbertitzaile askok etekin handiagoak bilatzen dituzte.",
+            "after": "2016an prezioak % 1,6 igo ziren.",
+            "source": "INE, KPIaren aurrerapena, 2015eko abendua"
+          }
+        },
+        {
+          "type": "politika",
+          "title": "Gobernurik gabe: negoziazioak hasi dira",
+          "body": "Abenduko hauteskundeen ondoren, lau alderdi handiren artean ez dago gehiengorik. Hauteskundeak errepikatu beharko dira akordiorik ez badago.",
+          "note": {
+            "why": "Ziurgabetasun politikoa, baina enpresen irabaziak ez dira hainbeste aldatzen.",
+            "after": "Ekainean hauteskundeak errepikatu ziren; Rajoy urrian izendatu zuten.",
+            "source": "Garaiko prentsa, 2016ko urtarrila"
+          }
+        },
+        {
+          "type": "nazioartekoa",
+          "title": "Petrolioa 37 dolarretan, 2004tik baxuena",
+          "body": "Petrolio-upel bat 37 dolar ingurutan dago; duela bi urte, 110. Herrialde ekoizleek ez dute ekoizpena murriztu nahi.",
+          "note": {
+            "why": "Petrolio merkea: kontsumitzaileentzat eta hegazkin-konpainientzat ona; petrolio-enpresentzat eta herrialde ekoizleentzat txarra.",
+            "after": "Urtarrilean 28 dolarrera jaitsi zen, eta gero igo egin zen.",
+            "source": "Garaiko prentsa, 2015eko abendua"
+          }
+        },
+        {
+          "type": "sektorea",
+          "title": "EBZk interesa −% 0,3ra jaitsi du bankuen gordailuetan",
+          "body": "Europako Banku Zentralak gehiago kobratzen die bankuei dirua bertan uzteagatik. Bankuek gero eta gutxiago irabazten dute maileguetan.",
+          "note": {
+            "why": "Interes negatiboek bankuen irabaziak estutzen dituzte. Higiezinen arazoak dituen banku batentzat, are gehiago.",
+            "after": "Maiatzean Popularrek kapital-handitzea iragarri zuen eta galerak aitortu zituen. Popular % 66 jaitsi zen 2016an.",
+            "source": "EBZ, 2015eko abenduaren 3a"
+          }
+        },
+        {
+          "type": "zarata",
+          "title": "Ezagun batek: «Urte bisustuak beti dira onak burtsarentzat»",
+          "body": "Irrati-saio batean esan dute otsailak 29 egun dituen urteetan burtsak beti egiten duela gora.",
+          "note": {
+            "why": "Egutegiak ez ditu enpresen irabaziak aldatzen: zarata.",
+            "after": "IBEX 35a % 2 jaitsi zen 2016an.",
+            "source": "Asmatutako berria (zarata)"
+          }
+        }
+      ]
+    },
+    {
+      "turn": 8,
+      "reveal": "Apirilean Popularrek aitortu zuen 2016ko kontuetan zuzenketak behar zirela. Bankua erosle bat edo kapital berria bilatzen hasi zen, eta bezero batzuk dirua ateratzen hasi ziren. Maiatzaren 10etik ekainaren 2ra Popularren akzioa % 51 jaitsi da. Gainerako burtsa, ordea, ondo doa: IBEX 35a % 17 igo da urtarriletik.",
+      "news": [
+        {
+          "type": "makro",
+          "title": "Inflazioa % 1,6ra igo da",
+          "body": "Petrolioa garestitu delako, prezioak % 1,6 igo dira 2016an. Gordailuek ia ezer ez dute ematen (% 0,1).",
+          "note": {
+            "why": "Gordailuan dagoen diruak erosteko ahalmena galtzen du berriro.",
+            "after": "2017an prezioak % 1,1 igo ziren.",
+            "source": "INE, KPIaren aurrerapena, 2016ko abendua"
+          }
+        },
+        {
+          "type": "nazioartekoa",
+          "title": "Trump urtarrilaren 20an hasiko da presidente gisa",
+          "body": "AEBko presidente berriak zergak jaistea eta azpiegituretan gastatzea agindu du, baina baita muga-zergak jartzea ere.",
+          "note": {
+            "why": "Zerga baxuagoak enpresentzat onak dira; muga-zergak, merkataritzarentzat txarrak.",
+            "after": "Wall Streetek % 19 egin zuen gora 2017an.",
+            "source": "Garaiko prentsa, 2017ko urtarrila"
+          }
+        },
+        {
+          "type": "sektorea",
+          "title": "Europako Auzitegia: bankuek «lurzoru-klausulak» itzuli behar dituzte",
+          "body": "Hipoteka askok interesaren gutxieneko bat zuten. Auzitegiaren arabera, bankuek bezeroei itzuli behar diete hasieratik kobratutakoa.",
+          "note": {
+            "why": "Bankuentzat kostu berria. Popular da hipoteka horiek dituzten bankuetako bat.",
+            "after": "Bankuek milaka milioi euro itzuli zituzten.",
+            "source": "Europar Batasuneko Justizia Auzitegia, 2016ko abenduaren 21a"
+          }
+        },
+        {
+          "type": "enpresa",
+          "title": "Popularrek presidentea aldatuko du: Emilio Saracho",
+          "body": "Ángel Ronek, 2004tik presidentea, kargua utziko du otsailean. Bankuaren akzioa % 66 jaitsi da 2016an, kapital-handitzea egin ondoren ere.",
+          "note": {
+            "why": "Burua aldatzea arazoen seinale izan daiteke. Prezio baxua ez da «merke» izatearen berdina.",
+            "after": "Apirilean Popularrek kontuetan akatsak aitortu zituen; ekainean bankua desagertu zen.",
+            "source": "Banco Popular, CNMVri jakinarazpena, 2016ko abendua"
+          }
+        },
+        {
+          "type": "zarata",
+          "title": "Influencer batek: «Popular erosteko unea da, inoiz ez da hain merke egon»",
+          "body": "Sare sozialetan aholkulari batek dio Popularren akzioa euro bat baino gutxiago dagoela eta «aukera historikoa» dela.",
+          "note": {
+            "why": "Prezio baxu bat ez da aukera bat, bankuaren egoera ezagutu gabe: zarata.",
+            "after": "Popularren akziodunek dena galdu zuten ekainean.",
+            "source": "Asmatutako berria (zarata)"
+          }
+        }
+      ]
+    },
+    {
+      "turn": 9,
+      "reveal": "Ekainaren 7ko goizaldean Europako ebazpen-agintaritzak Popular bideraezina zela erabaki zuen. Santanderrek euro bakarrean erosi zuen, eta Popularren akziodunek dena galdu zuten: 300.000 akziodun baino gehiago. Bezeroen gordailuak, ordea, salbu geratu ziren. Urrian Kataluniako krisi politikoak burtsa jaitsi zuen. IBEX 35a % 8 jaitsi zen ekainetik urte amaierara.",
+      "news": [
+        {
+          "type": "enpresa",
+          "title": "Popular % 18 jaitsi da ostegunean eta % 17 gaur",
+          "body": "Popularren akzioa 0,41 euroan dago. Bankuak erosle bat bilatzen du; Santander eta BBVA aipatzen dira. Egunkari batzuen arabera, bezero handiak dirua ateratzen ari dira.",
+          "note": {
+            "why": "Txanda berezia: Popular % 51 jaitsi da hiru astean. Saldu galera finkatuz, ala itxaron?",
+            "after": "Asteazkenean, ekainaren 7an, bankua ebatzi zen eta akzioek zero balio izan zuten.",
+            "source": "Garaiko prentsa, 2017ko ekainaren 1a eta 2a"
+          }
+        },
+        {
+          "type": "makro",
+          "title": "Langabezia % 18,8ra jaitsi da",
+          "body": "Lehen hiruhilekoan 4,3 milioi langabe zeuden, 2013an baino 2 milioi gutxiago. Ekonomia % 3 hazten ari da.",
+          "note": {
+            "why": "Ekonomia ondo doa. Banku baten arazoak ez dira ekonomia osoarenak.",
+            "after": "2017an langabezia % 16,5era jaitsi zen.",
+            "source": "INE, Biztanleria Aktiboaren Inkesta, 2017ko lehen hiruhilekoa"
+          }
+        },
+        {
+          "type": "sektorea",
+          "title": "Bankuen akzioak igo dira aurten",
+          "body": "Santander eta BBVA % 20 inguru igo dira urtarriletik. Inbertitzaileek uste dute interesak igotzen hasiko direla.",
+          "note": {
+            "why": "Sektore bateko enpresa guztiak ez dira berdinak: Popular jaisten ari da, beste bankuak igotzen.",
+            "after": "Popularren ebazpenak ez zituen beste bankuak kutsatu.",
+            "source": "Garaiko prentsa, 2017ko maiatza"
+          }
+        },
+        {
+          "type": "nazioartekoa",
+          "title": "Trumpek Parisko klima-akordioa utziko duela iragarri du",
+          "body": "AEBko presidenteak dio akordioak herrialdeko industriari kalte egiten diola.",
+          "note": {
+            "why": "Albiste garrantzitsua, baina ez du eragin handirik Espainiako enpresen irabazietan.",
+            "after": "AEB 2020an atera zen formalki akordiotik.",
+            "source": "Etxe Zuria, 2017ko ekainaren 1a"
+          }
+        },
+        {
+          "type": "zarata",
+          "title": "Foro batean: «Bankuak ez dira inoiz desagertzen; Estatuak beti salbatzen ditu»",
+          "body": "Interneteko foro batean inbertitzaile batek dio ez dagoela arriskurik: bankua salbatuko dute eta akzioa bikoiztuko da.",
+          "note": {
+            "why": "Ziurtasun osoa, daturik gabe: zarata. Europako arau berrien arabera, banku bat erortzen denean akziodunek hartzen dituzte galerak lehenik.",
+            "after": "Bankua «salbatu» zuten, baina akziodunek dena galdu zuten.",
+            "source": "Asmatutako berria (zarata)"
+          }
+        }
+      ]
+    },
+    {
+      "turn": 10,
+      "reveal": "Ekainean Rajoy zentsura-mozio batekin kendu zuten eta Pedro Sánchez presidente bihurtu zen. AEBk eta Txinak merkataritza-gerra hasi zuten muga-zergekin. Abuztuan Turkiako liraren krisiak BBVA kaltetu zuen. Urte amaieran burtsak mundu osoan jaitsi ziren. IBEX 35a % 15 jaitsi zen; bankuak % 34. Eraikuntza (% 11) eta elektrikoak (% 12) igo ziren.",
+      "news": [
+        {
+          "type": "makro",
+          "title": "Prezioak % 1,1 igo dira 2017an; langabezia % 16,4",
+          "body": "Ekonomia % 3 inguru hazi da hirugarren urtez. Gordailuek % 0,05 ematen dute.",
+          "note": {
+            "why": "Ekonomia ondo doa, baina gordailuak ez du ia ezer ematen.",
+            "after": "2018an prezioak % 1,2 igo ziren.",
+            "source": "INE, KPIaren aurrerapena eta BAI, 2017"
+          }
+        },
+        {
+          "type": "politika",
+          "title": "Kataluniako hauteskundeak: independentistek gehiengoa mantendu dute",
+          "body": "Abenduaren 21eko hauteskundeetan Ciudadanos izan da alderdirik bozkatuena, baina alderdi independentistek gehiengoa dute Parlamentuan.",
+          "note": {
+            "why": "Ziurgabetasun politikoa jarraitzen du.",
+            "after": "Maiatzean Quim Torra izendatu zuten presidente.",
+            "source": "Kataluniako Parlamentua, 2017ko abendua"
+          }
+        },
+        {
+          "type": "nazioartekoa",
+          "title": "AEBk sozietateen zerga % 35etik % 21era jaitsi du",
+          "body": "Trumpen zerga-erreformak enpresen irabaziak igoko ditu. Wall Street goi historikoetan dago.",
+          "note": {
+            "why": "Zerga baxuagoak irabazi handiagoak dira, baina prezioak jada igota daude.",
+            "after": "Otsailean eta abenduan jaitsiera handiak izan ziren; Wall Streetek % 6 galdu zuen 2018an.",
+            "source": "AEBetako Kongresua, 2017ko abenduaren 22a"
+          }
+        },
+        {
+          "type": "sektorea",
+          "title": "EBZk bonu-erosketak erdira murriztuko ditu",
+          "body": "Urtarriletik aurrera, hilean 30.000 milioi euro erosiko ditu, orain arte baino erdia. Bankuek uste dute interesak igotzen hasiko direla.",
+          "note": {
+            "why": "Interes altuagoak bankuentzat onak lirateke. Baina igoera hori ez da ziurra.",
+            "after": "Interesak ez ziren igo. Bankuak % 34 jaitsi ziren 2018an, Turkiako eta Latinoamerikako krisiengatik ere.",
+            "source": "EBZ, 2017ko urriaren 26a"
+          }
+        },
+        {
+          "type": "zarata",
+          "title": "Guru batek: «Bitcoin 100.000 dolarrera iritsiko da 2018an»",
+          "body": "Diru birtual baten prezioa hamar aldiz baino gehiago igo da 2017an. Interneteko guru batek dio urtebetean berriro bikoiztuko dela.",
+          "note": {
+            "why": "Iragarpen ikusgarria, daturik gabe: zarata.",
+            "after": "Bitcoin % 70 inguru jaitsi zen 2018an.",
+            "source": "Asmatutako berria (zarata)"
+          }
+        }
+      ]
+    },
+    {
+      "turn": 11,
+      "reveal": "Erreserba Federalak eta Europako Banku Zentralak interesak berriro jaitsi zituzten. Espainian bi hauteskunde orokor izan ziren, apirilean eta azaroan. IBEX 35a % 12 igo zen 2019an; Inditex % 41. Hamarkada osoan IBEX 35a 11.940 puntutik 9.549ra jaitsi zen (−% 20), baina dibidenduak kontuan hartuta % 22 irabazi zen. Popularren akziodunek dena galdu zuten.",
+      "news": [
+        {
+          "type": "makro",
+          "title": "Prezioak % 1,2 igo dira 2018an",
+          "body": "Ekonomia % 2,5 inguru hazi da. Gordailuek ez dute ia ezer ematen (% 0,04).",
+          "note": {
+            "why": "Gordailuko diruak erosteko ahalmena galtzen du urtero.",
+            "after": "2019an prezioak % 0,8 igo ziren.",
+            "source": "INE, KPIaren aurrerapena, 2018ko abendua"
+          }
+        },
+        {
+          "type": "nazioartekoa",
+          "title": "AEB-Txina: 90 eguneko su-etena merkataritza-gerran",
+          "body": "Bi herrialdeek muga-zerga berririk ez jartzea adostu dute martxora arte, negoziatzeko.",
+          "note": {
+            "why": "Su-eten bat ez da bakea: ziurgabetasunak jarraitzen du.",
+            "after": "Negoziazioak luzatu egin ziren eta urtean zehar muga-zerga berriak jarri ziren.",
+            "source": "Etxe Zuria, 2018ko abenduaren 1a"
+          }
+        },
+        {
+          "type": "sektorea",
+          "title": "Erreserba Federalak interesak igo ditu laugarren aldiz aurten",
+          "body": "AEBko banku zentralak interesak % 2,25-% 2,5era igo ditu. Burtsak jaitsi egin dira abenduan.",
+          "note": {
+            "why": "Interes altuagoak akzioentzat txarrak izan ohi dira.",
+            "after": "2019an Erreserba Federalak hiru aldiz jaitsi zituen interesak, eta burtsak igo ziren.",
+            "source": "Erreserba Federala, 2018ko abenduaren 19a"
+          }
+        },
+        {
+          "type": "enpresa",
+          "title": "Inditexen akzioak % 23 jaitsi dira 2018an",
+          "body": "Inbertitzaileak kezkatuta daude Interneteko saltzaileen lehiarekin. Inditexek dio online salmentak asko hazten ari direla.",
+          "note": {
+            "why": "Enpresa ona izateak ez du esan nahi akzioa beti igoko denik.",
+            "after": "Inditex % 41 igo zen 2019an.",
+            "source": "Garaiko prentsa, 2018ko abendua"
+          }
+        },
+        {
+          "type": "zarata",
+          "title": "Ezagun batek: «2019an atzeraldi handia izango da; saldu dena»",
+          "body": "Telebistako saio batean inbertitzaile ezagun batek dio krisi handi bat datorrela eta akzio guztiak saldu behar direla.",
+          "note": {
+            "why": "Iragarpen ikusgarria, daturik gabe: zarata.",
+            "after": "IBEX 35a % 12 igo zen 2019an, eta Wall Street % 29.",
+            "source": "Asmatutako berria (zarata)"
+          }
+        }
+      ]
+    }
+  ],
   "2020": [
     {
       "turn": 0,

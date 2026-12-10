@@ -260,3 +260,37 @@ test('dibertsifikazioa: zorro banatua eta aktibo bakarreko muturrak', () => {
   assert.equal(dv.best.asset, 'telefonica');
   assert.ok(dv.spread.drawdown.value > dv.best.drawdown.value - 0.5);
 });
+
+test('2010-2019: Popular zerora iristen da, burtsatik kanpo geratzen da eta kalkuluek ez dute NaN ematen', () => {
+  const sc = cat.scenarios.find((s) => s.id === '2010');
+  const d = E.buildData(sc, series, macro);
+  const last = d.dates.length - 1;
+  assert.equal(d.dates.length, 13);
+  // IBEX 35: 11.940 (2009-12-30) -> 9.549,2 (2019-12-31); 2012ko uztailaren 24a: 5.956,3.
+  assert.ok(Math.abs(d.price.indizea[last] / d.price.indizea[0] - 9549.2 / 11940) < 1e-5);
+  assert.ok(Math.abs(d.price.indizea[3] / d.price.indizea[0] - 5956.3 / 11940) < 1e-5);
+  const k = d.dates.indexOf('2018-01-02');
+  assert.equal(d.price.popular[k], 0);
+  // Dena Popularren 2017ko ekainean: dena galtzen da.
+  let s = E.newGame(sc, d, { reinvest: false });
+  while (!s.finished) {
+    const o = s.turn === 9 ? [{ asset: 'popular', side: 'buy', pct: 100 }] : [];
+    s = E.applyDecisions(s, sc, d, o, 'x');
+    s = E.closeTurn(s, sc, d);
+  }
+  assert.equal(s.units.popular, 0);
+  assert.ok(s.history[k].total < 1000, `${s.history[k].total}`);
+  // Prezioa 0 denean ezin da erosi.
+  const g = { ...s, turn: k, finished: false };
+  const pv = E.previewOrders(g, sc, d, [{ asset: 'popular', side: 'buy', pct: 50 }]);
+  assert.equal(pv.lines[0].error, 'tooSmall');
+  // Ez dago NaN txostenean, deskonposizioan eta dibertsifikazioan.
+  const finite = (x) => JSON.stringify(x, (key, v) => { assert.ok(typeof v !== 'number' || Number.isFinite(v), `${key}=${v}`); return v; });
+  const sim = E.simulate(sc, d, sc.assets.map((a) => ({ asset: a, side: 'buy', pct: 14 })));
+  finite(E.report(sim, sc, d));
+  finite(E.diversification(sim, sc, d));
+  for (let i = 0; i < last; i++) finite(E.periodBreakdown(sim, sc, d, i));
+  const dv = E.diversification(sim, sc, d);
+  assert.equal(dv.worst.asset, 'popular');
+  assert.equal(dv.worst.final, 0);
+});

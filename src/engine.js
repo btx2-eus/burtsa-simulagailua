@@ -203,6 +203,7 @@
     const divBy = {};
     for (const a of Object.keys(s.units)) {
       const p0 = data.price[a][i], p1 = data.price[a][j];
+      if (!(p0 > 0) || !(s.units[a] > 0)) { divBy[a] = 0; continue; }
       const perUnit = p0 * (data.tr[a][j] / data.tr[a][i]) - p1;
       const d = Math.round(s.units[a] * perUnit);
       divBy[a] = d;
@@ -264,7 +265,9 @@
       const d = state.decisions.find((x) => x.turn === i);
       if (d && d.after.total > 0) w = (d.after.total - d.after.cash) / d.after.total;
       wSum += w;
-      const gEq = sc.assets.reduce((x, a) => x + data.tr[a][i + 1] / data.tr[a][i], 0) / sc.assets.length;
+      // Burtsatik kanpo dauden aktiboak (prezioa 0) ez dira sartzen.
+      const live = sc.assets.filter((a) => data.tr[a][i] > 0);
+      const gEq = live.reduce((x, a) => x + data.tr[a][i + 1] / data.tr[a][i], 0) / live.length;
       const gCash = 1 + data.rate[i] / 100 * yearFrac(data.dates[i], data.dates[i + 1]);
       V.push(V[i] * (w * gEq + (1 - w) * gCash));
     }
@@ -299,7 +302,7 @@
     const bm = benchmarks(sc, data);
     const th = sc.thresholds || { drop: 15, rise: 20, concentration: 60 };
 
-    const pctChange = (a, i) => (i > 0 ? data.price[a][i] / data.price[a][i - 1] - 1 : null);
+    const pctChange = (a, i) => (i > 0 && data.price[a][i - 1] > 0 ? data.price[a][i] / data.price[a][i - 1] - 1 : null);
     const sellsAfterDrop = state.ops.filter((o) => o.side === 'sell' && o.turn > 0 && pctChange(o.asset, o.turn) <= -th.drop / 100)
       .map((o) => ({ turn: o.turn, date: o.date, asset: o.asset, change: pctChange(o.asset, o.turn) }));
     const buysAfterRise = state.ops.filter((o) => o.side === 'buy' && o.turn > 0 && pctChange(o.asset, o.turn) >= th.rise / 100)

@@ -2,7 +2,7 @@
   "title": "Irakaslearen gida",
   "lead": "Simulagailua gelan erabiltzeko proposamen bat: hiru saio, une bakoitzean zer egin eta nola ebaluatu. Egokitu zure taldera eta denborara.",
   "before": [
-    "Aukeratu eszenatokia. 1990-1999: 12 txanda, pezetak; pribatizazioak, debaluazioak eta euroa. 2020-2025: 10 txanda, euroak; pandemia, inflazioa eta interesen itzulera. Lehenengoak denbora gehiago eskatzen du; bigarrena ikasleentzat hurbilagoa da.",
+    "Aukeratu eszenatokia. 1990-1999: 12 txanda, pezetak; pribatizazioak, debaluazioak eta euroa. 2010-2019: 12 txanda, euroak; zorraren krisia, bankuen erreskatea eta Banco Popularren desagerpena (dibertsifikazioaren ikasgaia). 2020-2025: 10 txanda; pandemia, inflazioa eta interesen itzulera, ikasleentzat hurbilena.",
     "Jokatu partida oso bat zuk zeuk «Bakarka, librea» moduan (20 minutu inguru), ikasleek zer ikusiko duten jakiteko.",
     "Irakurri irakaslearen paneleko «Berriak eta irakaslearentzako oharrak»: berri bakoitzaren garrantzia eta gero gertatu zena azaltzen dute. Ikasleek ez dituzte ikusten.",
     "Lehen partidarako, utzi aktibatuta «Hasierako eszena», «Lehen txanda gidatua» eta «Arrazoia derrigorrezkoa». «Kontu atzera» hobe bigarren partida baterako.",
@@ -67,6 +67,32 @@
       {
         "turn": 11,
         "text": "Euroa iritsi da. Galdetu: zenbakiak aldatzen dira, baina zure aberastasuna ere aldatzen da?"
+      }
+    ],
+    "2010": [
+      {
+        "turn": 0,
+        "text": "Gordailuak % 2,4 ematen du eta inflazioa % 1 ingurukoa da. Greziaren zorraren berria barneko orrialdeetan dago. Galdetu: estatu baten zorrak nola eragin diezaieke beste herrialdeetako bankuei?"
+      },
+      {
+        "turn": 3,
+        "text": "Txanda berezia: arrisku-prima 600 puntutik gora eta IBEX 35a 2003ko mailan. Ebazpenaren ondoren: bi egun geroago Draghiren hitzek burtsa igo zuten (% 37 urte amaierara arte). Galdetu: zer egin zenuten? Nola alda dezakete hitz batzuek merkatua?"
+      },
+      {
+        "turn": 5,
+        "text": "Ebazpenaren ondoren, begiratu irabaziaren banaketa: elektrikoen prezioa ia ez da aldatu, baina Endesaren dibidendu bereziak asko eman du. Galdetu: zergatik da garrantzitsua dibidenduak kontuan hartzea?"
+      },
+      {
+        "turn": 7,
+        "text": "Interes negatiboak, eta Popular jaisten ari da. Galdetu: akzio baten prezioa asko jaitsi denean, merke dago ala arrazoi bat dago?"
+      },
+      {
+        "turn": 9,
+        "text": "Txanda berezia: Popular % 51 jaitsi da hiru astean. Ebazpenaren ondoren: akziodunek dena galdu zuten, baina gordailuak salbu geratu ziren. Galdetu: zenbat zenuten Popularren? Nola babesten zaitu dibertsifikazioak?"
+      },
+      {
+        "turn": 11,
+        "text": "Hamarkadaren amaiera: IBEX 35a % 20 jaitsi da puntutan, baina dibidenduekin % 22 igo. Galdetu: zer egin zuen «erosi eta mantendu»k? Eta gordailuak, inflazioaren aurka?"
       }
     ],
     "2020": [
@@ -235,6 +261,129 @@
         "refl": [
           3,
           "Bi erabakiak orduko informazioarekin epaitzen ditu, zortea eta erabakia bereizten ditu, eta zer aldatuko lukeen esaten du."
+        ]
+      }
+    },
+    "2010": {
+      "alias": "Mikel (adibidea)",
+      "scene": [
+        1,
+        2,
+        0,
+        1,
+        2
+      ],
+      "prediction": {
+        "index": "up",
+        "real": "up"
+      },
+      "explanation": "Nire zorroa % 10 jaitsi da: indizea % 17 jaitsi da eta bankuak are gehiago. Prezioak % 3 igo direnez, benetan % 13 inguru gutxiago eros dezaket. Gordailuak ere ez zuen inflazioa gainditu.",
+      "turns": [
+        {
+          "orders": [
+            [
+              "indizea",
+              "buy",
+              40
+            ],
+            [
+              "bankuak",
+              "buy",
+              20
+            ]
+          ],
+          "reason": "Gordailuak % 2 inguru ematen du eta inflazioa % 1; burtsa 2007ko goitik urrun dago. Indizea erosten dut, eta bankuak gutxiago, krisiagatik. Arriskua: Greziaren zorra zabaltzea."
+        },
+        {
+          "orders": [],
+          "reason": "Ez dut ezer aldatuko."
+        },
+        {
+          "orders": [
+            [
+              "popular",
+              "buy",
+              40
+            ]
+          ],
+          "reason": "Popular % 30 jaitsi da bi urtean. Merke dago, eta igo egingo da."
+        },
+        {
+          "orders": [],
+          "reason": "Dena jaitsi da, baina ez dut salduko. Itxarongo dut."
+        },
+        {
+          "orders": [],
+          "reason": "Mantendu."
+        },
+        {
+          "orders": [],
+          "reason": "Burtsa igotzen ari da. Mantendu."
+        },
+        {
+          "orders": [],
+          "reason": "Mantendu."
+        },
+        {
+          "orders": [],
+          "reason": "Petrolioa merke dago, eta hori ona da ekonomiarentzat. Mantendu."
+        },
+        {
+          "orders": [
+            [
+              "indizea",
+              "sell",
+              50
+            ],
+            [
+              "popular",
+              "buy",
+              100
+            ]
+          ],
+          "reason": "Popular inoiz ez da hain merke egon. Indizearen erdia salduko dut eta Popular erosiko, bikoiztu egingo da."
+        },
+        {
+          "orders": [],
+          "reason": "Bankuak ez dira desagertzen; Estatuak salbatuko du. Ez dut salduko."
+        },
+        {
+          "orders": [],
+          "reason": "Popular galdu dut. Ez dut ezer egingo."
+        },
+        {
+          "orders": [],
+          "reason": "Mantendu."
+        }
+      ],
+      "reflection": [
+        {
+          "turn": 8,
+          "verdict": "change",
+          "why": "Orduko informazioarekin ere, Popularrek arazo handiak zituen: galerak, presidente-aldaketa eta «lurzoru-klausulak». Prezio baxua ez zen aukera bat. Diru gehiegi jarri nuen akzio bakar batean: orain gehienez % 10 jarriko nuke, eta indizea mantenduko nuke."
+        },
+        {
+          "turn": 9,
+          "verdict": "change",
+          "why": "Akzioa % 51 jaitsi zen hiru astean eta bezeroak dirua ateratzen ari ziren: zerbait larria zegoen. Ez nekien zero izango zenik, baina «Estatuak salbatuko du» ez zen datu bat. Salduko nuke, galera handia izan arren."
+        }
+      ],
+      "grading": {
+        "data": [
+          2,
+          "Lehen txandan datuak eta arriskua aipatzen ditu (interesak, inflazioa, Greziaren zorra). Gero, arrazoi gehienak hutsak dira («mantendu») edo okerrak («merke dago», «inoiz ez da hain merke egon»)."
+        ],
+        "infl": [
+          3,
+          "Lehen txandako azalpenak zenbakiekin bereizten ditu balio nominala eta erosteko ahalmena, eta gordailua ere alderatzen du."
+        ],
+        "risk": [
+          1,
+          "2017an diru guztia akzio bakar batean jarri zuen, arrazoi ahul batekin, eta ekainean ez zuen arriskua aztertu. Emaitza: zorroaren % 70 inguru galdu zuen."
+        ],
+        "refl": [
+          3,
+          "Bi erabakiak orduko informazioarekin epaitzen ditu, ez zekiena aitortzen du eta zer aldatuko lukeen zehazten du (gehienez % 10). Emaitza txarra eta hausnarketa bikaina: errubrikak ez du emaitza saritzen."
         ]
       }
     },

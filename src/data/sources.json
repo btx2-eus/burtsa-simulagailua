@@ -100,5 +100,23 @@
     "label": "Fernández eta Apellániz: ITBM eta S&P 1940-2020",
     "status": "aurreikusia",
     "planned": "1991 arteko eszenatokietarako"
+  },
+  {
+    "id": "YAHOO-2010",
+    "label": "Yahoo Finance, eguneko itxierak 2009-2019: IBEX 35 (^IBEX) eta Santander, BBVA, Sabadell, ACS, FCC, Ferrovial, Iberdrola, Endesa, Gas Natural (Naturgy), Inditex eta Telefónica. Dibidenduak barne dituen seriea «adjclose» zutabetik (scrip dibidendu batzuk ez daude barne). Saskiak pisu berdinekoak dira, txanda bakoitzean orekatuak. Datu gordinak: tools/raw/yahoo-2010.csv",
+    "status": "egiaztatua",
+    "planned": "BME: kotizazio ofizialak"
+  },
+  {
+    "id": "INVESTING-POP",
+    "label": "Banco Popular Español (POP), Investing.com-eko serie historikoa: hileko itxierak, kapital-handitzeekin (2012, 2016) eta contrasplitarekin (2013) doituak; hilabete barruko datetan eguneko itxiera eskala berera eramanda. Dibidenduak ez daude barne. 2017-06-07: ebazpena, akzioek 0 balio dute. Datu gordinak: tools/raw/popular-2010.csv",
+    "status": "hurbilekoa",
+    "planned": "BME edo CNMV: kotizazio ofizialak eta doikuntza-faktoreak"
+  },
+  {
+    "id": "IBEX-DIV-HURB",
+    "label": "IBEX 35aren dibidenduak 2010-2012: urteko etekin hurbildua (2010ean % 5,5, IESEren azterketaren arabera IBEX 35 dibidenduekin −% 12,9 izan zelako; 2011-2012an % 5). 2013tik aurrera, ETFaren datuak (YAHOO-ETF)",
+    "status": "hurbilekoa",
+    "planned": "BME: IBEX 35 con dividendos, urteko itxierak"
   }
 ]
