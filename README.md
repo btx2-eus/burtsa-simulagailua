@@ -75,7 +75,7 @@ jokoan eros daiteke.
 ```bash
 node tools/build.mjs                # datuak balidatu eta dist/index.html sortu
 node --test tests/engine.test.mjs   # motorraren probak (erregresioa: tests/golden.json)
-node tools/proba-nabigatzailea.mjs  # Chrome leihorik gabe: garai bakoitzeko partida osoa, esportazioa, panela eta kronometroa (~20 s; CHROME=bidea aukeran)
+node tools/proba-nabigatzailea.mjs  # Chrome leihorik gabe: irisgarritasuna (docs/irisgarritasuna.md), teklatuz jokatutako partida, garai bakoitzeko partida osoa, esportazioa, panela eta kronometroa (~50 s; --azkar: irisgarritasunik gabe; --xehe: arazo guztiak; CHROME=bidea aukeran)
 node tools/datuak-1980.mjs          # 1980-1989ko errenkadak (tools/raw/urrea-1980.csv irakurtzen du)
 node tools/datuak-1990.mjs          # series.csv eta macro.csv: 1990-1999ko errenkadak
 node tools/datuak-2010.mjs          # 2010-2019ko errenkadak (tools/raw/*.csv irakurtzen ditu)

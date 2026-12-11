@@ -604,9 +604,9 @@
     const date = data.dates[state.turn];
     const orders = currentOrders();
     const pv = E.previewOrders(state, sc, data, orders);
-    if (!orders.length) return `<h3>${esc(t('turn.sum.title'))}</h3><p>${esc(t('turn.sum.none'))}</p>`;
+    if (!orders.length) return `<h3 id="sum-h">${esc(t('turn.sum.title'))}</h3><p>${esc(t('turn.sum.none'))}</p>`;
     const items = pv.lines.map((l) => `<li>${esc(t(l.side === 'buy' ? 'turn.sum.buy' : 'turn.sum.sell', { asset: assetName(l.asset), pct: pctU(l.pct / 100), amount: money(l.amount, date), commission: money(l.commission, date) }))}${l.error ? ` <strong class="down">— ${esc(t('err.' + l.error))}</strong>` : ''}</li>`).join('');
-    return `<h3>${esc(t('turn.sum.title'))}</h3><ul>${items}</ul>${pv.error === 'buyOver' ? `<p class="down"><strong>${esc(t('err.buyOver'))}</strong></p>` : `<p>${esc(t('turn.cashAfter', { amount: money(Math.max(0, pv.cash), date) }))}</p>`}`;
+    return `<h3 id="sum-h">${esc(t('turn.sum.title'))}</h3><ul>${items}</ul>${pv.error === 'buyOver' ? `<p class="down"><strong>${esc(t('err.buyOver'))}</strong></p>` : `<p>${esc(t('turn.cashAfter', { amount: money(Math.max(0, pv.cash), date) }))}</p>`}`;
   }
 
   function renderTurn() {
@@ -666,6 +666,7 @@
     const [main, ...rest] = tn.news;
 
     return shell(`<div class="turn ${eraCls(sc)}">
+      <h1 class="sr">${esc(t('turn.counter', { n: String(i + 1), total: String(data.dates.length - 1) }))} · ${esc(fdate(date))}</h1>
       <section class="newsdesk" aria-labelledby="news-h">
         <div class="paper">
           <div class="mast"><span class="mast-name">${esc(m.name)}</span><span class="mast-date">${esc(fdate(date))}</span></div>
@@ -897,7 +898,7 @@
         <p class="step"><span>3</span>${esc(t('guide.s3'))}</p>
         <ul class="pred-res">${predRow('index', assetName(sc.assets[0]))}${predRow('real')}</ul>
         <p class="note">${esc(t('res.note'))}</p>
-        <h3>${esc(t('calc.title'))}</h3>
+        <h2 class="sub">${esc(t('calc.title'))}</h2>
         <ol class="calc">
           <li>${esc(t('calc.nominal', { start: money(cp.start, data.dates[0]), end: money(cp.end, data.dates[j]), change: pct(cp.nominalChange) }))}</li>
           <li>${esc(t('calc.prices', { change: pct(cp.priceChange), needed: money(cp.needed, data.dates[j]) }))}</li>
@@ -1234,7 +1235,7 @@
     const box = document.getElementById('export-box');
     if (box) {
       box.innerHTML = `<details ${ok ? '' : 'open'}><summary>${esc(t('export.fallback', { name }))}</summary>
-        <textarea readonly rows="6" id="export-text"></textarea>
+        <textarea readonly rows="6" id="export-text" aria-label="${esc(t('export.text.label'))}"></textarea>
         <button class="btn" data-act="copy-export">${esc(t('export.copy'))}</button> <span id="copy-msg" aria-live="polite"></span></details>`;
       document.getElementById('export-text').value = text;
     }
@@ -1322,6 +1323,7 @@
       <p class="lead">${esc(t('gloss.lead'))}</p>
       ${G && !G.state.finished ? `<p class="row"><button class="btn dark" data-act="sim">${esc(t('gloss.back.game'))}</button></p>` : ''}
       ${glossTools('gp')}
+      <h2 class="sr">${esc(t('gloss.list'))}</h2>
       <ul class="gcards" id="gp-list">${glossCards('gp')}</ul>
     </section>`);
   }
@@ -1723,7 +1725,7 @@
             ${rows.length ? `<button class="btn ghost" data-act="clear-class">${esc(t('teach.clear'))}</button>` : ''}
             <span id="t-msg" aria-live="polite"></span>
           </div>
-          <details class="paste"><summary>${esc(t('teach.paste'))}</summary><textarea id="t-paste" rows="4"></textarea><button class="btn" data-act="paste-import">${esc(t('teach.paste.go'))}</button></details>
+          <details class="paste"><summary>${esc(t('teach.paste'))}</summary><textarea id="t-paste" rows="4" aria-label="${esc(t('teach.paste'))}"></textarea><button class="btn" data-act="paste-import">${esc(t('teach.paste.go'))}</button></details>
           ${rows.length ? `<div class="scroll"><table class="res"><thead><tr><th>${esc(t('teach.col.alias'))}</th><th class="num">${esc(t('teach.col.real'))}</th><th class="num">${esc(t('teach.col.nom'))}</th><th class="num">${esc(t('teach.col.dd'))}</th><th class="num">${esc(t('teach.col.ops'))}</th><th class="num">${esc(t('teach.col.conc'))}</th><th class="num">${esc(t('teach.col.reasons'))}</th><th class="num">${esc(t('teach.col.refl'))}</th></tr></thead><tbody>${table}</tbody></table></div>` : ''}
           <h2>${esc(t('teach.eval'))}</h2>
           <ul class="beh">${T['teach.eval.items'].split('|').map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
