@@ -165,6 +165,130 @@
     "Txostena inprimatu edo PDF formatuan gorde daiteke, ikaslearen portfolioan sartzeko."
   ],
   "examples": {
+    "1980": {
+      "alias": "Garazi (adibidea)",
+      "scene": [
+        1,
+        2,
+        1,
+        0,
+        1
+      ],
+      "prediction": {
+        "index": "up",
+        "real": "up"
+      },
+      "explanation": "Nire zorroa % 21 igo da: 210.000 pezeta irabazi ditut, beraz % 21 aberatsago naiz. Urrea % 41 igo da; asmatu nuen. Inflazioak ez dit eragiten, nire dirua ez baita gutxitu.",
+      "turns": [
+        {
+          "orders": [
+            [
+              "urrea",
+              "buy",
+              40
+            ],
+            [
+              "indizea",
+              "buy",
+              20
+            ]
+          ],
+          "reason": "Urrea inoiz baino garestiago dago eta Sobietar Batasunak Afganistan inbaditu du: gerrarekin urreak igotzen jarraituko du. Indizea ere pixka bat. Gainerakoa gordailuan, % 12 ematen baitu eta segurua da."
+        },
+        {
+          "orders": [],
+          "reason": "Urrea asko igo da. Mantendu."
+        },
+        {
+          "orders": [],
+          "reason": "Mantendu."
+        },
+        {
+          "orders": [
+            [
+              "indizea",
+              "buy",
+              50
+            ]
+          ],
+          "reason": "Burtsa % 18 jaitsi da 1982an: orain merke dago. Indize gehiago erosiko dut."
+        },
+        {
+          "orders": [],
+          "reason": "Mantendu."
+        },
+        {
+          "orders": [],
+          "reason": "Burtsa igotzen ari da. Mantendu."
+        },
+        {
+          "orders": [
+            [
+              "indizea",
+              "buy",
+              80
+            ]
+          ],
+          "reason": "Europako Erkidegoan sartu gara eta burtsak % 35 egin du gora 1985ean. Denek erosten dute; nik ere bai."
+        },
+        {
+          "orders": [],
+          "reason": "Burtsa % 80 igo da lau hilabetean! Mantendu."
+        },
+        {
+          "orders": [],
+          "reason": "% 108 igo da urtebetean. Igotzen jarraituko du."
+        },
+        {
+          "orders": [],
+          "reason": "Ez dut salduko, berriro igoko da."
+        },
+        {
+          "orders": [],
+          "reason": "Mantendu."
+        },
+        {
+          "orders": [
+            [
+              "urrea",
+              "sell",
+              100
+            ]
+          ],
+          "reason": "Urreak ez du ezer ematen eta jaisten ari da. Saldu, eta dirua gordailura."
+        }
+      ],
+      "reflection": [
+        {
+          "turn": 6,
+          "verdict": "keep",
+          "why": "Burtsak % 80 egin zuen gora lau hilabetean, beraz ondo egin nuen. Berdin egingo nuke."
+        },
+        {
+          "turn": 9,
+          "verdict": "keep",
+          "why": "Ez nuen saldu, eta 1989rako burtsa berreskuratu zen. Asmatu nuen."
+        }
+      ],
+      "grading": {
+        "data": [
+          2,
+          "Lehen txandan albiste bat (Afganistan) eta gordailuaren interesa aipatzen ditu, baina ez du arriskurik izendatzen. Gero, arrazoi gehienak hutsak dira («mantendu») edo joera luzatzen dute («igotzen ari da», «denek erosten dute»)."
+        ],
+        "infl": [
+          1,
+          "Zorroa % 21 igo zela eta «% 21 aberatsago» zela idatzi zuen, baina prezioak % 15 igo ziren urte horretan: erosteko ahalmenean % 5 inguru bakarrik irabazi zuen. Ez ditu balio nominala eta erreala bereizten."
+        ],
+        "risk": [
+          2,
+          "Dirua urrearen, indizearen eta gordailuaren artean banatu zuen, eta 1987ko krakan ez zuen izuz saldu. Baina 1986an, burtsak % 35 igo ondoren, eskudiruaren % 80 indizean jarri zuen «denek erosten dutelako», eta ez du inoiz jaitsiera posible bat aipatzen."
+        ],
+        "refl": [
+          1,
+          "Bi erabakiak emaitzaren arabera epaitzen ditu («igo zen, beraz ondo egin nuen»). Ez du aipatzen zer zekien une hartan, ezta 1987ko urrian burtsak gehiago jaits zezakeela ere. Emaitza ona eta hausnarketa ahula: errubrikak ez du emaitza saritzen."
+        ]
+      }
+    },
     "1990": {
       "alias": "Itsaso (adibidea)",
       "scene": [

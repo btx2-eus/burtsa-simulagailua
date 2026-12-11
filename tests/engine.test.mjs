@@ -445,3 +445,26 @@ test('panela: mediana bikoitia eta zenbaki ez direnak', () => {
   assert.equal(E.median([4, 1, 3, 2]), 2.5);
   assert.equal(E.median([1, NaN, 3, null, undefined]), 2);
 });
+
+test('adibide-partidak: agindu guztiak baliozkoak, hausnarketak eta errubrika osorik', () => {
+  const guide = JSON.parse(read('guide.json'));
+  const known = E.parseCSV(read('known.csv'));
+  assert.ok(Object.keys(guide.examples).length >= 4);
+  for (const [sid, ex] of Object.entries(guide.examples)) {
+    const sc = cat.scenarios.find((s) => s.id === sid);
+    const d = E.buildData(sc, series, macro, known);
+    let s = E.newGame(sc, d, { alias: ex.alias });
+    for (const [k, tu] of ex.turns.entries()) {
+      const orders = tu.orders.map(([asset, side, pct]) => ({ asset, side, pct }));
+      const pv = E.previewOrders(s, sc, d, orders);
+      assert.ok(!pv.error && !pv.lines.some((l) => l.error), `${sid}: ${k}. txandako agindu batek ez du balio`);
+      assert.ok(tu.reason.trim(), `${sid}: ${k}. txandak arrazoirik ez`);
+      s = E.closeTurn(E.applyDecisions(s, sc, d, orders, tu.reason), sc, d);
+    }
+    assert.ok(s.finished, `${sid}: partida ez da amaitu`);
+    assert.equal(ex.scene.length, 5);
+    assert.equal(ex.reflection.length, 2);
+    for (const r of ex.reflection) assert.ok(r.turn < ex.turns.length && ['keep', 'change'].includes(r.verdict) && r.why.trim(), `${sid}: hausnarketa`);
+    for (const c of ['data', 'infl', 'risk', 'refl']) assert.ok([1, 2, 3].includes(ex.grading[c][0]) && ex.grading[c][1].trim(), `${sid}: ${c} irizpidea`);
+  }
+});
