@@ -224,7 +224,7 @@ function merge(file, text) {
   const keep = old.filter((l) => {
     const c = l.split(',');
     const date = /^\d{4}-\d\d-\d\d$/.test(c[0]) ? c[0] : c[1];
-    return date < '1989-06-01' || date > '2000-12-31';
+    return date < '1990-01-01' || date > '2000-12-31';
   });
   writeFileSync(path, [head, ...mineRows, ...keep].join('\n') + '\n');
 }

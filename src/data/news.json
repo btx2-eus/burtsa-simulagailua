@@ -1,4 +1,558 @@
 {
+  "1980": [
+    {
+      "turn": 0,
+      "reveal": "1980an burtsak behera egin zuen berriro, eta apirilean jo zuen hondoa: 1973ko goiko mailatik % 73 behera. Inflazioa % 15 izan zen. Urrea urtarrilean iritsi zen bere baliorik altuenera (ontzako 850 dolar), eta gero jaitsi egin zen; hala ere, urtea pezetatan % 40 gorago amaitu zuen.",
+      "news": [
+        {
+          "type": "makro",
+          "title": "Prezioak % 15,6 igo dira 1979an",
+          "body": "Petrolioaren garestitzeak prezio guztiak igotzen ditu. Bankuetako gordailuek % 12 inguru ematen dute: diru-kopurua hazten da, baina prezioak gehiago igotzen dira.",
+          "note": {
+            "why": "Inflazioa gordailuaren interesa baino handiagoa bada, gordailuko diruak erosteko ahalmena galtzen du, nahiz eta kopurua hazi.",
+            "after": "1980an inflazioa % 15,2 izan zen; gordailuak ez zion irabazi.",
+            "source": "INE, KPI 1979 (abendutik abendura)"
+          }
+        },
+        {
+          "type": "nazioartekoa",
+          "title": "Sobietar Batasunak Afganistan inbaditu du; urrea inoiz baino garestiago",
+          "body": "Abenduaren amaieran Sobietar armada Afganistanen sartu da. Irango iraultzaren eta Teheranen bahitutako diplomatikoen krisiaren ondoren, inbertitzaileak urrera doaz babes bila. Urrearen ontzak 500 dolar gainditu ditu: urtebetean bikoiztu baino gehiago egin du.",
+          "note": {
+            "why": "Beldurra dagoenean, askok urrea erosten dute «babesleku» gisa. Baina asko igo den aktibo bat garestia izan daiteke.",
+            "after": "Urrea urtarrilaren 21ean iritsi zen goira (850 dolar) eta gero erori egin zen; 1980ko abenduan 590 dolar ingurutan zegoen.",
+            "source": "LBMA; Munduko Bankua (urrearen prezioak)"
+          }
+        },
+        {
+          "type": "sektorea",
+          "title": "Banku txiki batzuk arazotan: Espainiako Bankuak esku hartu du",
+          "body": "1978az geroztik hainbat banku txiki porrot egiteko zorian egon dira, eta Espainiako Bankuak esku hartu behar izan du. Aurrezleen gordailuak Gordailuak Bermatzeko Funtsak babesten ditu. Bankuak burtsako enpresa handienetakoak dira.",
+          "note": {
+            "why": "Bankuen arazoek burtsa osoa kutsatzen dute, bankuek indizean pisu handia dutelako. Gordailuak, berriz, bermatuta daude, muga batera arte.",
+            "after": "Krisi bankarioak 1985era arte iraun zuen, eta 50 banku ingururi eragin zien.",
+            "source": "Espainiako Bankua; garaiko prentsa"
+          }
+        },
+        {
+          "type": "zarata",
+          "title": "Astrologo batek dio 1980an burtsak bikoiztu egingo duela",
+          "body": "Irrati-saio batean, astrologo ezagun batek ziurtatu du planeten lerrokadurak «urte bikaina» iragartzen duela akzioentzat.",
+          "note": {
+            "why": "Oinarririk gabeko iragarpena: informazio-zarata.",
+            "after": "Burtsa jaitsi egin zen 1980an.",
+            "source": "Asmatutako berria (zarata)"
+          }
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "reveal": "Urtarrilaren 29an Adolfo Suárezek dimisioa eman zuen, eta otsailaren 23an estatu-kolpe saiakera bat izan zen Kongresuan; huts egin zuen. Ondoren burtsak gora egin zuen: ekainean % 13,6 igo zen hilabete bakarrean, eta urtea % 30 inguru gorago amaitu zuen. Urrea pezetatan % 6 inguru jaitsi zen.",
+      "news": [
+        {
+          "type": "nazioartekoa",
+          "title": "Interesak % 20tik gora Estatu Batuetan",
+          "body": "Erreserba Federalak interesak igo ditu inflazioa geldiarazteko, eta bankuen tasa nagusia % 20tik gorakoa da. Dolarra garestitzen ari da; petrolioa dolarretan ordaintzen da.",
+          "note": {
+            "why": "Dolar garestiak petrolioa garestitzen du Espainiarentzat. Urrea ere dolarretan ordaintzen denez, pezetatan garestitu daiteke dolarra igotzen bada.",
+            "after": "Dolarra 1985era arte garestitu zen: pezetatan bikoiztu baino gehiago egin zuen.",
+            "source": "Erreserba Federala; FRED (EXSPUS)"
+          }
+        },
+        {
+          "type": "politika",
+          "title": "Gobernuaren ahultasuna: UCD barne-borrokan",
+          "body": "Adolfo Suárezen gobernuak gehiengo ahula du Kongresuan, eta bere alderdia, UCD, zatituta dago. Langabezia % 12 ingurukoa da eta hazten ari da.",
+          "note": {
+            "why": "Ziurgabetasun politikoak inbertitzaileak urrundu ditzake; baina prezioek dagoeneko ezagutzen den ziurgabetasuna jasotzen dute.",
+            "after": "Suárezek urtarrilaren 29an dimisioa eman zuen; otsailaren 23ko kolpe-saiakeraren ondoren Leopoldo Calvo-Sotelo izendatu zuten presidente. Demokraziak eutsi egin zion.",
+            "source": "Garaiko prentsa; INE (EPA)"
+          }
+        },
+        {
+          "type": "makro",
+          "title": "Inflazioa % 15ean; akzioek prezioaren % 10 ematen dute dibidenduetan",
+          "body": "Prezioak % 15,2 igo dira 1980an. Burtsan akzioak oso merke daude: enpresek, batez beste, prezioaren % 10 inguru banatzen dute urtero dibidendu gisa.",
+          "note": {
+            "why": "Dibidendu-errentagarritasun handia akzioak merke daudenaren seinale izan daiteke, edo enpresek arazoak izango dituztela uste dela.",
+            "after": "Hurrengo urteetan dibidenduek burtsaren etekinaren zati handia eman zuten.",
+            "source": "INE (KPI); JST datu-basea (dibidenduak)"
+          }
+        },
+        {
+          "type": "zarata",
+          "title": "Auzoko batek dio urrea «inoiz ez dela jaitsiko»",
+          "body": "Taberna batean entzundakoa: «Nire koinatuak urrea erosi du, eta urrea ez da inoiz jaisten». Ez du daturik eman.",
+          "note": {
+            "why": "Iritzi pertsonala, daturik gabe: informazio-zarata.",
+            "after": "Urrea pezetatan % 6 inguru jaitsi zen 1981ean, eta dolarretan askoz gehiago.",
+            "source": "Asmatutako berria (zarata)"
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "reveal": "1982an burtsak % 18 inguru egin zuen behera. Urrian PSOEk hauteskundeak irabazi zituen gehiengo osoarekin, eta abenduan gobernu berriak pezeta % 8 debaluatu zuen. Dolarraren igoeraren ondorioz, urrea pezetatan % 40 garestitu zen.",
+      "news": [
+        {
+          "type": "politika",
+          "title": "Espainia NATOn sartzeko bidean",
+          "body": "Kongresuak urrian onartu zuen Espainia NATOn sartzea, eta protokoloa abenduan sinatu da. Oposizioak erreferenduma eskatzen du.",
+          "note": {
+            "why": "Erabaki politiko handiek ez dute beti burtsa mugitzen.",
+            "after": "Espainia 1982ko maiatzean sartu zen NATOn; erreferenduma 1986an egin zen.",
+            "source": "Garaiko prentsa"
+          }
+        },
+        {
+          "type": "makro",
+          "title": "Langabezia % 14tik gora; enpleguaren akordio nazionala",
+          "body": "Langabeziak gora jarraitzen du. Gobernuak, enpresaburuek eta sindikatuek iaz sinatutako Enpleguaren Akordio Nazionalak (ANE) soldaten igoera mugatu nahi du inflazioa jaisteko.",
+          "note": {
+            "why": "Ekonomia ahul: enpresen irabaziak txikiak dira. Baina burtsak etorkizunari begiratzen dio, ez gaurko egoerari.",
+            "after": "Langabeziak gora jarraitu zuen 1985era arte.",
+            "source": "INE (EPA); garaiko prentsa"
+          }
+        },
+        {
+          "type": "sektorea",
+          "title": "Mundiala Espainian: hotelak eta eraikuntza ekainaren zain",
+          "body": "Futbol Mundiala ekainean hasiko da hamalau hiritan. Hotelek eta eraikuntza-enpresek negozio handia espero dute.",
+          "note": {
+            "why": "Gertaera ezagun eta ikusgarriek ez dute beti eragin ekonomiko handirik.",
+            "after": "Mundialak ez zuen burtsa mugitu; urtea jaitsiera handiarekin amaitu zen.",
+            "source": "Garaiko prentsa"
+          }
+        },
+        {
+          "type": "zarata",
+          "title": "Ezezagun batek gutunak bidaltzen ditu: «Saldu dena orain»",
+          "body": "Inbertitzaile askok gutun anonimo bat jaso dute, burtsa «betiko» eroriko dela iragartzen duena. Ez du sinadurarik ez daturik.",
+          "note": {
+            "why": "Iturririk gabeko mezua: informazio-zarata.",
+            "after": "Burtsa 1982an jaitsi zen, baina hurrengo bost urteetan bost aldiz gehiago igo zen.",
+            "source": "Asmatutako berria (zarata)"
+          }
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "reveal": "Otsailaren 23an Gobernuak Rumasa desjabetu zuen. Hala ere, burtsak gora egin zuen urtean, % 20 inguru, eta inflazioa % 12ra jaitsi zen. Abuztuan uholde handiak izan ziren Euskal Herrian. Urrea pezetatan % 9 garestitu zen.",
+      "news": [
+        {
+          "type": "politika",
+          "title": "Gobernu berriak pezeta % 8 debaluatu du",
+          "body": "Felipe Gonzálezen gobernu sozialista berriak abenduan pezeta debaluatu du esportazioak merkatzeko. Inportazioak, petrolioa barne, garestituko dira.",
+          "note": {
+            "why": "Debaluazioak inportazioak garestitzen ditu, baina esportatzaileei laguntzen die. Urrea dolarretan ordaintzen denez, pezetatan garestitzen da.",
+            "after": "1983an inflazioa % 12ra jaitsi zen, eta burtsak gora egin zuen.",
+            "source": "Espainiako Bankua, 1982ko abenduaren 4a"
+          }
+        },
+        {
+          "type": "sektorea",
+          "title": "Industria-birmoldaketa: altzairua eta ontziolak",
+          "body": "Gobernuak iragarri du siderurgia eta ontzigintza birmoldatu beharko direla: lantegi batzuk itxi eta milaka lanpostu murriztu. Sindikatuek protestak iragarri dituzte.",
+          "note": {
+            "why": "Birmoldaketak min handia ematen du eskualde batzuetan, baina enpresa bideragarriak indartu ditzake.",
+            "after": "Birmoldaketa 1983-1986 artean egin zen, gatazka handiekin, Euskal Herrian besteak beste.",
+            "source": "Garaiko prentsa"
+          }
+        },
+        {
+          "type": "enpresa",
+          "title": "Rumasa taldeak ez ditu kontuak aurkeztu",
+          "body": "José María Ruiz-Mateosen Rumasa taldeak hamarnaka banku eta ehunka enpresa ditu. Espainiako Bankuak bere kontuen auditoria eskatu du, baina taldeak ez du aurkeztu.",
+          "note": {
+            "why": "Gardentasunik eza arrisku-seinalea da.",
+            "after": "Otsailaren 23an Gobernuak Rumasa desjabetu zuen; gordailuak babestu ziren.",
+            "source": "Espainiako Bankua; garaiko prentsa"
+          }
+        },
+        {
+          "type": "zarata",
+          "title": "Bulego batek % 40ko etekina «bermatzen» du",
+          "body": "Iragarki batek % 40ko urteko etekina bermatzen du «arriskurik gabe». Ez du esaten zertan inbertitzen duen.",
+          "note": {
+            "why": "Arriskurik gabeko etekin handia: iruzur-seinalea. Informazio-zarata.",
+            "after": "Ez dago arriskurik gabeko % 40ko etekinik.",
+            "source": "Asmatutako berria (zarata)"
+          }
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "reveal": "1984an burtsak % 35 inguru egin zuen gora. Inflazioa % 9ra jaitsi zen eta interesak urte amaieran hasi ziren jaisten. Birmoldaketak protesta gogorrak eragin zituen, Bilboko Euskalduna ontziolan besteak beste. Dolarrak gora jarraitu zuen, baina urrea dolarretan merketu zen: pezetatan % 10 jaitsi zen.",
+      "news": [
+        {
+          "type": "makro",
+          "title": "Inflazioa % 12ra jaitsi da; interesak altu",
+          "body": "Prezioak % 12,2 igo dira 1983an, aurreko urteetan baino gutxiago. Espainiako Bankuak interesak altu mantentzen ditu inflazioa jaisten jarraitzeko.",
+          "note": {
+            "why": "Inflazioa jaisten bada eta interesak altu badaude, gordailuak lehen aldiz inflazioari irabaz diezaioke.",
+            "after": "1984an inflazioa % 9 izan zen; interesak urte amaieran jaisten hasi ziren.",
+            "source": "INE, KPI 1983"
+          }
+        },
+        {
+          "type": "sektorea",
+          "title": "Saguntoko labe garaia itxiko dute",
+          "body": "Birmoldaketa-planaren barruan, Altos Hornos del Mediterráneoren labe garaia itxiko dute. Langileek protesta handiak egin dituzte.",
+          "note": {
+            "why": "Sektore batzuk txikitzen dira; burtsak sektore guztiak biltzen ditu.",
+            "after": "Labe garaia 1984an itzali zuten.",
+            "source": "Garaiko prentsa"
+          }
+        },
+        {
+          "type": "nazioartekoa",
+          "title": "Dolarra inoiz baino garestiago: 160 pezeta",
+          "body": "Estatu Batuetako interes altuek dolarra garestitzen jarraitzen dute. Pezetak inoiz baino gutxiago balio du dolarren aldean.",
+          "note": {
+            "why": "Dolarretan ordaintzen dena pezetatan garestitzen da: petrolioa, baina baita urrea ere.",
+            "after": "1985eko hasieran dolarrak goia jo zuen, eta gero merketu egin zen.",
+            "source": "FRED (EXSPUS)"
+          }
+        },
+        {
+          "type": "zarata",
+          "title": "Tertuliano batek dio 1984 «Orwellen urtea» izango dela burtsarentzat",
+          "body": "Telebistako saio batean, ekonomian aditua ez den tertulianoak dio «1984» eleberriak iragartzen duela burtsa eroriko dela.",
+          "note": {
+            "why": "Eleberri bat ez da datu bat: informazio-zarata.",
+            "after": "Burtsa % 35 inguru igo zen 1984an.",
+            "source": "Asmatutako berria (zarata)"
+          }
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "reveal": "1985eko ekainaren 12an Espainiak Europako Erkidegoan sartzeko ituna sinatu zuen. Burtsak % 35 egin zuen gora, batez ere azken hilabeteetan: urrian bakarrik % 11 igo zen. Dolarra merketzen hasi zen, eta urrea pezetatan % 9 jaitsi zen.",
+      "news": [
+        {
+          "type": "nazioartekoa",
+          "title": "Europako Erkidegoa: negoziazioak azken fasean",
+          "body": "Abenduko Dublingo goi-bileran Europako Erkidegoak oztopo garrantzitsu bat gainditu du (ardoaren araudia), eta Espainia 1986an sartzea espero da.",
+          "note": {
+            "why": "Merkatu handiagoa: aukera enpresentzat, baina lehia gehiago ere bai.",
+            "after": "Ituna 1985eko ekainaren 12an sinatu zen; Espainia 1986ko urtarrilaren 1ean sartu zen.",
+            "source": "Garaiko prentsa"
+          }
+        },
+        {
+          "type": "makro",
+          "title": "Inflazioa % 9ra jaitsi da; interesak jaisten hasi dira",
+          "body": "Prezioak % 9 igo dira 1984an. Azken hilabeteetan bankuek gordailuen interesak jaitsi dituzte.",
+          "note": {
+            "why": "Interesak jaisten direnean, gordailuak gutxiago ematen du eta akzioak erakargarriagoak bihurtzen dira.",
+            "after": "1985ean gordailuen interesak % 10 ingurura jaitsi ziren eta burtsak gora egin zuen.",
+            "source": "INE, KPI 1984; Espainiako Bankua"
+          }
+        },
+        {
+          "type": "makro",
+          "title": "Langabezia % 20tik gora",
+          "body": "Langabezia inoiz baino handiagoa da, eta gazte asko lanik gabe daude.",
+          "note": {
+            "why": "Ekonomia ahul dagoenean ere burtsak gora egin dezake, etorkizunari begiratzen diolako.",
+            "after": "Langabeziak 1985ean jo zuen goia, % 21 inguruan.",
+            "source": "INE (EPA)"
+          }
+        },
+        {
+          "type": "zarata",
+          "title": "Igarle batek dio «hamarkadako jaitsierarik handiena» datorrela",
+          "body": "Egunkari bateko iritzi-zutabe batean, egileak dio «bere sena» oinarritzat hartuta burtsa erdira eroriko dela. Ez du daturik eman.",
+          "note": {
+            "why": "Sena ez da datu bat: informazio-zarata.",
+            "after": "Burtsa % 35 igo zen 1985ean.",
+            "source": "Asmatutako berria (zarata)"
+          }
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "reveal": "Lau hilabetean burtsak % 80 egin zuen gora: martxoan bakarrik % 24. Atzerriko inbertitzaileak iritsi ziren, eta petrolioaren prezioa erdira jaitsi zen. Martxoaren 12ko erreferendumean herritarrek NATOn jarraitzea onartu zuten.",
+      "news": [
+        {
+          "type": "politika",
+          "title": "Espainia Europako Erkidegoan dago gaurtik",
+          "body": "Urtarrilaren 1etik, Espainia eta Portugal Europako Erkidegoko kide dira. Muga-zergak pixkanaka desagertuko dira.",
+          "note": {
+            "why": "Aldaketa historikoa, aspalditik ezaguna: merkatuak aurretik jaso al du?",
+            "after": "Atzerriko inbertitzaileak iritsi ziren, eta burtsak % 108 egin zuen gora 1986an.",
+            "source": "1986ko urtarrilaren 1a"
+          }
+        },
+        {
+          "type": "makro",
+          "title": "BEZa gaur sartu da indarrean",
+          "body": "Balio Erantsiaren gaineko Zergak (BEZ) aurreko zerga ordezkatzen du. Gobernuak dio prezioak apur bat igoko direla hasieran.",
+          "note": {
+            "why": "Zerga berri batek prezioak igo ditzake behin, baina ez du zertan inflazioa luzaroan igo.",
+            "after": "1986an inflazioa % 8,3 izan zen, 1985ean bezala.",
+            "source": "Garaiko prentsa; INE"
+          }
+        },
+        {
+          "type": "sektorea",
+          "title": "Burtsak % 35 egin du gora 1985ean; atzerriko funtsak Madrilera begira",
+          "body": "Atzerriko inbertsio-funtsak Espainiako akzioak erosten hasi dira. Analista batzuek uste dute berandu dela; beste batzuek, hasiera besterik ez dela.",
+          "note": {
+            "why": "Igoera handi baten ondoren, ezin da jakin jarraituko duen ala ez.",
+            "after": "1986an burtsak % 108 egin zuen gora: hamarkadako urterik onena.",
+            "source": "Espainiako Bankua (IGBM); garaiko prentsa"
+          }
+        },
+        {
+          "type": "zarata",
+          "title": "Ezagun batek «barne-informazioa» du: burtsa itxi egingo dute",
+          "body": "Lagun baten lagunak dio Gobernuak burtsa itxiko duela hilabete batez. Ez dago iturririk.",
+          "note": {
+            "why": "Zurrumurru egiaztaezina: informazio-zarata.",
+            "after": "Ez zen gertatu.",
+            "source": "Asmatutako berria (zarata)"
+          }
+        }
+      ]
+    },
+    {
+      "turn": 7,
+      "reveal": "Euforiak jarraitu zuen: burtsak beste % 15 egin zuen gora urte amaierara arte, eta 1986a % 108ko igoerarekin amaitu zen. Ekainean PSOEk berriro irabazi zituen hauteskundeak. Urrea pezetatan % 7 garestitu zen.",
+      "news": [
+        {
+          "type": "sektorea",
+          "title": "Burtsa % 80 gorago lau hilabetean",
+          "body": "Inoiz ez da horrelakorik ikusi Bolsa de Madriden: martxoan bakarrik indizea % 24 igo da. Inoiz baino jende gehiagok erosten ditu akzioak, askok lehen aldiz.",
+          "note": {
+            "why": "Euforia: denek erosten dute prezioak igo direlako. Garestia al da, ala jarraituko du?",
+            "after": "Burtsak beste % 15 egin zuen gora urte amaierara arte, eta 1987ko abuztura arte % 70.",
+            "source": "Espainiako Bankua (IGBM); IESE DI-755"
+          }
+        },
+        {
+          "type": "nazioartekoa",
+          "title": "Istripu nuklearra Txernobylen",
+          "body": "Sobietar Batasuneko zentral nuklear batean leherketa bat izan da, eta erradiazioa Europa iparraldera iritsi da.",
+          "note": {
+            "why": "Gertaera larria, baina burtsan eragin txikia izan dezake.",
+            "after": "Burtsak gora jarraitu zuen.",
+            "source": "1986ko apirilaren 26a"
+          }
+        },
+        {
+          "type": "makro",
+          "title": "Petrolioa erdira merketu da",
+          "body": "Petrolio-upela 30 dolar ingurutik 15etik behera jaitsi da hilabete gutxian. Espainiak petrolio guztia inportatzen du.",
+          "note": {
+            "why": "Petrolio merkeak enpresen kostuak eta inflazioa jaisten ditu.",
+            "after": "1987an inflazioa % 4,6ra jaitsi zen.",
+            "source": "Garaiko prentsa"
+          }
+        },
+        {
+          "type": "zarata",
+          "title": "Taxilari batek «hilabetean bikoiztu» du dirua",
+          "body": "Taxilari batek kontatu du bidaiari baten aholkuz akzio bat erosi zuela eta hilabetean bikoiztu zuela dirua. «Hau ez da inoiz jaitsiko», dio.",
+          "note": {
+            "why": "Kasu bakar bat, daturik gabe: informazio-zarata. Jende guztiak burtsaz hitz egiten duenean, euforiaren seinale izan daiteke.",
+            "after": "Burtsak gora jarraitu zuen 1987ko abuztura arte, eta gero % 29 erori zen bi hilabetean.",
+            "source": "Asmatutako berria (zarata)"
+          }
+        }
+      ]
+    },
+    {
+      "turn": 8,
+      "reveal": "Abuztura arte burtsak beste % 50 egin zuen gora. Urriaren 19an, «Astelehen Beltza», Wall Streeten Dow Jones indizea % 22,6 erori zen egun bakar batean, eta Madrilek urrian % 28 galdu zuen.",
+      "news": [
+        {
+          "type": "sektorea",
+          "title": "Burtsak % 108 egin du gora 1986an",
+          "body": "Bolsa de Madrideko indizea bikoiztu egin da urtebetean. Inoiz ez da horrelako urterik izan.",
+          "note": {
+            "why": "Urte bateko igoera handiak ez du esaten zer gertatuko den hurrengoan.",
+            "after": "1987an burtsak % 50 egin zuen gora abuztura arte, eta urrian % 28 erori zen.",
+            "source": "Espainiako Bankua (IGBM)"
+          }
+        },
+        {
+          "type": "makro",
+          "title": "Inflazioa % 8,3; Gobernuak % 5 nahi du",
+          "body": "Prezioak % 8,3 igo dira 1986an. Gobernuak inflazioa % 5era jaitsi nahi du, eta Espainiako Bankuak kreditua garestitu dezake.",
+          "note": {
+            "why": "Interesak igotzen badira, gordailuak gehiago ematen du eta akzioak gutxiago erakartzen ditu.",
+            "after": "Interesak udaberrian igo ziren, eta inflazioa % 4,6ra jaitsi zen 1987an.",
+            "source": "INE, KPI 1986; Espainiako Bankua"
+          }
+        },
+        {
+          "type": "nazioartekoa",
+          "title": "Wall Street ere goi-mailan: Dow Jones 2.000 puntura hurbiltzen",
+          "body": "Mundu osoko burtsak igotzen ari dira aldi berean. New Yorkeko Dow Jones indizeak inoiz baino balio handiagoa du.",
+          "note": {
+            "why": "Burtsak mundu osoan lotuta daude: batean gertatzen dena besteetara pasa daiteke.",
+            "after": "Abuztuan 2.700 puntu gainditu zituen, eta urrian kraska etorri zen.",
+            "source": "Garaiko prentsa"
+          }
+        },
+        {
+          "type": "zarata",
+          "title": "Aholkulari batek dio burtsak «beste % 100» egingo duela",
+          "body": "Inbertsio-aholkulari batek, izenik eman nahi izan ez duenak, dio 1987an burtsa berriro bikoiztuko dela. Ez du daturik eman.",
+          "note": {
+            "why": "Daturik gabeko iragarpena: informazio-zarata.",
+            "after": "Burtsa % 9 igo zen 1987an.",
+            "source": "Asmatutako berria (zarata)"
+          }
+        }
+      ]
+    },
+    {
+      "turn": 9,
+      "reveal": "Azaroan burtsak apur bat gehiago egin zuen behera, baina abenduan berreskuratzen hasi zen: 1987a % 9 gorago amaitu zuen, kraska izan arren. Urtebete geroago, 1988ko abenduan, indizea urriko mailatik % 23 gorago zegoen.",
+      "news": [
+        {
+          "type": "nazioartekoa",
+          "title": "Astelehen Beltza: Wall Street % 22,6 erori da egun bakar batean",
+          "body": "Urriaren 19an New Yorkeko burtsak bere historiako jaitsierarik handiena izan zuen egun batean. Beldurra mundu osoko burtsetara zabaldu da.",
+          "note": {
+            "why": "Txanda berezia: jaitsiera gertatu da jada. Saldu ala itxaron?",
+            "after": "Dow Jonesek bi urte behar izan zituen abuztuko maila berreskuratzeko.",
+            "source": "1987ko urriaren 19-20ko prentsa"
+          }
+        },
+        {
+          "type": "sektorea",
+          "title": "Madrilgo burtsak % 28 galdu du urrian",
+          "body": "Bolsa de Madrideko indizea abuztuko gailurretik % 29 jaitsi da. Inbertitzaile berri askok galerak dituzte lehen aldiz.",
+          "note": {
+            "why": "Prezioak jaitsi egin dira dagoeneko: orain saltzea babestea da, ala galera finkatzea?",
+            "after": "Indizea 1988ko abenduan urriko mailatik % 23 gorago zegoen.",
+            "source": "Espainiako Bankua (IGBM); IESE DI-755"
+          }
+        },
+        {
+          "type": "makro",
+          "title": "Ekonomia % 5 inguru hazten ari da",
+          "body": "Espainiako ekonomia urte honetan % 5 inguru haziko da, eta enpresen irabaziak handitzen ari dira.",
+          "note": {
+            "why": "Burtsa eta ekonomia ez dira beti batera mugitzen.",
+            "after": "Ekonomia 1988an ere % 5 inguru hazi zen.",
+            "source": "INE, Kontabilitate Nazionala"
+          }
+        },
+        {
+          "type": "zarata",
+          "title": "Iragarle batek dio burtsa «beste % 50» eroriko dela",
+          "body": "Telebistako saio batean, iragarle batek ziurtatu du jaitsiera ez dela amaitu eta indizea erdira eroriko dela. Ez du daturik eman.",
+          "note": {
+            "why": "Beldurrak ere zarata sortzen du: daturik gabeko iragarpena.",
+            "after": "Ez zen gertatu: indizeak gora egin zuen hurrengo urtean.",
+            "source": "Asmatutako berria (zarata)"
+          }
+        }
+      ]
+    },
+    {
+      "turn": 10,
+      "reveal": "1988an burtsak % 21 egin zuen gora. Urtarrilean Banco de Bilbaok eta Banco de Vizcayak bat egitea erabaki zuten, uztailean Burtsaren Lege berria onartu zen, eta abenduaren 14an greba orokor handi bat izan zen. Urrea pezetatan % 12 jaitsi zen.",
+      "news": [
+        {
+          "type": "sektorea",
+          "title": "Krakaren urtea: burtsa % 9 gorago amaitu da",
+          "body": "Urriko jaitsiera handiaren ondoren ere, Bolsa de Madrideko indizeak 1987a urtarrilean baino gorago amaitu du.",
+          "note": {
+            "why": "Urte bateko emaitzak ez du erakusten bidean izandako beldurra.",
+            "after": "1988an burtsak % 21 egin zuen gora.",
+            "source": "Espainiako Bankua (IGBM)"
+          }
+        },
+        {
+          "type": "enpresa",
+          "title": "Banestoren aurkako eskaintzak huts egin du",
+          "body": "Azaroan Banco de Bilbaok Banesto erosteko eskaintza egin zuen, baina Banestoren zuzendaritzak ukatu egin zuen. Banku handien arteko bat-egiteak datozela diote.",
+          "note": {
+            "why": "Bat-egiteek bankuak indartu ditzakete; akziodunentzat aukera ala arriskua.",
+            "after": "Urtarrilean Banco de Bilbaok eta Banco de Vizcayak bat egitea erabaki zuten: BBV jaio zen.",
+            "source": "Garaiko prentsa"
+          }
+        },
+        {
+          "type": "makro",
+          "title": "Inflazioa % 4,6ra jaitsi da",
+          "body": "Prezioak % 4,6 igo dira 1987an, hamarkadako igoerarik txikiena. Gordailuek % 9 inguru ematen dute.",
+          "note": {
+            "why": "Lehen aldiz hamarkadan, gordailuak inflazioari argi irabazten dio.",
+            "after": "1988an inflazioa % 5,8 izan zen.",
+            "source": "INE, KPI 1987"
+          }
+        },
+        {
+          "type": "zarata",
+          "title": "Ezagun batek dio «inoiz gehiago» ez duela akziorik erosiko",
+          "body": "Urriko kraskan dirua galdu zuen inbertitzaile batek dio burtsa «kasinoa» dela eta ez dela inoiz itzuliko.",
+          "note": {
+            "why": "Esperientzia pertsonal bat, ez datu bat: informazio-zarata.",
+            "after": "Burtsak % 21 egin zuen gora 1988an.",
+            "source": "Asmatutako berria (zarata)"
+          }
+        }
+      ]
+    },
+    {
+      "turn": 11,
+      "reveal": "1989an burtsak % 8 egin zuen gora. Apirilean merkatu jarraitua hasi zen (ordenagailu bidezko negoziazioa), ekainean pezeta Europako Diru Sisteman sartu zen, eta irailean Santanderrek «supercuenta» atera zuen: bankuen arteko lehiak gordailuen interesak igo zituen. Azaroan Berlingo Harresia erori zen.",
+      "news": [
+        {
+          "type": "politika",
+          "title": "Greba orokorra: Espainia geldirik abenduaren 14an",
+          "body": "Sindikatu nagusiek deitutako greba orokorrak herrialdea geldiarazi du. Gobernuaren gazteen enplegu-planaren aurka egin dute.",
+          "note": {
+            "why": "Gizarte-gatazkak ez du beti burtsa jaisten.",
+            "after": "Gobernuak plana erretiratu zuen; burtsak gora egin zuen 1989an.",
+            "source": "1988ko abenduaren 14a"
+          }
+        },
+        {
+          "type": "sektorea",
+          "title": "Burtsaren erreforma: CNMV sortu da eta agente zaharrak desagertuko dira",
+          "body": "Uztaileko Burtsaren Legeak Balore Merkatuaren Batzorde Nazionala (CNMV) sortu du merkatua zaintzeko. Aurten ordenagailu bidezko negoziazioa hasiko da.",
+          "note": {
+            "why": "Gardentasun gehiago: inbertitzaile txikiak hobeto babestuta.",
+            "after": "Merkatu jarraitua 1989ko apirilean hasi zen.",
+            "source": "Balore Merkatuaren Legea (1988)"
+          }
+        },
+        {
+          "type": "makro",
+          "title": "Inflazioa berriro gora: % 5,8",
+          "body": "Prezioak % 5,8 igo dira 1988an. Espainiako Bankuak interesak igo ditzake.",
+          "note": {
+            "why": "Interesak igotzen badira, gordailuak gehiago ematen du.",
+            "after": "1989an inflazioa % 6,9 izan zen eta interesak igo egin ziren.",
+            "source": "INE, KPI 1988"
+          }
+        },
+        {
+          "type": "zarata",
+          "title": "Ezagun batek dio urrea «laster» bikoiztuko dela",
+          "body": "Urre-saltzaile baten iragarkiak dio urreak «inoiz ez duela huts egiten». Ez du daturik eman.",
+          "note": {
+            "why": "Saltzailearen iragarkia, ez iturri independentea: informazio-zarata.",
+            "after": "Urrea pezetatan % 4 jaitsi zen 1989an.",
+            "source": "Asmatutako berria (zarata)"
+          }
+        }
+      ]
+    }
+  ],
   "1990": [
     {
       "turn": 0,
