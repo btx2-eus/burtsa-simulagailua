@@ -1382,42 +1382,6 @@
   let classRows = store.get(CLASS_KEY) || [];
   let teacherScen = '1990';
 
-  /** Inportatutako partidaren gakoa: partidaren identifikatzailea; fitxategi zaharretan, edukiaren hatz-marka. */
-  function importKey(o) {
-    if (o.sim || o.example) return `${o.alias}|${o.savedAt || ''}`;
-    if (o.state.gameId) return `g:${o.state.gameId}`;
-    const str = [o.alias, o.scenarioId, JSON.stringify((o.state.decisions || []).map((d) => [d.turn, d.reason, (d.orders || []).map((x) => [x.asset, x.side, x.pct])]))].join('|');
-    let h = 0x811c9dc5;
-    for (let k = 0; k < str.length; k++) { h ^= str.charCodeAt(k); h = Math.imul(h, 0x01000193) >>> 0; }
-    return `c:${o.scenarioId}:${h.toString(36)}`;
-  }
-  const rowGameId = (r) => r.gameId || (typeof r.id === 'string' && r.id.startsWith('g:') ? r.id.slice(2) : null);
-  /** Bi errenkada partida bera diren: identifikatzaile berarekin, edo (errenkada zaharretan) ezizen, eszenatoki eta erabaki berekin. */
-  function sameGame(a, b) {
-    if (a.sim || a.example || b.sim || b.example) return a.id === b.id;
-    if (a.scenarioId !== b.scenarioId) return false;
-    const ga = rowGameId(a), gb = rowGameId(b);
-    if (ga && gb) return ga === gb;
-    if (a.id === b.id) return true;
-    if (a.alias !== b.alias) return false;
-    // Esportazio zaharrago batek erabaki gutxiago ditu: laburrenaren erabaki guztiek bat etorri behar dute (data eta arrazoia).
-    const da = a.decisions || [], db = b.decisions || [];
-    const n = Math.min(da.length, db.length);
-    if (!n) return false;
-    for (let k = 0; k < n; k++) if (da[k].turn !== db[k].turn || da[k].date !== db[k].date || da[k].reason !== db[k].reason) return false;
-    return da.slice(0, n).some((d) => d.reason.trim());
-  }
-  /** Ikaslearen lana ez galtzeko irizpidea: aurrerapena, gero esportazio berriena (bi datak badaude), gero lan idatzi gehiena. */
-  function betterRow(a, b) {
-    const reflDone = (r) => new Set((r.reflection || []).filter((x) => x.verdict && x.why.trim()).map((x) => x.turn)).size;
-    const work = (r) => [reflDone(r), Object.keys(r.selfEval || {}).length, (r.decisions || []).filter((d) => d.explanation).length, (r.decisions || []).reduce((x, d) => x + d.reason.length, 0)];
-    const cmp = (x, y) => { for (let k = 0; k < x.length; k++) if (x[k] !== y[k]) return x[k] - y[k]; return 0; };
-    let c = cmp([a.finished ? 1 : 0, (a.decisions || []).length], [b.finished ? 1 : 0, (b.decisions || []).length]);
-    if (c) return c > 0;
-    if (a.exportedAt && b.exportedAt && a.exportedAt !== b.exportedAt) return a.exportedAt > b.exportedAt;
-    c = cmp(work(a), work(b));
-    return c > 0;
-  }
   function addImported(objs) {
     let added = 0, bad = 0, dup = 0;
     for (const o of objs) {
@@ -1426,23 +1390,16 @@
       if (!sc?.available) { bad++; continue; }
       let sum = o.summary;
       try { if (o.state.finished) sum = E.summary(o.state, sc, dataFor(sc)); } catch { /* fitxategiaren laburpena erabili */ }
-      const row = { id: importKey(o), alias: String(o.alias || '?').slice(0, 30), scenarioId: o.scenarioId, finished: !!o.state.finished, sim: !!o.sim, example: !!o.example, summary: sum, scene: Array.isArray(o.state.scene?.answers) ? o.state.scene.answers.slice(0, SCENE_N).map((x) => (Number.isInteger(x) ? x : null)) : null,
+      const row = { id: E.importKey(o), alias: String(o.alias || '?').slice(0, 30), scenarioId: o.scenarioId, finished: !!o.state.finished, sim: !!o.sim, example: !!o.example, summary: sum, scene: Array.isArray(o.state.scene?.answers) ? o.state.scene.answers.slice(0, SCENE_N).map((x) => (Number.isInteger(x) ? x : null)) : null,
         decisions: (o.state.decisions || []).map((d) => ({ turn: d.turn, date: d.date, reason: String(d.reason || '').slice(0, 400), prediction: d.prediction || null, explanation: String(d.explanation || '').slice(0, 400) })),
         reflection: (o.state.reflection || []).map((x) => ({ turn: x.turn, verdict: x.verdict === 'keep' || x.verdict === 'change' ? x.verdict : '', why: String(x.why || '').slice(0, 500) })),
         selfEval: o.state.selfEval && typeof o.state.selfEval === 'object' ? Object.fromEntries(SELF_DIMS.filter((k) => [1, 2, 3].includes(o.state.selfEval[k])).map((k) => [k, o.state.selfEval[k]])) : null,
         gameId: !o.sim && !o.example && o.state.gameId ? String(o.state.gameId) : null,
         exportedAt: typeof o.exportedAt === 'string' && !isNaN(Date.parse(o.exportedAt)) ? o.exportedAt : null };
       // Partida bera berriz bidaltzen bada (edo aurreko bertsioan inportatutako errenkada bat bada), errenkada bakarra geratzen da.
-      const same = classRows.filter((r) => sameGame(r, row));
-      if (same.length) {
-        dup++;
-        const keep = [row, ...same].reduce((a, b) => (betterRow(b, a) ? b : a));
-        const gid = [row, ...same].map(rowGameId).find(Boolean) || null;
-        const merged = { ...keep, gameId: gid, id: gid ? `g:${gid}` : keep.id };
-        const at = classRows.indexOf(same[0]);
-        classRows = classRows.filter((r) => !same.includes(r));
-        classRows.splice(at, 0, merged);
-      } else { classRows = classRows.concat(row); added++; }
+      const m = E.mergeImported(classRows, row);
+      classRows = m.rows;
+      if (m.dup) dup++; else added++;
     }
     store.set(CLASS_KEY, classRows);
     return { added, bad, dup };
@@ -1703,8 +1660,7 @@
     const rows = classRows.filter((r) => r.scenarioId === sc.id && r.summary);
     const bm = E.report(E.simulate(sc, data, []), sc, data).benchmarks;
     const sorted = rows.slice().sort((a, b) => b.summary.realAnnual - a.summary.realAnnual);
-    const n = sorted.length, mid = Math.floor(n / 2);
-    const median = !n ? null : n % 2 ? sorted[mid].summary.realAnnual : (sorted[mid - 1].summary.realAnnual + sorted[mid].summary.realAnnual) / 2;
+    const median = E.median(rows.map((r) => r.summary.realAnnual));
     const beat = rows.filter((r) => r.summary.realAnnual > bm.buyHold.realAnnual).length;
     const table = sorted.map((r) => `<tr>
       <td>${esc(r.alias)}${r.sim ? ` <span class="tag">${esc(t('teach.simtag'))}</span>` : ''}${r.example ? ` <span class="tag">${esc(t('teach.extag'))}</span>` : ''}${r.finished ? '' : ` <span class="tag">${esc(t('teach.unfinished'))}</span>`}</td>

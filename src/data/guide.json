@@ -2479,6 +2479,1112 @@
       }
     },
     {
+      "route": "saioa-1990",
+      "scenario": "1990",
+      "short": "1. saioa",
+      "kicker": "1. saioa · 50 minutu · 1990-1999",
+      "title": "Debaluazioa: saldu, mantendu ala erosi?",
+      "question": "Krisi baten erdian, gordailuak % 10 ematen duenean, merezi du burtsan jarraitzea?",
+      "lead": "Bikote guztiek zorro berarekin hasten dira 1990eko urtarrilean. 1992ko irailean, Europako diru-sistemaren krisian eta pezeta debaluatu den egunean, erabaki desberdinak hartzen dituzte; 1994ko urtarrilera iristean, emaitzak alderatzen dituzte eta erabaki aurretik idatzitakoa berriro irakurtzen dute.",
+      "sheetNote": "Ikasleen fitxa euskaraz dago, orrialde bikoitzean inprimatzeko: bat bikote bakoitzeko.",
+      "optHead": "1992ko iraileko aukera",
+      "optLabels": {
+        "A": "A · Zorroa mantendu",
+        "B": "B · Akzioen erdia saldu",
+        "C": "C · Indize gehiago erosi"
+      },
+      "plan": {
+        "alloc": [
+          [
+            "indizea",
+            30
+          ],
+          [
+            "bankuak",
+            15
+          ],
+          [
+            "eraikuntza",
+            15
+          ],
+          [
+            "telefonica",
+            10
+          ]
+        ],
+        "at": 3,
+        "options": {
+          "A": [],
+          "B": [
+            [
+              "indizea",
+              "sell",
+              50
+            ],
+            [
+              "bankuak",
+              "sell",
+              50
+            ],
+            [
+              "eraikuntza",
+              "sell",
+              50
+            ],
+            [
+              "telefonica",
+              "sell",
+              50
+            ]
+          ],
+          "C": [
+            [
+              "indizea",
+              "buy",
+              50
+            ]
+          ]
+        },
+        "until": 5
+      },
+      "vars": {
+        "sep": {
+          "v": [
+            "A",
+            3
+          ]
+        },
+        "idx23": {
+          "chg": [
+            "indizea",
+            2,
+            3
+          ],
+          "abs": true
+        },
+        "idx03": {
+          "chg": [
+            "indizea",
+            0,
+            3
+          ],
+          "abs": true
+        },
+        "idx34": {
+          "chg": [
+            "indizea",
+            3,
+            4
+          ]
+        },
+        "idx45": {
+          "chg": [
+            "indizea",
+            4,
+            5
+          ]
+        },
+        "idx35": {
+          "chg": [
+            "indizea",
+            3,
+            5
+          ]
+        },
+        "er45": {
+          "chg": [
+            "eraikuntza",
+            4,
+            5
+          ],
+          "abs": true
+        }
+      },
+      "before": [
+        "Gailu bat bikote bakoitzeko. Simulagailuan, aukeratu 1990-1999, «Erraza» maila eta «Bakarka, norberaren erritmoan» modua.",
+        "«Aukera aurreratuak» atalean, aktibatu «Hasierako eszena», «Lehen txanda gidatua» eta «Erabakiak arrazoitu behar dira». Utzi desaktibatuta «Atzerako kontaketa txanda berezietan» eta «Dibidenduak berrinbertitu».",
+        "Bikote bakoitzean, batek albisteak irakurtzen ditu eta besteak simulagailua erabiltzen du. 1992ko irailean rolak trukatzen dituzte."
+      ],
+      "steps": [
+        [
+          "0–4",
+          "Planteatu saioaren galdera. Aurkeztu abiapuntuko zorroa: IBEX 35 indizea (dibidenduak barne), bankuen saskia, eraikuntzaren saskia, Telefónica eta gordailua. Azaldu saski bakoitzak hiru enpresa dituela, pisu berarekin."
+        ],
+        [
+          "4–10",
+          "Bikoteek «Burtsa bost minututan» ataleko bost galderei erantzuten diete. Amaitzean, galdetu: gordailuak % 10 ematen badu eta prezioak % 7 igotzen badira, zenbat irabazten da benetan?"
+        ],
+        [
+          "10–16",
+          "1990eko urtarrilaren 2a. Bi titular gutxienez irakurtzen dituzte, Europako Diru Sistemari buruzkoa barne, eta iragarpenak jasotzen dituzte. Bikote guztiek milioi bat pezeta berdin banatzen dituzte: % 30 indizean, % 15 bankuetan, % 15 eraikuntzan, % 10 Telefónican eta % 30 gordailuan."
+        ],
+        [
+          "16–23",
+          "Lehen txanda ixten dute. 1991ko eta 1992ko urtarrileko txandetan ez dute eragiketarik egiten: arrazoi labur bat idatzi eta txanda itxi. 1992ko irailaren 17ra iristean, zorroak {sep} balio du. Indizea {idx23} jaitsi da urtarriletik, eta {idx03} 1990etik. Eskatu azaltzeko zergatik jaitsi den zorroa indizea baino gutxiago."
+        ],
+        [
+          "23–31",
+          "1992ko irailaren 17a, txanda berezia. Bikote bakoitzak erabakitzen du zorroa mantendu (A), akzio bakoitzean inbertitutakoaren erdia saldu eta dirua gordailuan utzi (B) edo gordailuko diruaren erdiarekin indize gehiago erosi (C). Berretsi aurretik, erabakia babesten duen datu bat eta onartzen duen arrisku bat idazten dituzte. Saiatu gutxienez bi aukera ordezkatuta egon daitezen."
+        ],
+        [
+          "31–39",
+          "Txanda itxi eta 1993ko urtarrileko txandan zorroaren balioa idazten dute, eragiketarik egin gabe. 1994ko urtarrilaren 3an gelditzen dira, 6. txanda irekitzean. Zorroaren balioa idazten dute eta beste aukera bat hautatu zuen bikote batenarekin alderatzen dute."
+        ],
+        [
+          "39–47",
+          "Eztabaida, beheko galderekin. Eskatu lehenik 1992ko irailean zuten datua, eta gero 1993an eta 1994an ikusi duten emaitza."
+        ],
+        [
+          "47–50",
+          "Bikote bakoitzak irteera-esaldi bat idazten du: erabakia errepikatuko luketen, eta 1992ko irailean eskura zegoen zein datutan oinarritzen diren."
+        ]
+      ],
+      "debateTitle": "1994ko eztabaidarako galderak",
+      "debate": [
+        [
+          "1992ko irailean, zein datuk babesten zuen zuen erabakia?",
+          "Eskatu bikote bakoitzari beste bikotearen aukerarentzat ere arrazoi defendagarri bat aurkitzeko. B aukeraren alde: gordailuak % 10 ematen zuen, libera eta lira diru-sistematik atera berriak ziren eta pezeta debaluatu zen. C aukeraren alde: burtsa {idx03} jaitsia zen 1990etik, eta debaluazioak esportazioak merkatzen ditu."
+        ],
+        [
+          "Zerk azal dezake emaitzen arteko aldea?",
+          "Irailetik 1993ko urtarrilera, indizearen aldaketa {idx34} izan zen: lau hilabete geroago, hiru aukerak ia berdin zeuden. 1993an, ordea, {idx45}, atzeraldia eta langabezia handia izan arren: interes-tasak jaisten ari ziren, eta merkatuak aurrera begiratzen du. Irailean inork ez zekien hori: krisiak okerrera egin izan balu, zein aukerak galduko zukeen gutxien?"
+        ],
+        [
+          "Albistea txarra, prezioa gora.",
+          "1993ko urtarrilean, eraikuntzari buruzko albistea txarra zen (92ko obrak amaituta, kontratazioa jaisten). Hala ere, eraikuntzaren saskia {er45} igo zen urte horretan. Galdetu: albiste txar bat ezaguna denean, prezioan dagoeneko jasota dago?"
+        ]
+      ],
+      "collect": "Fitxa jasotzean, begiratu hiru gauzari: datu zehatz bat aipatzen duten, zer atera zitekeen gaizki azaltzen duten, eta iraileko arrazoibidea 1994ko emaitzatik bereizten duten. Bi bikotek erabaki desberdinak har ditzakete eta biak zorroztasunez arrazoitu. Kontuan izan: 1990-1991n sektoreen saskiek IBEXari jarraitzen diote, eta urte barruko zenbait data gutxi gorabeherakoak dira («Nola egin dugu» orria); joera eta ordena fidagarriak dira, ez hamarrenak.",
+      "refs": [
+        {
+          "title": "Erreferentziako balioak",
+          "lead": "Simulagailuaren datuekin kalkulatuta, dibidenduak kobratuta. Ez erakutsi eztabaida amaitu arte: emaitza ez da ebaluatzen. Hamarren batzuk alda daitezke ehunekoak zehatz sartzen ez badira.",
+          "cols": [
+            {
+              "l": "1992ko iraila",
+              "t": 3
+            },
+            {
+              "l": "1993ko urtarrila",
+              "t": 4
+            },
+            {
+              "l": "1994ko urtarrila",
+              "t": 5
+            },
+            {
+              "l": "Aldaketa",
+              "d": [
+                3,
+                5
+              ]
+            }
+          ],
+          "note": "Iraileko erabakitik 1994ko urtarrilera, indizearen aldaketa {idx35} izan zen: indizean diru gehien zuen aukerak (C) lortu zuen igoera handiena, eta akzioen erdia saldu zuenak (B) txikiena. 1993ko urtarrilean aldeak oso txikiak ziren. Kontuan izan: 1990-1991n sektoreen saskiek IBEXari jarraitzen diote, eta urte barruko zenbait data gutxi gorabeherakoak dira («Nola egin dugu» orria); joera eta ordena fidagarriak dira, ez hamarrenak."
+        }
+      ],
+      "sources": [],
+      "sheet": {
+        "brand": "BURTSA LAB / 1990-1999",
+        "url": "btx2-eus.github.io/burtsa-simulagailua/",
+        "pages": [
+          {
+            "title": "Krisian, zer egin?",
+            "blocks": [
+              {
+                "sub": "Binakako lan-fitxa"
+              },
+              {
+                "names": [
+                  "Ezizenak",
+                  "Taldea"
+                ]
+              },
+              {
+                "p": "Batek albisteak irakurri eta datuak aukeratuko ditu. Besteak simulagailua erabiliko du. 1992ko irailean trukatu rolak."
+              },
+              {
+                "h": "1990eko urtarrilaren 2a  /  Abiapuntu bera"
+              },
+              {
+                "p": "Egin hasierako bost galderak. Irakurri bi titular gutxienez, eta jaso simulagailuan indizeari eta erosteko ahalmenari buruzko iragarpenak."
+              },
+              {
+                "alloc": [
+                  [
+                    "Burtsa-indizea",
+                    "% 30 erosi",
+                    "300.000 pta"
+                  ],
+                  [
+                    "Bankuak",
+                    "% 15 erosi",
+                    "150.000 pta"
+                  ],
+                  [
+                    "Eraikuntza",
+                    "% 15 erosi",
+                    "150.000 pta"
+                  ],
+                  [
+                    "Telefónica",
+                    "% 10 erosi",
+                    "100.000 pta"
+                  ],
+                  [
+                    "Gordailua",
+                    "% 30 bertan utzi",
+                    "300.000 pta"
+                  ]
+                ]
+              },
+              {
+                "small": "Aplikatu banaketa bera bikote guztiek. Erosketen zenbatekoek komisioak barne hartzen dituzte."
+              },
+              {
+                "q": "Zein titularrek eragin du zuen iragarpenean? Zergatik?",
+                "n": 1
+              },
+              {
+                "h": "1991 eta 1992ko urtarrila  /  Eragiketarik gabe"
+              },
+              {
+                "p": "Itxi lehen txanda eta irakurri ebazpena. 1991ko eta 1992ko urtarrilean, ez egin eragiketarik: idatzi arrazoi labur bat eta itxi txanda."
+              },
+              {
+                "h": "1992ko irailaren 17a  /  Erabakia hartu"
+              },
+              {
+                "p": "Txanda berezia da. Jaso hiru datu erabakia berretsi aurretik."
+              },
+              {
+                "data": [
+                  "Zorroaren balioa (pta)",
+                  "Indizea, azken txandatik (%)",
+                  "Gordailuaren interesa (%)"
+                ]
+              },
+              {
+                "q": "Markatu aukera bat.",
+                "n": 0
+              },
+              {
+                "opts": [
+                  "A. Mantendu zorroa.",
+                  "B. Saldu akzio bakoitzean inbertitutakoaren % 50; dirua gordailuan geratzen da.",
+                  "C. Erosi indize gehiago gordailuko diruaren % 50ekin."
+                ]
+              },
+              {
+                "q": "Zein datuk babesten du zuen erabakia?",
+                "n": 1
+              },
+              {
+                "q": "Zer gertatuz gero aterako litzateke gaizki zuen erabakia?",
+                "n": 1
+              },
+              {
+                "small": "Idatzi arrazoia simulagailuan ere, eta berretsi erabakia."
+              }
+            ]
+          },
+          {
+            "title": "Zer dakigu 1994ko urtarrilean?",
+            "blocks": [
+              {
+                "h": "1993ko urtarrila eta 1994ko urtarrila  /  Gelditu 6. txandan"
+              },
+              {
+                "p": "1993ko urtarrileko txandan, idatzi zorroaren balioa eta itxi txanda eragiketarik gabe. 1994ko urtarrilaren 3an, jaso balioa eragiketarik egin aurretik. Alderatu beste aukera bat hartu duen bikote batenarekin."
+              },
+              {
+                "table": {
+                  "cols": [
+                    "Bikotea",
+                    "Aukera (A/B/C)",
+                    "1992ko iraila (pta)",
+                    "1993ko urtarrila (pta)",
+                    "1994ko urtarrila (pta)"
+                  ],
+                  "rows": [
+                    "Gure bikotea",
+                    "Beste bikotea"
+                  ]
+                }
+              },
+              {
+                "h": "Eztabaidatu iraileko erabakiak"
+              },
+              {
+                "q": "1. 1992ko irailean, zer zen arrazoizkoa?",
+                "d": "Zein datuk babesten zuen zuen aukera? Eman beste bikotearen aukera babesten zuen arrazoi bat ere."
+              },
+              {
+                "q": "2. Zerk azal dezake emaitzen arteko aldea?",
+                "d": "Alderatu 1993ko eta 1994ko urtarrileko balioak. Irakurri 1993ko ebazpena: zer gertatu zen interes-tasekin?"
+              },
+              {
+                "q": "3. Albiste txarra, prezioa gora. Nola liteke?",
+                "d": "1993ko urtarrilean, eraikuntzari buruzko albistea txarra zen. Begiratu zer gertatu zen eraikuntzaren saskiarekin urte horretan."
+              },
+              {
+                "h": "Amaierako esaldia"
+              },
+              {
+                "p": "Iraileko erabakia mantenduko zenukete? Erantzun esaldi batean, 1992ko irailean eskura zenuten datu bat aipatuta."
+              },
+              {
+                "lines": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "route": "saioa-1990-2",
+      "scenario": "1990",
+      "short": "2. saioa",
+      "kicker": "2. saioa · 50 minutu · 1990-1999",
+      "title": "Herri-kapitalismoa: akzio bat, milaka aurreztaile",
+      "question": "Denek akzio bera erosten dutenean, gehiago erosi behar da?",
+      "lead": "Bikoteek 1994ko urtarrilaren 3ko partidarekin jarraitzen dute. Telefónicak zorroan duen balioa urtez urte jasotzen dute, 1997ko urtarrilean, Estatuak bere azken akzioak saltzen dituenean, erabaki bat hartzen dute, eta 1998ko urriko txanda berezian emaitzak alderatzen dituzte.",
+      "sheetNote": "Ikasleen fitxa euskaraz dago, orrialde bikoitzean inprimatzeko: bat bikote bakoitzeko.",
+      "optHead": "1997ko urtarrileko aukera",
+      "optLabels": {
+        "A": "A · Telefónica mantendu",
+        "B": "B · Telefónica gehiago erosi",
+        "C": "C · Telefónica saldu"
+      },
+      "plan": {
+        "alloc": [
+          [
+            "indizea",
+            30
+          ],
+          [
+            "bankuak",
+            15
+          ],
+          [
+            "eraikuntza",
+            15
+          ],
+          [
+            "telefonica",
+            10
+          ]
+        ],
+        "at": 8,
+        "options": {
+          "A": [],
+          "B": [
+            [
+              "telefonica",
+              "buy",
+              50
+            ]
+          ],
+          "C": [
+            [
+              "telefonica",
+              "sell",
+              100
+            ]
+          ]
+        },
+        "until": 10
+      },
+      "vars": {
+        "t5": {
+          "av": [
+            "A",
+            5,
+            "telefonica"
+          ]
+        },
+        "t6": {
+          "av": [
+            "A",
+            6,
+            "telefonica"
+          ]
+        },
+        "t7": {
+          "av": [
+            "A",
+            7,
+            "telefonica"
+          ]
+        },
+        "t8": {
+          "av": [
+            "A",
+            8,
+            "telefonica"
+          ]
+        },
+        "v8": {
+          "v": [
+            "A",
+            8
+          ]
+        },
+        "tB": {
+          "av": [
+            "B",
+            9,
+            "telefonica"
+          ]
+        },
+        "tel810": {
+          "chg": [
+            "telefonica",
+            8,
+            10
+          ]
+        },
+        "idx810": {
+          "chg": [
+            "indizea",
+            8,
+            10
+          ]
+        },
+        "idx9_10": {
+          "chg": [
+            "indizea",
+            9,
+            10
+          ]
+        },
+        "tel9_10": {
+          "chg": [
+            "telefonica",
+            9,
+            10
+          ]
+        }
+      },
+      "before": [
+        "Bikote bakoitzak aurreko fitxak eta gailu bera behar ditu: partida gailu horretako nabigatzailean gordetzen da.",
+        "Partida galdu duen bikoteak beste bikote baten datuekin lan egin dezake."
+      ],
+      "steps": [
+        [
+          "0–5",
+          "Berrekin partida 1994ko urtarrilaren 3an, 6. txandan. Bikote bakoitzak 1992ko erabakia, idatzi zuen arriskua eta 1994ko zorroaren balioa berreskuratzen ditu."
+        ],
+        [
+          "5–13",
+          "Aurrera egin eragiketarik egin gabe 1994tik 1997ko urtarrilera arte. Txanda bakoitza irekitzean, Telefónicak zorroan duen balioa idazten dute fitxako taulan, enpresari edo pribatizazioei buruzko albiste batekin."
+        ],
+        [
+          "13–22",
+          "1997ko urtarrilaren 2a: Estatuak Telefónicaren gainerako akzioak salduko ditu, eta milaka aurreztaile txikik lehen aldiz erosiko dituzte akzioak. Bikote bakoitzak erabakitzen du Telefónica mantendu (A), gordailuko diruaren erdiarekin Telefónica gehiago erosi (B) edo Telefónica osoa saldu (C). Berretsi aurretik, kalkulatu zenbateko pisua izango lukeen Telefónicak zorroan, eta idatzi datu bat eta arrisku bat."
+        ],
+        [
+          "22–30",
+          "1997ko txanda itxi eta 1998ko urtarrilekoa eragiketarik gabe ixten dute. 1998ko urriaren 8an gelditzen dira, 11. txanda berezia irekitzean: burtsa heren bat inguru jaitsi da uztailetik. Zorroaren balioa eta Telefónicarena idazten dituzte, eta beste aukera bat hautatu zuen bikote batenarekin alderatzen dituzte."
+        ],
+        [
+          "30–44",
+          "Eztabaida, beheko gakoekin: zergatik saldu zuen Estatuak, zer esan nahi du jende askok akzio bera izateak, eta irabazi izanak erabakia ona zela esan nahi duen."
+        ],
+        [
+          "44–50",
+          "Itxi saioaren galderarekin. Bikote bakoitzak esaldi batean erantzuten du, fitxako zifra batekin. Utzi partida 1998ko urrian, eragiketarik egin gabe."
+        ]
+      ],
+      "debateTitle": "Bateratzeko gakoak",
+      "debate": [
+        [
+          "Herri-kapitalismoa.",
+          "Pribatizazioetan Estatuak dirua lortzen zuen defizita murrizteko (euroaren baldintza bat), eta akziodun txiki asko sortzen ziren. Galdetu: zer gertatzen da beldurra zabaltzen denean eta akziodun guztiek batera saldu nahi dutenean? Lotu 1998ko urriko jaitsierarekin."
+        ],
+        [
+          "Kontzentrazioa.",
+          "Simulagailuaren datuekin, Telefónicak zorroan zuen balioa {t5} zen 1994an eta {t8} 1997ko urtarrilean. 1997tik 1998ko urrira, Telefónicaren aldaketa {tel810} izan zen, eta indizearena {idx810}: B aukerak irabazi zuen gehien. Baina 1998ko uztailaren 17tik urriaren 8ra, indizea % 34 jaitsi zen, eta Telefónica ere % 34: jaitsiera orokorrean, denek akzio bera dutenean, akzio horrek ez du babesten. Urtarriletik begiratuta, berriz, indizearen aldaketa {idx9_10} eta Telefónicarena {tel9_10}: erreferentzia-data aukeratzeak aldatzen du ondorioa."
+        ],
+        [
+          "Emaitza ona, erabaki ona?",
+          "Telefónicak igotzen jarraitu zuen 1999an. Hala ere, simulagailutik kanpo, 2000tik 2002ra bere baliorik altuenetik % 70 inguru jaitsi zen. Galdetu: 1997an, zein datuk zioen Telefónicak beste aktiboek baino gehiago igoko zuela? Emaitza ona eta erabaki arrazoitua ez dira gauza bera."
+        ]
+      ],
+      "collect": "Ebaluatu ea bikoteek 1997ko erabakia datu zehatzekin arrazoitzen duten (Telefónicaren pisua zorroan, pribatizazioa, interes-tasen jaitsiera, Latinoamerikako hedapena) ala modan dagoelako bakarrik. 1997ko urtarrilean, A bidean, zorroak {v8} balio zuen. Kontuan izan: 1990-1991n sektoreen saskiek IBEXari jarraitzen diote, eta urte barruko zenbait data gutxi gorabeherakoak dira («Nola egin dugu» orria); joera eta ordena fidagarriak dira, ez hamarrenak.",
+      "refs": [
+        {
+          "title": "Erreferentziako balioak: 1997ko urtarrila",
+          "lead": "Simulagailuaren datuekin kalkulatuta, dibidenduak kobratuta, 1992an zorroa mantenduta (A) eta 1997ra arte eragiketarik egin gabe. 1992an B edo C hautatu zuten bikoteen zorroak beste balio batzuk ditu, baina ordena berdina da.",
+          "cols": [
+            {
+              "l": "1997ko urtarrila",
+              "t": 8
+            },
+            {
+              "l": "1998ko urria",
+              "t": 10
+            },
+            {
+              "l": "Aldaketa",
+              "d": [
+                8,
+                10
+              ]
+            }
+          ],
+          "note": "Telefónicak zorroan zuen balioa A bidean: {t5} (1994), {t6} (1995), {t7} (1996) eta {t8} (1997). B aukeran, 1998ko urtarrilean {tB}. Telefónica gehien zuen aukerak (B) irabazi zuen gehien, eta saldu zuenak (C) gutxien."
+        }
+      ],
+      "sources": [],
+      "sheet": {
+        "brand": "BURTSA LAB / 1990-1999",
+        "url": "btx2-eus.github.io/burtsa-simulagailua/",
+        "pages": [
+          {
+            "title": "Telefónicaren bidea",
+            "blocks": [
+              {
+                "sub": "2. saioa / Binakako lan-fitxa"
+              },
+              {
+                "names": [
+                  "Ezizenak",
+                  "1992ko aukera (A/B/C)"
+                ]
+              },
+              {
+                "h": "1994ko urtarrilaren 3a  /  6. txanda"
+              },
+              {
+                "p": "Jarraitu aurreko partidarekin. Irakurri lehen fitxan 1992an idatzitako arrazoia eta arriskua."
+              },
+              {
+                "h": "1994tik 1997ra  /  Eragiketarik gabe"
+              },
+              {
+                "p": "Mantendu zorroa eta itxi txandak, arrazoi labur batekin. Txanda bakoitza irekitzean, idatzi Telefónicak zuen zorroan duen balioa eta enpresari edo pribatizazioei buruzko albiste bat."
+              },
+              {
+                "table": {
+                  "cols": [
+                    "Data",
+                    "Telefónica zorroan (pta)",
+                    "Albistea, laburki"
+                  ],
+                  "rows": [
+                    "1994ko urtarrila",
+                    "1995eko urtarrila",
+                    "1996ko urtarrila",
+                    "1997ko urtarrila"
+                  ]
+                }
+              },
+              {
+                "h": "1997ko urtarrilaren 2a  /  Erabakia hartu"
+              },
+              {
+                "data": [
+                  "Zorroaren balioa (pta)",
+                  "Telefónica zorroan (pta)",
+                  "Telefónicaren pisua (%)"
+                ]
+              },
+              {
+                "q": "Markatu aukera bat. Mantendu gainerako inbertsioak.",
+                "n": 0
+              },
+              {
+                "opts": [
+                  "A. Mantendu Telefónica.",
+                  "B. Erosi Telefónica gehiago gordailuko diruaren % 50ekin.",
+                  "C. Saldu Telefónica osoa; dirua gordailuan geratzen da."
+                ]
+              },
+              {
+                "q": "Zein datuk babesten du zuen erabakia?",
+                "n": 1
+              },
+              {
+                "q": "Zer gertatuz gero aterako litzateke gaizki zuen erabakia?",
+                "n": 1
+              }
+            ]
+          },
+          {
+            "title": "Denek akzio bera",
+            "blocks": [
+              {
+                "h": "1998ko urriaren 8a  /  Gelditu 11. txandan"
+              },
+              {
+                "p": "Itxi 1997ko eta 1998ko urtarrileko txandak eragiketarik gabe. Txanda berezian, irakurri alerta eta albisteak, eta jaso datuak eragiketarik egin aurretik."
+              },
+              {
+                "table": {
+                  "cols": [
+                    "Bikotea",
+                    "Aukera (A/B/C)",
+                    "1997ko urtarrila (pta)",
+                    "1998ko urria (pta)",
+                    "Telefónica zorroan (pta)"
+                  ],
+                  "rows": [
+                    "Gure bikotea",
+                    "Beste bikotea"
+                  ]
+                }
+              },
+              {
+                "h": "Eztabaidatu"
+              },
+              {
+                "q": "1. Zergatik saldu zituen Estatuak bere akzioak? Zer irabazten du akziodun txiki askok izateak?",
+                "n": 1
+              },
+              {
+                "q": "2. Burtsa heren bat jaitsi da uztailetik. Telefónica gehiago izateak babestu zaituzte?",
+                "d": "Alderatu Telefónicaren eta zorro osoaren aldaketa 1997ko urtarriletik. Alertak dio burtsa zenbat jaitsi den uztailetik: zer gertatu zaio Telefónicari jaitsiera horretan?"
+              },
+              {
+                "q": "3. Irabazi duzuenak, erabaki ona hartu zuen?",
+                "d": "Zein datuk esaten zuen 1997an Telefónicak besteek baino gehiago igoko zuela?"
+              },
+              {
+                "h": "Amaierako esaldia"
+              },
+              {
+                "q": "Denek akzio bera erosten dutenean, gehiago erosi behar da? Erabili fitxako zifra bat."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "route": "saioa-1990-3",
+      "scenario": "1990",
+      "short": "3. saioa",
+      "kicker": "3. saioa · 50 minutu · 1990-1999",
+      "title": "Euroa eta hamarkadaren txostena",
+      "question": "Euroa iristean zenbakiak aldatzen dira; zure aberastasuna ere aldatzen da?",
+      "lead": "Saioa 1998ko urriaren 8an hasten da. Bikoteek 1999ko urtarrilean, euroa jaio den egunean, azken erabaki bat hartzen dute, eta klasearen bigarren erdia txostena interpretatzeko erabiltzen dute: errentagarritasun erreala, dibidenduak, gordailua inflazioaren aurrean eta zorro dibertsifikatua.",
+      "sheetNote": "Ikasleen fitxa euskaraz dago, orrialde bikoitzean inprimatzeko: bat bikote bakoitzeko. 0-6 puntuko errubrika barne hartzen du.",
+      "optHead": "1992ko iraileko aukera",
+      "optLabels": {
+        "A": "A · Zorroa mantendu",
+        "B": "B · Akzioen erdia saldu",
+        "C": "C · Indize gehiago erosi"
+      },
+      "plan": {
+        "alloc": [
+          [
+            "indizea",
+            30
+          ],
+          [
+            "bankuak",
+            15
+          ],
+          [
+            "eraikuntza",
+            15
+          ],
+          [
+            "telefonica",
+            10
+          ]
+        ],
+        "at": 3,
+        "options": {
+          "A": [],
+          "B": [
+            [
+              "indizea",
+              "sell",
+              50
+            ],
+            [
+              "bankuak",
+              "sell",
+              50
+            ],
+            [
+              "eraikuntza",
+              "sell",
+              50
+            ],
+            [
+              "telefonica",
+              "sell",
+              50
+            ]
+          ],
+          "C": [
+            [
+              "indizea",
+              "buy",
+              50
+            ]
+          ]
+        },
+        "until": "end"
+      },
+      "vars": {
+        "dep": {
+          "bench": [
+            "deposit",
+            "final"
+          ]
+        },
+        "inf": {
+          "bench": [
+            "inflation",
+            "final"
+          ]
+        },
+        "bh": {
+          "bench": [
+            "buyHold",
+            "final"
+          ]
+        },
+        "idxp": {
+          "chg": [
+            "indizea",
+            0,
+            12
+          ]
+        },
+        "idxtr": {
+          "trchg": [
+            "indizea",
+            0,
+            12
+          ]
+        },
+        "tel99": {
+          "chg": [
+            "telefonica",
+            11,
+            12
+          ]
+        },
+        "er99": {
+          "chg": [
+            "eraikuntza",
+            11,
+            12
+          ]
+        },
+        "el99": {
+          "chg": [
+            "elektrikoak",
+            11,
+            12
+          ]
+        },
+        "cpi": {
+          "cpi": [
+            0,
+            12
+          ]
+        }
+      },
+      "before": [
+        "Bikote bakoitzak aurreko fitxak eta gailu bera behar ditu: partida gailu horretako nabigatzailean gordetzen da.",
+        "Partida galdu duen bikoteak beste bikote baten datuekin lan egin dezake."
+      ],
+      "steps": [
+        [
+          "0–5",
+          "Berrekin partida 11. txandan (1998ko urriaren 8a). Berreskuratu aurreko saioko ondorioa: Telefónica gehiago izateak babestu zituen jaitsieran?"
+        ],
+        [
+          "5–8",
+          "Itxi 1998ko urriko txanda eragiketarik egin gabe, arrazoi labur batekin. Gelditu 1999ko urtarrilaren 4an."
+        ],
+        [
+          "8–17",
+          "Euroa jaio da: euro bat 166,386 pezeta da, eta simulagailuak eurotan erakusten ditu zenbatekoak. Galdetu: zorroaren zenbakia aldatu da; zuen aberastasuna ere bai? Gero, irakurri albisteak eta bikote bakoitzak erabakitzen du zorroa mantendu ala eragiketa bakarra egin, datu bat eta arrisku bat idatzita."
+        ],
+        [
+          "17–22",
+          "Itxi azken txanda eta sakatu «Txostena ikusi». Bilatu azken saldoa, urteko errentagarritasun erreala eta jaitsierarik handiena."
+        ],
+        [
+          "22–31",
+          "Alderatu zuen zorroa «Zorro dibertsifikatua»rekin eta «Indizea erosi eta mantendu» lerroekin. Gero, alderatu gordailuaren azken saldoa inflazioaren atalasearekin, erosteko ahalmena mantendu zuen jakiteko."
+        ],
+        [
+          "31–42",
+          "«Aztertu berriro zure bi erabaki» atalean, aukeratu 1992ko iraila eta 1997ko urtarrila. Erabaki bakoitzerako, idatzi zer gertatu zen eta erantzun: «Une hartan zenuten informazioa kontuan hartuta, berdin erabakiko zenukete?». Arrazoitu erantzuna txanda hartan eskura zegoen datu batekin."
+        ],
+        [
+          "42–50",
+          "Bikote bakoitzak arrisku-arau bat idazten du hurrengo partidarako, txosteneko zifra bati lotzen dio eta fitxa ematen du."
+        ]
+      ],
+      "debateTitle": "Bateratzeko datuak",
+      "debate": [
+        [
+          "Euroa.",
+          "1.000.000 pezeta 6.010,12 euro dira: zenbakia aldatzen da, baina ez aberastasuna. Erosteko ahalmena aldatzen duena inflazioa da: hamarkadan prezioak {cpi} igo ziren."
+        ],
+        [
+          "Dibidenduak eta gordailua.",
+          "Hamarkadan IBEX 35aren puntuen aldaketa {idxp} izan zen, baina dibidenduak barne {idxtr}; horregatik amaitu zuen «Indizea erosi eta mantendu (dibidenduak berrinbertituta)» lerroak {bh}-rekin. Gordailua {dep}-rekin amaitu zen, eta hasierako erosteko ahalmena mantentzeko {inf} behar ziren: interesak inflazioa baino handiagoak izan ziren hamarkada osoan."
+        ],
+        [
+          "1999: sektore bakoitza bere bidetik.",
+          "Azken urtean Telefónicaren aldaketa {tel99} izan zen, elektrikoena {el99} eta eraikuntzarena {er99}. Galdetu: zein zorrok jasan zituen hobeto alde horiek? Hori da dibertsifikazioaren funtzioa."
+        ]
+      ],
+      "collect": "Fitxa jasotzean, erabili beheko errubrika. Arrazoibidearen irizpidean, begiratu ea erabakiak orduko datu batekin arrazoitzen dituzten eta arrazoia emaitzatik bereizten duten. Kontuan izan: 1990-1991n sektoreen saskiek IBEXari jarraitzen diote, eta urte barruko zenbait data gutxi gorabeherakoak dira («Nola egin dugu» orria); joera eta ordena fidagarriak dira, ez hamarrenak.",
+      "rubric": {
+        "title": "Errubrika laburra · 6 puntu",
+        "cols": [
+          "Irizpidea",
+          "0 puntu",
+          "1 puntu",
+          "2 puntu"
+        ],
+        "rows": [
+          [
+            "Errentagarritasuna eta arriskua",
+            "Datuak falta dira edo nahasi ditu.",
+            "Adierazle bat zuzen alderatu du.",
+            "Urteko errentagarritasun erreala eta jaitsierarik handiena zuzen alderatu ditu."
+          ],
+          [
+            "Erosteko ahalmena",
+            "Saldoa eta erosteko ahalmena nahasi ditu edo ez du azaldu.",
+            "Inflazioaren atalasea identifikatu du.",
+            "Gordailua atalasearekin alderatu du eta ondorioa azaldu du."
+          ],
+          [
+            "Erabakien arrazoibidea",
+            "Emaitzaren arabera soilik epaitu ditu edo ez ditu azaldu.",
+            "Erabaki bat orduko datu batekin arrazoitu du.",
+            "Bi erabakiak orduko datuekin arrazoitu ditu eta arrazoia emaitzatik bereizi du."
+          ]
+        ]
+      },
+      "refs": [
+        {
+          "title": "Erreferentziako balioak: zuen zorroa eta zorro dibertsifikatua",
+          "lead": "Simulagailuaren datuekin kalkulatuta, dibidenduak kobratuta, 1992ko irailean zorroa mantenduta (A) eta gero eragiketarik egin gabe (1997an eta 1999an ere ez). Beste eragiketa batzuk egin dituzten bikoteen zifrak desberdinak izango dira.",
+          "cols": [
+            {
+              "l": "Azken balioa",
+              "r": "final"
+            },
+            {
+              "l": "Erreala/urte",
+              "r": "realAnnual"
+            },
+            {
+              "l": "Jaitsiera max.",
+              "r": "drawdown"
+            },
+            {
+              "l": "Dibertsif.: azken balioa",
+              "dv": "final"
+            },
+            {
+              "l": "Dibertsif.: erreala/urte",
+              "dv": "realAnnual"
+            },
+            {
+              "l": "Dibertsif.: jaitsiera max.",
+              "dv": "drawdown"
+            }
+          ],
+          "note": "Dibertsif.: zorro dibertsifikatua. Erreala/urte: urteko errentagarritasun erreala. Jaitsiera max.: baliorik altuenetik izandako jaitsierarik handiena. Gordailua: {dep}. Inflazioaren atalasea: {inf}."
+        }
+      ],
+      "sources": [],
+      "sheet": {
+        "brand": "BURTSA LAB / 1990-1999",
+        "url": "btx2-eus.github.io/burtsa-simulagailua/",
+        "pages": [
+          {
+            "title": "Zer dio hamarkadaren txostenak?",
+            "blocks": [
+              {
+                "sub": "3. saioa / Binakako lan-fitxa"
+              },
+              {
+                "names": [
+                  "Ezizenak",
+                  "Taldea"
+                ]
+              },
+              {
+                "h": "1999ko urtarrilaren 4a  /  Euroa eta azken erabakia"
+              },
+              {
+                "p": "Jarraitu aurreko partidarekin. Itxi 1998ko urriko txanda eragiketarik gabe. Euroa jaio da: zenbatekoak eurotan ikusiko dituzue."
+              },
+              {
+                "fields": [
+                  "Zorroaren balioa (€)",
+                  "Pezetatan (× 166,386)"
+                ]
+              },
+              {
+                "checks": [
+                  "Mantendu",
+                  "Saldu",
+                  "Erosi"
+                ]
+              },
+              {
+                "fields": [
+                  "Aktiboa eta ehunekoa, eragiketarik egin baduzue"
+                ]
+              },
+              {
+                "q": "Zein datuk babesten du zuen erabakia?",
+                "n": 1
+              },
+              {
+                "q": "Zer gertatuz gero aterako litzateke gaizki zuen erabakia?",
+                "n": 1
+              },
+              {
+                "small": "Idatzi arrazoia simulagailuan, berretsi erabakia eta ireki azken txostena."
+              },
+              {
+                "h": "Bi zorro alderatu"
+              },
+              {
+                "p": "Bilatu «Eta dirua banatu izan bazenu?» atala. Jaso bi zorroen emaitzak."
+              },
+              {
+                "table": {
+                  "cols": [
+                    "Zorroa",
+                    "Azken balioa (€)",
+                    "Urteko errentagarritasun erreala (%)",
+                    "Jaitsierarik handiena, txanden artean (%)"
+                  ],
+                  "rows": [
+                    "Zuen zorroa",
+                    "Zorro dibertsifikatua"
+                  ]
+                }
+              },
+              {
+                "small": "Zorro dibertsifikatuak zuen zorroaren burtsako pisu bera du txanda bakoitzean. Burtsan jarritako dirua berdin banatzen da aktiboen artean, eta komisioak ez dira kontuan hartzen."
+              },
+              {
+                "q": "Zein zorro izan da errentagarriagoa? Zeinek izan du jaitsierarik handiena? Erabili txosteneko ehunekoak."
+              },
+              {
+                "q": "Gordailuak erosteko ahalmena mantendu al du?",
+                "n": 0
+              },
+              {
+                "fields": [
+                  "Gordailuaren azken balioa (€)",
+                  "Inflazioaren atalasea (€)"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Bi erabaki, bi une",
+            "blocks": [
+              {
+                "p": "Txostenean, ireki «Aztertu berriro zure bi erabaki». Hautatu 1992ko iraila eta 1997ko urtarrila. Bete hausnarketa simulagailuan ere."
+              },
+              {
+                "h": "1992ko iraila"
+              },
+              {
+                "fields": [
+                  "Erabakia eta hurrengo aldiko emaitza"
+                ]
+              },
+              {
+                "q": "Une hartan zenuten informazioa kontuan hartuta, berdin erabakiko zenukete? Aipatu garai hartako datu bat."
+              },
+              {
+                "h": "1997ko urtarrila"
+              },
+              {
+                "fields": [
+                  "Erabakia eta hurrengo aldiko emaitza"
+                ]
+              },
+              {
+                "q": "Une hartan zenuten informazioa kontuan hartuta, berdin erabakiko zenukete? Aipatu garai hartako datu bat."
+              },
+              {
+                "h": "Euroa"
+              },
+              {
+                "q": "Euroa iristean zuen zorroaren zenbakia aldatu zen. Zuen aberastasuna ere aldatu zen? Zerk aldatzen du benetan erosteko ahalmena?",
+                "n": 1
+              },
+              {
+                "h": "Hurrengo partidarako araua"
+              },
+              {
+                "p": "Zer arau jarriko zeniokete zeuen buruari arriskua kudeatzeko? Lotu araua txosteneko datu bati."
+              },
+              {
+                "lines": 2
+              },
+              {
+                "h": "Errubrika laburra"
+              },
+              {
+                "small": "Markatu maila bat irizpide bakoitzeko."
+              },
+              {
+                "rubric": {
+                  "cols": [
+                    "Irizpidea",
+                    "0 puntu",
+                    "1 puntu",
+                    "2 puntu"
+                  ],
+                  "rows": [
+                    [
+                      "Errentagarritasuna eta arriskua",
+                      "Datuak falta dira edo nahasi ditu.",
+                      "Adierazle bat zuzen alderatu du.",
+                      "Urteko errentagarritasun erreala eta jaitsierarik handiena zuzen alderatu ditu."
+                    ],
+                    [
+                      "Erosteko ahalmena",
+                      "Saldoa eta erosteko ahalmena nahasi ditu edo ez du azaldu.",
+                      "Inflazioaren atalasea identifikatu du.",
+                      "Gordailua atalasearekin alderatu du eta ondorioa azaldu du."
+                    ],
+                    [
+                      "Erabakien arrazoibidea",
+                      "Emaitzaren arabera soilik epaitu ditu edo ez ditu azaldu.",
+                      "Erabaki bat orduko datu batekin arrazoitu du.",
+                      "Bi erabakiak orduko datuekin arrazoitu ditu eta arrazoia emaitzatik bereizi du."
+                    ]
+                  ]
+                }
+              },
+              {
+                "total": [
+                  "Guztira",
+                  "/ 6"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "route": "saioa-1980",
       "scenario": "1980",
       "short": "1. saioa",

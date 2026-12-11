@@ -561,9 +561,63 @@
     return errors;
   }
 
+  // ---------- Irakaslearen panela: inportatutako partidak ----------
+  /** Inportatutako partidaren gakoa: partidaren identifikatzailea; fitxategi zaharretan, edukiaren hatz-marka. */
+  function importKey(o) {
+    if (o.sim || o.example) return `${o.alias}|${o.savedAt || ''}`;
+    if (o.state.gameId) return `g:${o.state.gameId}`;
+    const str = [o.alias, o.scenarioId, JSON.stringify((o.state.decisions || []).map((d) => [d.turn, d.reason, (d.orders || []).map((x) => [x.asset, x.side, x.pct])]))].join('|');
+    let h = 0x811c9dc5;
+    for (let k = 0; k < str.length; k++) { h ^= str.charCodeAt(k); h = Math.imul(h, 0x01000193) >>> 0; }
+    return `c:${o.scenarioId}:${h.toString(36)}`;
+  }
+  function rowGameId(r) { return r.gameId || (typeof r.id === 'string' && r.id.startsWith('g:') ? r.id.slice(2) : null); }
+  /** Bi errenkada partida bera diren: identifikatzaile berarekin, edo (errenkada zaharretan) ezizen, eszenatoki eta erabaki berekin. */
+  function sameGame(a, b) {
+    if (a.sim || a.example || b.sim || b.example) return a.id === b.id;
+    if (a.scenarioId !== b.scenarioId) return false;
+    const ga = rowGameId(a), gb = rowGameId(b);
+    if (ga && gb) return ga === gb;
+    if (a.id === b.id) return true;
+    if (a.alias !== b.alias) return false;
+    // Esportazio zaharrago batek erabaki gutxiago ditu: laburrenaren erabaki guztiek bat etorri behar dute (data eta arrazoia).
+    const da = a.decisions || [], db = b.decisions || [];
+    const n = Math.min(da.length, db.length);
+    if (!n) return false;
+    for (let k = 0; k < n; k++) if (da[k].turn !== db[k].turn || da[k].date !== db[k].date || da[k].reason !== db[k].reason) return false;
+    return da.slice(0, n).some((d) => String(d.reason || '').trim());
+  }
+  /** a hobea den b baino: aurrerapena, gero esportazio berriena (bi datak badaude), gero lan idatzi gehiena. */
+  function betterRow(a, b) {
+    const work = (r) => [reflectionsDone(r), Object.keys(r.selfEval || {}).length, (r.decisions || []).filter((d) => d.explanation).length, (r.decisions || []).reduce((x, d) => x + String(d.reason || '').length, 0)];
+    const cmp = (x, y) => { for (let k = 0; k < x.length; k++) if (x[k] !== y[k]) return x[k] - y[k]; return 0; };
+    let c = cmp([a.finished ? 1 : 0, (a.decisions || []).length], [b.finished ? 1 : 0, (b.decisions || []).length]);
+    if (c) return c > 0;
+    if (a.exportedAt && b.exportedAt && a.exportedAt !== b.exportedAt) return a.exportedAt > b.exportedAt;
+    return cmp(work(a), work(b)) > 0;
+  }
+  /** Errenkada berria panelean sartu: partida bera bada, errenkada bakarra geratzen da (onena), identifikatzaile berriarekin. */
+  function mergeImported(rows, row) {
+    const same = rows.filter((r) => sameGame(r, row));
+    if (!same.length) return { rows: rows.concat(row), dup: false };
+    const keep = [row, ...same].reduce((a, b) => (betterRow(b, a) ? b : a));
+    const gid = [row, ...same].map(rowGameId).find(Boolean) || null;
+    const merged = Object.assign({}, keep, { gameId: gid, id: gid ? `g:${gid}` : keep.id });
+    const at = rows.indexOf(same[0]);
+    const out = rows.filter((r) => !same.includes(r));
+    out.splice(at, 0, merged);
+    return { rows: out, dup: true };
+  }
+  /** Mediana; zenbaki ez direnak baztertuta. */
+  function median(values) {
+    const v = values.filter((x) => Number.isFinite(x)).sort((a, b) => a - b);
+    const n = v.length, mid = Math.floor(n / 2);
+    return !n ? null : n % 2 ? v[mid] : (v[mid - 1] + v[mid]) / 2;
+  }
+
   return {
     EUR_PTA, NEWS_TYPES, parseCSV, buildData, yearFrac, commissionFor, assetValues, totalValue, realValue,
     isEuro, ptaToEur, newGame, previewOrders, applyDecisions, closeTurn, simulate, benchmarks, annualized,
-    maxDrawdown, report, summary, direction, checkPrediction, periodBreakdown, gameBreakdown, suggestReflection, reflectionsDone, diversification, unlockCode, dataFingerprint, yearSuffix, formatNumber, formatPct, formatDate, validate
+    maxDrawdown, report, summary, direction, checkPrediction, periodBreakdown, gameBreakdown, suggestReflection, reflectionsDone, diversification, unlockCode, dataFingerprint, importKey, sameGame, betterRow, mergeImported, median, yearSuffix, formatNumber, formatPct, formatDate, validate
   };
 });
