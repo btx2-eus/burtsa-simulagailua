@@ -366,3 +366,82 @@ test('dena galduta (100 % Popularren): txostenean ez dago NaN-ik', () => {
   assert.ok(r.justifications.some((j) => j.portfolioNA && j.portfolioChange === null));
   assert.ok(E.suggestReflection(s, sc, d).every((t) => r.justifications.find((j) => j.turn === t).portfolioChange != null));
 });
+
+// ---------- Irakaslearen panela: inportazioak ----------
+const dec = (k, reason = `arrazoia ${k}`) => ({ turn: k, date: sc0.turns[k].date, reason, prediction: null, explanation: '' });
+const row = (o) => Object.assign({ alias: 'Ane', scenarioId: '1990', finished: false, sim: false, example: false, summary: null, decisions: [dec(0), dec(1)], reflection: [], selfEval: null, gameId: null, exportedAt: null }, o);
+const refl = (n) => [{ turn: 0, verdict: 'keep', why: 'bai' }, { turn: 1, verdict: 'change', why: 'ez' }].slice(0, n);
+
+test('panela: partida bera bi aldiz inportatuta, errenkada bakarra', () => {
+  let rows = [];
+  rows = E.mergeImported(rows, row({ id: 'g:x', gameId: 'x' })).rows;
+  const m = E.mergeImported(rows, row({ id: 'g:x', gameId: 'x' }));
+  assert.equal(m.dup, true);
+  assert.equal(m.rows.length, 1);
+});
+
+test('panela: esportazio zaharrago batek ez ditu hausnarketak ezabatzen', () => {
+  const t1 = '2026-12-11T10:00:00.000Z', t2 = '2026-12-11T11:00:00.000Z';
+  const full = row({ id: 'g:x', gameId: 'x', finished: true, reflection: refl(2), exportedAt: t2 });
+  const early = row({ id: 'g:x', gameId: 'x', finished: true, reflection: [], exportedAt: t1 });
+  let rows = E.mergeImported([], full).rows;
+  rows = E.mergeImported(rows, early).rows;
+  assert.equal(E.reflectionsDone(rows[0]), 2);
+  // Ordena aldatuta ere bai: berriena gordetzen da.
+  rows = E.mergeImported(E.mergeImported([], early).rows, full).rows;
+  assert.equal(E.reflectionsDone(rows[0]), 2);
+  // Datarik gabeko fitxategi zaharrak: lan gehien duena.
+  const a = row({ id: 'c:1', finished: true, reflection: refl(1) }), b = row({ id: 'c:2', finished: true, reflection: [] });
+  rows = E.mergeImported(E.mergeImported([], a).rows, b).rows;
+  assert.equal(rows.length, 1);
+  assert.equal(E.reflectionsDone(rows[0]), 1);
+});
+
+test('panela: aurrerapena data baino garrantzitsuagoa da', () => {
+  const late = row({ id: 'g:x', gameId: 'x', decisions: [dec(0)], exportedAt: '2026-12-11T12:00:00.000Z' });
+  const more = row({ id: 'g:x', gameId: 'x', decisions: [dec(0), dec(1), dec(2)], exportedAt: '2026-12-11T09:00:00.000Z' });
+  const rows = E.mergeImported(E.mergeImported([], more).rows, late).rows;
+  assert.equal(rows[0].decisions.length, 3);
+});
+
+test('panela: aurreko bertsioko errenkadak partida berarekin bateratzen dira', () => {
+  const legacy = row({ id: 'Ane|09:00', decisions: [dec(0)] });
+  const fresh = row({ id: 'g:x', gameId: 'x', decisions: [dec(0), dec(1)] });
+  const m = E.mergeImported([legacy], fresh);
+  assert.equal(m.dup, true);
+  assert.equal(m.rows.length, 1);
+  assert.equal(m.rows[0].id, 'g:x');
+  // Bi errenkada zahar eta berri bat: denak bat.
+  const m2 = E.mergeImported([legacy, row({ id: 'c:zz', decisions: [dec(0), dec(1)] })], fresh);
+  assert.equal(m2.rows.length, 1);
+});
+
+test('panela: ezizen bera baina beste partida bat bada, ez dira bateratzen', () => {
+  const a = row({ id: 'g:x', gameId: 'x' }), b = row({ id: 'g:y', gameId: 'y' });
+  assert.equal(E.mergeImported([a], b).rows.length, 2);
+  // Errenkada zaharra, erabaki desberdinekin.
+  const legacy = row({ id: 'Ane|09:00', decisions: [dec(0, 'beste arrazoi bat')] });
+  assert.equal(E.mergeImported([legacy], a).rows.length, 2);
+  // Arrazoirik gabeko erabakiak: ez dago nahikoa daturik bateratzeko.
+  const empty = row({ id: 'Ane|10:00', decisions: [dec(0, '')] });
+  assert.equal(E.mergeImported([empty], row({ id: 'c:q', decisions: [dec(0, '')] })).rows.length, 2);
+  // Beste eszenatoki bat edo beste ezizen bat.
+  assert.equal(E.mergeImported([row({ id: 'Ane|1' })], row({ id: 'c:2', scenarioId: '2010' })).rows.length, 2);
+  assert.equal(E.mergeImported([row({ id: 'Ane|1' })], row({ id: 'c:3', alias: 'Jon' })).rows.length, 2);
+  // Simulatutako ikasleak ez dira benetakoekin nahasten.
+  assert.equal(E.mergeImported([row({ id: 'Ane|1', sim: true })], row({ id: 'c:4' })).rows.length, 2);
+});
+
+test('panela: fitxategi zaharren gakoa edukiaren araberakoa da', () => {
+  const o = { alias: 'Ane', scenarioId: '1990', state: { decisions: [{ turn: 0, reason: 'a', orders: [{ asset: 'indizea', side: 'buy', pct: 50 }] }] } };
+  assert.equal(E.importKey(o), E.importKey(JSON.parse(JSON.stringify(o))));
+  assert.notEqual(E.importKey(o), E.importKey({ ...o, alias: 'Jon' }));
+  assert.equal(E.importKey({ ...o, state: { ...o.state, gameId: 'abc' } }), 'g:abc');
+});
+
+test('panela: mediana bikoitia eta zenbaki ez direnak', () => {
+  assert.equal(E.median([]), null);
+  assert.equal(E.median([3, 1, 2]), 2);
+  assert.equal(E.median([4, 1, 3, 2]), 2.5);
+  assert.equal(E.median([1, NaN, 3, null, undefined]), 2);
+});
