@@ -30,6 +30,8 @@ h3 { font-size: 17px; font-weight: 700; }
 p { margin: 0 0 var(--s3); }
 button, input, select, textarea { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
+/* Pantaila aldatzean programaz fokatutako izenburuak: fokua bai, markorik ez. */
+h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, .mast[tabindex="-1"]:focus, main[tabindex="-1"]:focus { outline: none; }
 .sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .skip { position: absolute; left: var(--s4); top: -60px; z-index: 50; background: var(--gold); color: var(--navy); padding: var(--s2) var(--s4); border-radius: var(--r-s); font-weight: 700; }
 .skip:focus { top: var(--s2); }

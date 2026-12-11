@@ -13,6 +13,7 @@ const E = require(join(root, 'src/engine.js'));
 const catalog = JSON.parse(src('data/scenarios.json'));
 const series = E.parseCSV(src('data/series.csv'));
 const macro = E.parseCSV(src('data/macro.csv'));
+const known = E.parseCSV(src('data/known.csv'));
 const news = JSON.parse(src('data/news.json'));
 const sources = JSON.parse(src('data/sources.json'));
 const glossary = JSON.parse(src('data/glossary.json'));
@@ -21,7 +22,7 @@ const guide = JSON.parse(src('data/guide.json'));
 const appJs = src('app.js');
 
 // 1. Datuen balidazioa
-const errors = E.validate({ scenarios: catalog.scenarios, assets: catalog.assets, series, macro, news, sources, glossary });
+const errors = E.validate({ scenarios: catalog.scenarios, assets: catalog.assets, series, macro, known, news, sources, glossary });
 
 // 2. Interfazeko testu guztiak eu.json-en daude?
 // Gidako adibide-partidak: eszenatokiko aktiboak eta txanda kopurua.
@@ -68,7 +69,7 @@ const favSvg = 'data:image/svg+xml,' + encodeURIComponent(src('img/favicon.svg')
 const favPng = 'data:image/png;base64,' + readFileSync(join(root, 'src/img/favicon-180.png')).toString('base64');
 const favApple = 'data:image/png;base64,' + readFileSync(join(root, 'src/img/apple-touch-icon.png')).toString('base64');
 const favicon = `<link rel="icon" type="image/svg+xml" href="${favSvg}">\n<link rel="icon" type="image/png" sizes="180x180" href="${favPng}">\n<link rel="apple-touch-icon" href="${favApple}">`;
-const data = { catalog, series, macro, news, sources, glossary, eu, guide, logo, testData: series.some((r) => r.reliability === 'proba' || r.reliability === 'hurbilekoa') };
+const data = { catalog, series, macro, known, news, sources, glossary, eu, guide, logo, testData: series.some((r) => r.reliability === 'proba' || r.reliability === 'hurbilekoa') };
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
 const html = src('index.template.html')
   .replace('<!--FAVICON-->', () => favicon)
