@@ -79,6 +79,7 @@ node tools/datuak-1980.mjs          # 1980-1989ko errenkadak (tools/raw/urrea-19
 node tools/datuak-1990.mjs          # series.csv eta macro.csv: 1990-1999ko errenkadak
 node tools/datuak-2010.mjs          # 2010-2019ko errenkadak (tools/raw/*.csv irakurtzen ditu)
 node tools/datuak-2020.mjs          # 2020-2025eko errenkadak
+node tools/datuak-ezagunak.mjs      # known.csv: txanda bakoitzean argitaratuta zegoen azken KPIa eta tasa (macro.csv aldatu ondoren)
 ```
 
 | Bidea | Edukia |

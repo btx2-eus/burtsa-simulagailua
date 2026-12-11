@@ -39,7 +39,7 @@
     return { reliability: rel, mixed: Object.keys(counts).length > 1, counts, source };
   }
 
-  function buildData(sc, seriesRows, macroRows) {
+  function buildData(sc, seriesRows, macroRows, knownRows) {
     const dates = sc.turns.map((t) => t.date);
     const price = {}, tr = {}, meta = {};
     for (const a of sc.assets) {
@@ -65,11 +65,17 @@
       rate[i] = r ? +r.deposit_rate : NaN;
       if (r) usedM.push(r);
     });
+    // Erabakitzeko unean argitaratuta zegoen azken datua (known.csv). Emaitzak cpi eta rate-rekin kalkulatzen dira;
+    // hauek erakusteko bakarrik dira. Daturik ez badago, emaitzakoak erabiltzen dira.
+    const known = dates.map((d, i) => {
+      const k = (knownRows || []).find((x) => x.date === d);
+      return k ? { cpi: +k.cpi_known, cpiMonth: k.cpi_known_month, rate: +k.rate_known, ratePeriod: k.rate_known_period || '' } : { cpi: cpi[i], cpiMonth: '', rate: rate[i], ratePeriod: '' };
+    });
     const macroMeta = {
       cpi: aggMeta(usedM, usedM[0] && 'cpi_reliability' in usedM[0] ? 'cpi_reliability' : 'reliability', usedM[0] && 'cpi_source' in usedM[0] ? 'cpi_source' : 'source'),
       rate: aggMeta(usedM, usedM[0] && 'rate_reliability' in usedM[0] ? 'rate_reliability' : 'reliability', usedM[0] && 'rate_source' in usedM[0] ? 'rate_source' : 'source')
     };
-    return { dates, price, tr, cpi, rate, meta, macroMeta };
+    return { dates, price, tr, cpi, rate, known, meta, macroMeta };
   }
 
   // ---------- Kalkulu-laguntzak ----------
@@ -156,6 +162,8 @@
       const amount = Math.round(u * p);
       if (amount <= 0) { lines.push({ asset: o.asset, side: 'sell', pct, amount: 0, commission: 0, error: 'nothingToSell' }); continue; }
       const commission = commissionFor(sc, amount);
+      // Salmentak ezin du komisioa ordaindu: ez da egiten (bestela gordailua negatibo gera liteke).
+      if (amount <= commission) { lines.push({ asset: o.asset, side: 'sell', pct, amount: 0, commission: 0, error: 'tooSmall' }); continue; }
       units[o.asset] -= u;
       if (pct >= 100) units[o.asset] = 0;
       cash += amount - commission;
@@ -323,7 +331,9 @@
       const nextH = state.history.find((h) => h.turn === d.turn + 1);
       return {
         turn: d.turn, date: d.date, reason: d.reason, orders: d.orders, prediction: d.prediction || null, explanation: d.explanation || '',
-        portfolioChange: nextH ? nextH.total / d.after.total - 1 : null,
+        // Erabakiaren ondoren zorroak 0 balio badu, hurrengo aldiaren aldaketa ezin da kalkulatu.
+        portfolioChange: nextH && d.after.total > 0 ? nextH.total / d.after.total - 1 : null,
+        portfolioNA: !!nextH && !(d.after.total > 0),
         assetChanges: Object.fromEntries(d.orders.map((o) => [o.asset, data.price[o.asset][d.turn + 1] / data.price[o.asset][d.turn] - 1]))
       };
     });
@@ -409,7 +419,12 @@
   }
   /** Osatutako hausnarketak: erabakia (mantendu/aldatu) eta zergatia idatzita. */
   function reflectionsDone(state) {
-    return (state.reflection || []).filter((x) => x && x.verdict && String(x.why || '').trim()).length;
+    // Erabaki bera bi aldiz hausnartuta, behin bakarrik zenbatzen da.
+    const seen = new Set();
+    return (state.reflection || []).filter((x) => {
+      if (!x || !x.verdict || !String(x.why || '').trim() || seen.has(x.turn)) return false;
+      seen.add(x.turn); return true;
+    }).length;
   }
 
   // ---------- Txanda gidatua: iragarpenak ----------
@@ -496,7 +511,7 @@
   // ---------- Balidatzailea ----------
   function validate(bundle) {
     const errors = [];
-    const { scenarios, assets, series, macro, news, sources, glossary } = bundle;
+    const { scenarios, assets, series, macro, known, news, sources, glossary } = bundle;
     const srcIds = new Set(sources.map((s) => s.id));
     for (const sc of scenarios.filter((x) => x.available)) {
       const dates = sc.turns.map((t) => t.date);
@@ -514,6 +529,11 @@
         }
       }
       for (const d of dates) {
+        if (known) {
+          const k = known.find((x) => x.date === d);
+          if (!k || !isFinite(+k.cpi_known) || !isFinite(+k.rate_known)) errors.push(`${sc.id}: known.csv: daturik ez ${d} datan`);
+          else if (!(k.cpi_known_month < d.slice(0, 7)) || (/^\d{4}-\d\d$/.test(k.rate_known_period) && !(k.rate_known_period < d.slice(0, 7))) || (/^\d{4}$/.test(k.rate_known_period) && !(k.rate_known_period < d.slice(0, 4)))) errors.push(`${sc.id}: known.csv: ${d} datako datua ez da aurretik argitaratutakoa`);
+        }
         const r = macro.find((x) => x.date === d);
         if (!r || !isFinite(+r.cpi) || !isFinite(+r.deposit_rate)) errors.push(`${sc.id}: makro-daturik ez ${d} datan`);
         else {

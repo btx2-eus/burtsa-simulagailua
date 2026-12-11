@@ -33,7 +33,7 @@
   const dataCache = {};
   function scenario(id) { return CAT.scenarios.find((s) => s.id === id); }
   function dataFor(sc) {
-    if (!dataCache[sc.id]) dataCache[sc.id] = E.buildData(sc, D.series, D.macro);
+    if (!dataCache[sc.id]) dataCache[sc.id] = E.buildData(sc, D.series, D.macro, D.known);
     return dataCache[sc.id];
   }
   // Zenbatekoak unitate osotan daude: pezetak (PTA eszenatokiak) edo euro-zentimoak (EUR eszenatokiak).
@@ -283,11 +283,20 @@
     else html = G ? { eszena: renderScene, sarrera: renderIntro, blokeoa: renderLock, txanda: renderTurn, ebazpena: renderResolution, txostena: renderReport }[G.view]() : renderHome();
     app.innerHTML = html;
     const main = document.getElementById('main');
-    if (main && r !== lastRoute + ':' + (G?.view || '')) main.classList.add('enter');
-    lastRoute = r + ':' + (G?.view || '');
+    const key = r + ':' + (G?.view || '');
+    const changed = key !== lastRoute;
+    if (main && changed) main.classList.add('enter');
+    lastRoute = key;
     mountCharts();
     afterRender();
     window.scrollTo(0, 0);
+    // Pantaila aldatzean fokua ez da <body>-n galtzen: pantaila berriaren izenburura eramaten da (teklatua eta irakurgailuak).
+    const ae = document.activeElement;
+    if (changed && (!ae || ae === document.body || !ae.isConnected)) {
+      // Txandan ez dago h1-ik: egunkariaren goiburua (data eta txanda) da pantailaren izenburua.
+      const h = main?.querySelector('h1') || main?.querySelector('.mast, h2') || main;
+      if (h) { if (!h.hasAttribute('tabindex')) h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+    }
   }
   let lastRoute = '';
 
@@ -567,7 +576,7 @@
       if (f > 0.0005) arcs += `<circle cx="66" cy="66" r="${R}" fill="none" stroke="${p.color}" stroke-width="20" stroke-dasharray="${(f * C).toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-acc * C).toFixed(2)}" transform="rotate(-90 66 66)"/>`;
       acc += f;
     }
-    const invested = 1 - parts[parts.length - 1].v / tot;
+    const invested = parts.some((p) => p.v > 0) ? 1 - parts[parts.length - 1].v / tot : 0;
     const leg = parts.filter((p) => p.v > 0 || p.k === 'gordailua').map((p) => `<li><span class="dot" style="background:${p.color}" aria-hidden="true"></span><span>${esc(p.name)}</span><span class="num">${esc(money(p.v, date))}</span><span class="num">${esc(pctU(p.v / tot))}</span></li>`).join('');
     return `${preview ? `<span class="pv-flag">${esc(t('turn.donut.preview'))}</span>` : ''}
       <div class="donut-wrap"><svg class="donut" viewBox="0 0 132 132" role="img" aria-label="${esc(t('turn.donut.aria', { inv: pctU(invested) }))}"><circle cx="66" cy="66" r="${R}" fill="none" stroke="var(--tint)" stroke-width="20"/>${arcs}<text x="66" y="64" text-anchor="middle">${esc(pctU(invested))}</text><text class="dsub" x="66" y="79" text-anchor="middle">${esc(t('turn.donut.inv'))}</text></svg>
@@ -610,8 +619,8 @@
     // Lehen txanda gidatua: 1. iragarri, 2. erabaki (3. azaldu ebazpenean).
     const guided = state.options.guided && i === 0;
     const pred = G.pending.pred || {};
-    const predQ = (key, label) => `<fieldset class="pred-q"><legend>${esc(label)}</legend>
-      <div class="seg" role="radiogroup">${['up', 'flat', 'down'].map((v) => `<label class="seg-o${pred[key] === v ? ' on' : ''}"><input type="radio" name="pred-${key}" value="${v}" data-field="pred" data-q="${key}" ${pred[key] === v ? 'checked' : ''}>${esc(t('dir.' + v + '.cap'))}</label>`).join('')}</div></fieldset>`;
+    const predQ = (key, label) => `<fieldset class="pred-q"><legend id="pred-l-${key}">${esc(label)}</legend>
+      <div class="seg" role="radiogroup" aria-labelledby="pred-l-${key}">${['up', 'flat', 'down'].map((v) => `<label class="seg-o${pred[key] === v ? ' on' : ''}"><input type="radio" name="pred-${key}" value="${v}" data-field="pred" data-q="${key}" ${pred[key] === v ? 'checked' : ''}>${esc(t('dir.' + v + '.cap'))}</label>`).join('')}</div></fieldset>`;
     const guideTop = guided ? `<div class="guide">
         <p class="step"><span>1</span>${esc(t('guide.s1'))}</p>
         <p class="note">${esc(t('guide.s1.lead'))}</p>
@@ -626,10 +635,14 @@
       </ul>` : '';
     // Informazio ekonomiko osagarria: txanda honetara arteko datuak bakarrik.
     const idxCh = i > 0 ? data.price[idx][i] / data.price[idx][i - 1] - 1 : null;
+    // KPIa eta tasa: data honetan argitaratuta zegoen azken datua (data.known), ez gero kalkuluan erabiltzen dena.
+    const kn = data.known[i], knPrev = i > 0 ? data.known[i - 1] : null;
+    const knPeriod = (p) => (/^\d{4}$/.test(p) ? t('turn.data.yearAvg', { year: yr(p) }) : /^\d{4}-\d\d$/.test(p) ? fdate(p + '-01', 'month') : '');
+    const cpiNew = knPrev && kn.cpiMonth !== knPrev.cpiMonth;
     const strip = `<aside class="datastrip" aria-labelledby="ds-h"><h3 id="ds-h">${esc(t('turn.data'))}</h3><dl>
-        <div><dt>${esc(t('turn.data.rate'))}</dt><dd>${esc(E.formatPct(data.rate[i] / 100, 1))}</dd></div>
+        <div><dt>${esc(t('turn.data.rate'))}</dt><dd>${esc(E.formatPct(kn.rate / 100, 1))}</dd>${kn.ratePeriod ? `<small>${esc(t('turn.data.last', { period: knPeriod(kn.ratePeriod) }))}</small>` : ''}</div>
         ${idxCh != null ? `<div><dt>${esc(t('turn.data.index', { asset: assetName(idx) }))}</dt><dd class="${sgnCls(idxCh)}">${esc(arrowPct(idxCh))}</dd></div>` : ''}
-        ${easy && i > 0 ? `<div><dt>${esc(t('turn.data.cpi'))}</dt><dd>${esc(pct(data.cpi[i] / data.cpi[i - 1] - 1))}</dd></div>` : ''}
+        ${easy && knPrev ? `<div><dt>${esc(t('turn.data.cpi'))}</dt><dd>${cpiNew ? esc(pct(kn.cpi / knPrev.cpi - 1)) : '–'}</dd><small>${esc(cpiNew ? t('turn.data.cpiFrom', { from: knPeriod(knPrev.cpiMonth), to: knPeriod(kn.cpiMonth) }) : t('turn.data.cpiNone'))}</small></div>` : ''}
       </dl></aside>`;
 
     afterHooks.push(updateEstimates);
@@ -656,7 +669,7 @@
         </div>
         <div class="desk-sec">
           <div class="cashrow"><h3 style="margin:0"><span class="dot" style="background:${assetColor('gordailua')}" aria-hidden="true"></span> ${esc(assetName('gordailua'))}</h3><strong id="cash-now">${esc(money(state.cash, date))}</strong></div>
-          <p class="note" style="margin:0">${esc(t('turn.rate', { rate: E.formatPct(data.rate[i] / 100, 1) }))} · <span id="cash-after" aria-live="polite"></span></p>
+          <p class="note" style="margin:0">${esc(t('turn.rate', { rate: E.formatPct(kn.rate / 100, 1) }))} · <span id="cash-after" aria-live="polite"></span></p>
         </div>
         <section class="desk-sec" aria-labelledby="pf-h"><h3 id="pf-h">${esc(t('turn.portfolio'))}</h3><div id="donut">${donutHTML()}</div></section>
         ${hints}
@@ -701,11 +714,17 @@
   function saveDraft() {
     clearTimeout(draftTimer);
     draftTimer = setTimeout(() => {
+      draftTimer = null;
       save();
       const m = document.getElementById('draft-msg');
       if (m && G.pending.reason) m.textContent = t('turn.draft.saved');
     }, 400);
   }
+  // Orria itxi edo berriz kargatzen bada gordetze-tartean, zirriborroa berehala gorde.
+  function flushDraft() { if (draftTimer) { clearTimeout(draftTimer); draftTimer = null; if (G) save(); } }
+  window.addEventListener('pagehide', flushDraft);
+  window.addEventListener('beforeunload', flushDraft);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushDraft(); });
 
   let submitting = false;
   function submitTurn(timeout) {
@@ -738,14 +757,19 @@
   let timerId = null;
   function clearTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
   function startCountdown() {
-    if (!G.deadline || G.deadlineTurn !== G.state.turn) { G.deadline = Date.now() + 60000; G.deadlineTurn = G.state.turn; }
+    clearTimer();
+    const turn = G.state.turn;
+    if (!G.deadline || G.deadlineTurn !== turn) { G.deadline = Date.now() + 60000; G.deadlineTurn = turn; }
     const el = document.getElementById('count');
+    // true itzultzen du txanda itxi denean (edo jada ez gaudenean txanda horretan): orduan ez da tenporizadorerik programatzen.
     const tick = () => {
+      if (G.view !== 'txanda' || G.state.turn !== turn || route() !== 'simulazioa') { clearTimer(); return true; }
       const left = Math.max(0, Math.ceil((G.deadline - Date.now()) / 1000));
       if (el) el.textContent = String(left);
-      if (left <= 0) { clearTimer(); submitTurn(true); }
+      if (left <= 0) { clearTimer(); submitTurn(true); return true; }
+      return false;
     };
-    tick();
+    if (tick()) return;
     timerId = setInterval(tick, 500);
   }
 
@@ -760,6 +784,7 @@
   const legendHTML = (series) => `<ul class="legend">${series.map((x) => `<li><span class="ln${x.dash ? ' dash' : ''}" style="border-color:${x.color}" aria-hidden="true"></span>${esc(x.name)}</li>`).join('')}</ul>`;
 
   function thinkQuestion(chNom, chReal, conc, j) {
+    if (chNom == null) return 'think.risk';
     if (chNom > 0 && chReal <= 0) return 'think.richer';
     if (chNom < -0.02) return 'think.badresult';
     if (conc >= 0.6) return 'think.risk';
@@ -773,9 +798,11 @@
     const h0 = state.decisions[state.decisions.length - 1];
     const h1 = state.history[j];
     const tn = (D.news[sc.id] || []).find((x) => x.turn === i);
-    const chNom = h1.total / h0.after.total - 1;
+    // Aldiaren hasieran zorroak 0 balio badu (dena galduta), aldiaren errentagarritasuna ezin da kalkulatu.
+    const calc = h0.after.total > 0;
+    const chNom = calc ? h1.total / h0.after.total - 1 : null;
     const real0 = E.realValue(h0.after.total, data, i), real1 = E.realValue(h1.total, data, j);
-    const chReal = real1 / real0 - 1;
+    const chReal = calc ? real1 / real0 - 1 : null;
     const cum = h1.total / sc.capital - 1;
     const cumReal = real1 / sc.capital - 1;
     const changes = sc.assets.filter((a) => data.price[a][i] > 0).map((a) => ({ a, c: data.price[a][j] / data.price[a][i] - 1 }));
@@ -845,8 +872,8 @@
         ${kpi('turnk', t('reso.k.before'), money(h0.after.total, data.dates[i]))}
         ${kpi('turnk', t('reso.k.after'), money(h1.total, dj))}
         ${kpi('turnk', t('reso.k.gain'), smoney(h1.total - h0.after.total, dj), sgnCls(chNom))}
-        ${kpi('turnk', t('reso.k.ret'), arrowPct(chNom), sgnCls(chNom), t('reso.k.ret.sub'))}
-        ${kpi('turnk', t('reso.k.real'), arrowPct(chReal), sgnCls(chReal), t('reso.realexpl'))}
+        ${kpi('turnk', t('reso.k.ret'), calc ? arrowPct(chNom) : t('reso.k.na'), calc ? sgnCls(chNom) : 'muted', calc ? t('reso.k.ret.sub') : t('reso.k.na.sub'))}
+        ${kpi('turnk', t('reso.k.real'), calc ? arrowPct(chReal) : t('reso.k.na'), calc ? sgnCls(chReal) : 'muted', calc ? t('reso.realexpl') : t('reso.k.na.sub'))}
       </div>
       <p class="kgroup">${esc(t('reso.k.cum'))}</p>
       <div class="kgrid">
@@ -950,27 +977,44 @@
       <td>${esc(fdate(j.date, 'month'))}</td>
       <td>${j.orders.length ? j.orders.map((o) => esc(orderText(o, j.date))).join('<br>') : esc(t('rep.hold'))}</td>
       <td>${j.reason ? `«${esc(j.reason)}»` : `<span class="muted">${esc(t('rep.noreason'))}</span>`}${j.prediction ? `<br><small>${esc(t('rep.pred', { index: t('dir.' + j.prediction.index), real: t('dir.' + j.prediction.real) }))}</small>` : ''}${j.explanation ? `<br><small>${esc(t('rep.explain'))}: «${esc(j.explanation)}»</small>` : ''}</td>
-      <td>${j.portfolioChange != null ? `<span class="${j.portfolioChange >= 0 ? 'up' : 'down'}">${esc(t('rep.after.portfolio', { change: pct(j.portfolioChange) }))}</span>` : ''}
+      <td>${j.portfolioChange != null ? `<span class="${j.portfolioChange >= 0 ? 'up' : 'down'}">${esc(t('rep.after.portfolio', { change: pct(j.portfolioChange) }))}</span>` : j.portfolioNA ? `<span class="muted">${esc(t('rep.after.portfolio', { change: t('reso.k.na').toLowerCase() }))}</span>` : ''}
         ${Object.entries(j.assetChanges).map(([a, c]) => `<br><small>${esc(assetName(a))}: <span class="${c >= 0 ? 'up' : 'down'}">${esc(pct(c))}</span></small>`).join('')}</td>
     </tr>`).join('');
 
     // Hausnarketa: bi erabaki, orduko informazioarekin epaituta.
     if (!state.reflection) { state.reflection = E.suggestReflection(state, sc, data).map((turn) => ({ turn, verdict: '', why: '' })); save(); }
+    // Gordetako partida zaharrak: hutsik dagoen hutsune batek hautagarri ez den erabakia edo bikoiztua badu, beste bat esleitu.
+    {
+      const eligible = r.justifications.filter((y) => y.portfolioChange != null).map((y) => y.turn);
+      const used = new Set();
+      let fixed = false;
+      for (const x of state.reflection) {
+        const empty = !x.verdict && !String(x.why || '').trim();
+        if (empty && (!eligible.includes(x.turn) || used.has(x.turn))) {
+          const alt = E.suggestReflection(state, sc, data).concat(eligible).find((tn) => !used.has(tn) && !state.reflection.some((z) => z !== x && z.turn === tn));
+          if (alt != null) { x.turn = alt; fixed = true; }
+        }
+        used.add(x.turn);
+      }
+      if (fixed) save();
+    }
     const jByTurn = Object.fromEntries(r.justifications.map((j) => [j.turn, j]));
     const short = (j) => { const x = j.orders.length ? j.orders.map((o) => orderText(o, j.date)).join('; ') : t('rep.hold'); return x.length > 70 ? x.slice(0, 68) + '…' : x; };
     const reflSlot = (x, k) => {
       const j = jByTurn[x.turn];
       if (!j) return '';
-      const opts = r.justifications.filter((y) => y.portfolioChange != null).map((y) => `<option value="${y.turn}" ${y.turn === x.turn ? 'selected' : ''}>${esc(fdate(y.date, 'month'))} · ${esc(short(y))}</option>`).join('');
+      // Beste hutsuneko erabakia ezin da hemen berriz hautatu.
+      const taken = new Set(state.reflection.filter((_, m) => m !== k).map((z) => z.turn));
+      const opts = r.justifications.filter((y) => y.portfolioChange != null || y.turn === x.turn).map((y) => `<option value="${y.turn}" ${y.turn === x.turn ? 'selected' : ''} ${taken.has(y.turn) ? 'disabled' : ''}>${esc(fdate(y.date, 'month'))} · ${esc(short(y))}</option>`).join('');
       const v = (val, label) => `<label class="seg-o${x.verdict === val ? ' on' : ''}"><input type="radio" name="refl-v-${k}" value="${val}" data-field="refl-verdict" data-k="${k}" ${x.verdict === val ? 'checked' : ''}>${esc(label)}</label>`;
       return `<div class="refl card">
         <label class="field" for="refl-turn-${k}"><span>${esc(t('refl.pick', { n: String(k + 1) }))}</span><select id="refl-turn-${k}" data-field="refl-turn" data-k="${k}">${opts}</select></label>
         <div class="refl-card">
           <p><strong>${esc(t('rep.col.orders'))}:</strong> ${j.orders.length ? j.orders.map((o) => esc(orderText(o, j.date))).join('<br>') : esc(t('rep.hold'))}</p>
           <p><strong>${esc(t('rep.col.reason'))}:</strong> ${j.reason ? `«${esc(j.reason)}»` : `<span class="muted">${esc(t('rep.noreason'))}</span>`}</p>
-          <p><strong>${esc(t('rep.col.after'))}:</strong> <span class="${j.portfolioChange >= 0 ? 'up' : 'down'}">${esc(t('rep.after.portfolio', { change: pct(j.portfolioChange) }))}</span></p>
+          <p><strong>${esc(t('rep.col.after'))}:</strong> <span class="${j.portfolioChange == null ? 'muted' : j.portfolioChange >= 0 ? 'up' : 'down'}">${esc(t('rep.after.portfolio', { change: j.portfolioChange == null ? t('reso.k.na').toLowerCase() : pct(j.portfolioChange) }))}</span></p>
         </div>
-        <fieldset class="pred-q"><legend>${esc(t('refl.q'))}</legend><div class="seg" role="radiogroup">${v('keep', t('refl.keep'))}${v('change', t('refl.change'))}</div></fieldset>
+        <fieldset class="pred-q"><legend id="refl-l-${k}">${esc(t('refl.q'))}</legend><div class="seg" role="radiogroup" aria-labelledby="refl-l-${k}">${v('keep', t('refl.keep'))}${v('change', t('refl.change'))}</div></fieldset>
         <label class="field" for="refl-why-${k}"><span>${esc(t('refl.why'))}</span>
           <textarea id="refl-why-${k}" rows="3" maxlength="500" data-field="refl-why" data-k="${k}" placeholder="${esc(t('refl.why.ph'))}">${esc(x.why)}</textarea></label>
       </div>`;
@@ -1075,7 +1119,7 @@
   function selfEvalHTML(r, dv) {
     const ind = selfIndicators(r, dv);
     const se = G.state.selfEval || {};
-    return SELF_DIMS.map((k) => `<fieldset class="self-row card"><div><legend><h3>${esc(t('self.' + k))}</h3></legend><p class="ind">${esc(t('self.ind'))}: <strong>${esc(ind[k])}</strong></p></div>
+    return SELF_DIMS.map((k) => `<fieldset class="self-row card"><div><legend><h3>${esc(t('self.' + k))}</h3></legend><p class="ind">${esc(t('self.ind'))}: <strong id="self-ind-${k}">${esc(ind[k])}</strong></p></div>
       <div class="lvls">${[1, 2, 3].map((l) => `<label><input type="radio" name="self-${k}" value="${l}" data-field="self" data-k="${k}" ${se[k] === l ? 'checked' : ''}><span><b>${esc(t('rub.lv.' + l))}</b>${esc(t(`self.${k}.${l}`))}</span></label>`).join('')}</div></fieldset>`).join('');
   }
   /** Aitorpenak: baldintza egiaztagarriak, errentagarritasunarekin zerikusirik gabe (docs/burtsa-lab.md). */
@@ -1560,7 +1604,8 @@
     const rows = classRows.filter((r) => r.scenarioId === sc.id && r.summary);
     const bm = E.report(E.simulate(sc, data, []), sc, data).benchmarks;
     const sorted = rows.slice().sort((a, b) => b.summary.realAnnual - a.summary.realAnnual);
-    const median = sorted.length ? sorted[Math.floor(sorted.length / 2)].summary.realAnnual : null;
+    const n = sorted.length, mid = Math.floor(n / 2);
+    const median = !n ? null : n % 2 ? sorted[mid].summary.realAnnual : (sorted[mid - 1].summary.realAnnual + sorted[mid].summary.realAnnual) / 2;
     const beat = rows.filter((r) => r.summary.realAnnual > bm.buyHold.realAnnual).length;
     const table = sorted.map((r) => `<tr>
       <td>${esc(r.alias)}${r.sim ? ` <span class="tag">${esc(t('teach.simtag'))}</span>` : ''}${r.example ? ` <span class="tag">${esc(t('teach.extag'))}</span>` : ''}${r.finished ? '' : ` <span class="tag">${esc(t('teach.unfinished'))}</span>`}</td>
@@ -1797,6 +1842,8 @@
     if (e) e.textContent = G.state.reflection.length && E.reflectionsDone(G.state) < G.state.reflection.length ? t('refl.todo') : t('refl.done');
     const b = document.getElementById('badges');
     if (b) b.innerHTML = badgesHTML(E.report(G.state, G.sc, G.data), E.diversification(G.state, G.sc, G.data));
+    const si = document.getElementById('self-ind-interp');
+    if (si) si.textContent = t('self.ind.interp', { d: String(E.reflectionsDone(G.state)), n: String(G.state.reflection.length) });
   }
   app.addEventListener('input', (ev) => {
     const el = ev.target;
@@ -1840,7 +1887,9 @@
       for (const o of document.querySelectorAll(`input[name="${el.name}"]`)) o.closest('.seg-o')?.classList.toggle('on', o.checked);
     } else if (el.dataset?.field === 'refl-turn') {
       const x = G.state.reflection?.[+el.dataset.k];
-      if (x) { x.turn = +el.value; x.verdict = ''; x.why = ''; save(); const y = window.scrollY; render(); window.scrollTo(0, y); }
+      const dup = G.state.reflection.some((z, m) => m !== +el.dataset.k && z.turn === +el.value);
+      if (x && !dup) { x.turn = +el.value; x.verdict = ''; x.why = ''; save(); const y = window.scrollY; render(); window.scrollTo(0, y); document.getElementById(el.id)?.focus({ preventScroll: true }); }
+      else if (x) el.value = String(x.turn);
     } else if (el.dataset?.field === 'self') {
       G.state.selfEval = Object.assign({}, G.state.selfEval, { [el.dataset.k]: +el.value }); save();
     } else if (el.dataset?.field === 'pred') {
@@ -1855,6 +1904,12 @@
       const r = addImported(objs); render(); setMsg(t('teach.imported', { n: String(r.added), bad: String(r.bad) }));
     }
   });
+  const START_CHECKS = [['o-reason', 'reason'], ['o-guided', 'guided'], ['o-scene', 'scene'], ['o-countdown', 'countdown'], ['o-reinvest', 'reinvest']];
+  function readStartOpts(f) {
+    const o = { mode: f.mode.value };
+    for (const [id, k] of START_CHECKS) o[k] = !!document.getElementById(id)?.checked;
+    return o;
+  }
   app.addEventListener('submit', (ev) => {
     ev.preventDefault();
     if (ev.target.id === 'start-form') {
@@ -1867,15 +1922,22 @@
       // Gordetako partida bat ez da ordezkatzen baieztapenik gabe.
       const si = savedInfo();
       if (si && !si.stale && homeConfirm !== 'ok') {
-        const keep = { alias, level: f.level.value };
+        // Formulario osoa gorde berriz marraztu AURRETIK: bestela aukera aurreratuak lehenetsitako balioekin irakurtzen dira.
+        const keep = { alias, level: f.level.value, adv: !!f.querySelector('details.adv')?.open };
+        pendingStart = readStartOpts(f);
         homeConfirm = 'overwrite'; render();
         const f2 = document.getElementById('start-form');
-        if (f2) { f2.alias.value = keep.alias; for (const r of f2.querySelectorAll('input[name="level"]')) r.checked = r.value === keep.level; }
+        if (f2) {
+          f2.alias.value = keep.alias;
+          for (const r of f2.querySelectorAll('input[name="level"]')) r.checked = r.value === keep.level;
+          for (const r of f2.querySelectorAll('input[name="mode"]')) r.checked = r.value === pendingStart.mode;
+          for (const [id, k] of START_CHECKS) { const c = document.getElementById(id); if (c) c.checked = pendingStart[k]; }
+          const det = f2.querySelector('details.adv'); if (det && keep.adv) det.open = true;
+        }
         document.querySelector('.confirm .btn')?.focus();
-        pendingStart = { mode: f.mode.value, reason: document.getElementById('o-reason').checked, guided: document.getElementById('o-guided').checked, scene: document.getElementById('o-scene').checked, countdown: document.getElementById('o-countdown').checked, reinvest: document.getElementById('o-reinvest').checked };
         return;
       }
-      const o = homeConfirm === 'ok' && pendingStart ? pendingStart : { mode: f.mode.value, reason: document.getElementById('o-reason').checked, guided: document.getElementById('o-guided').checked, scene: document.getElementById('o-scene').checked, countdown: document.getElementById('o-countdown').checked, reinvest: document.getElementById('o-reinvest').checked };
+      const o = readStartOpts(f);
       homeConfirm = null; pendingStart = null; homeSel = null;
       startGame(sc, { alias, level: f.level.value, mode: o.mode, reasonRequired: o.reason, guided: o.guided, scene: o.scene, countdown: o.countdown, reinvest: o.reinvest });
       render();

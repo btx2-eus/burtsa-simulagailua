@@ -302,3 +302,67 @@ test('erregresioa: erabaki berdinek emaitza berdinak ematen dituzte (tests/golde
   const golden = JSON.parse(readFileSync(new URL('./golden.json', import.meta.url), 'utf8'));
   assert.deepEqual(goldenRuns(), golden);
 });
+
+test('komisioa ordaindu ezin duen salmenta ez da egiten eta gordailua ez da inoiz negatibo geratzen', () => {
+  const sc = cat.scenarios.find((s) => s.id === '2010');
+  const d = E.buildData(sc, series, macro);
+  // Berrikuspeneko kasua: % 5 Popular, % 95 indizea, dibidenduak berrinbertituta; 2017ko ekainean Popularren % 5 saldu.
+  let s = E.newGame(sc, d, { reinvest: true });
+  while (s.turn < 9) {
+    const o = s.turn === 0 ? [{ asset: 'popular', side: 'buy', pct: 5 }, { asset: 'indizea', side: 'buy', pct: 95 }] : [];
+    s = E.applyDecisions(s, sc, d, o, 'x');
+    s = E.closeTurn(s, sc, d);
+  }
+  const order = [{ asset: 'popular', side: 'sell', pct: 5 }];
+  const pv = E.previewOrders(s, sc, d, order);
+  assert.equal(pv.lines[0].error, 'tooSmall');
+  assert.ok(pv.cash >= 0, `${pv.cash}`);
+  const s2 = E.applyDecisions(s, sc, d, order, 'x');
+  assert.ok(s2.cash >= 0, `${s2.cash}`);
+  assert.equal(s2.units.popular, s.units.popular);
+  assert.equal(s2.decisions.at(-1).orders.length, 0);
+});
+
+test('known.csv: erabaki-pantailako KPIa eta tasa txandaren data baino lehen argitaratutakoak dira', () => {
+  const known = E.parseCSV(read('known.csv'));
+  for (const sc of cat.scenarios.filter((x) => x.available)) {
+    const d = E.buildData(sc, series, macro, known);
+    d.dates.forEach((date, i) => {
+      const k = d.known[i];
+      assert.ok(k.cpiMonth && k.cpiMonth < date.slice(0, 7), `${sc.id} ${date} KPIa ${k.cpiMonth}`);
+      assert.ok(Number.isFinite(k.cpi) && Number.isFinite(k.rate), `${sc.id} ${date}`);
+      if (/^\d{4}-\d\d$/.test(k.ratePeriod)) assert.ok(k.ratePeriod < date.slice(0, 7), `${sc.id} ${date} tasa ${k.ratePeriod}`);
+      if (/^\d{4}$/.test(k.ratePeriod)) assert.ok(k.ratePeriod < date.slice(0, 4), `${sc.id} ${date} tasa ${k.ratePeriod}`);
+    });
+    // Emaitzen datuak ez dira aldatzen (hatz-marka berdina known.csv-rekin eta gabe).
+    assert.equal(E.dataFingerprint(d), E.dataFingerprint(E.buildData(sc, series, macro)));
+  }
+  // 2020ko martxoaren 16an, azken KPI argitaratua otsailekoa da (martxokoa martxoaren 30ean argitaratu zen).
+  const sc20 = cat.scenarios.find((s) => s.id === '2020');
+  const d20 = E.buildData(sc20, series, macro, known);
+  assert.equal(d20.known[d20.dates.indexOf('2020-03-16')].cpiMonth, '2020-02');
+});
+
+test('hausnarketak: erabaki bera bi aldiz behin bakarrik zenbatzen da', () => {
+  const st = { reflection: [{ turn: 3, verdict: 'keep', why: 'a' }, { turn: 3, verdict: 'change', why: 'b' }] };
+  assert.equal(E.reflectionsDone(st), 1);
+  st.reflection[1].turn = 5;
+  assert.equal(E.reflectionsDone(st), 2);
+});
+
+test('dena galduta (100 % Popularren): txostenean ez dago NaN-ik', () => {
+  const sc = cat.scenarios.find((s) => s.id === '2010');
+  const d = E.buildData(sc, series, macro);
+  let s = E.newGame(sc, d, {});
+  while (!s.finished) {
+    s = E.applyDecisions(s, sc, d, s.turn === 0 ? [{ asset: 'popular', side: 'buy', pct: 100 }] : [], 'arrazoia');
+    s = E.closeTurn(s, sc, d);
+  }
+  assert.ok(s.history.at(-1).total < 100);
+  const finite = (x) => JSON.stringify(x, (key, v) => { assert.ok(typeof v !== 'number' || Number.isFinite(v), `${key}=${v}`); return v; });
+  const r = E.report(s, sc, d);
+  finite(r); finite(E.diversification(s, sc, d)); finite(E.summary ? E.summary(s, sc, d) : {});
+  for (let i = 0; i < d.dates.length - 1; i++) finite(E.periodBreakdown(s, sc, d, i));
+  assert.ok(r.justifications.some((j) => j.portfolioNA && j.portfolioChange === null));
+  assert.ok(E.suggestReflection(s, sc, d).every((t) => r.justifications.find((j) => j.turn === t).portfolioChange != null));
+});
