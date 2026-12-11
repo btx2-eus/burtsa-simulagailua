@@ -90,16 +90,64 @@
     "planned": "—"
   },
   {
+    "id": "BDE-IGBM",
+    "label": "Espainiako Bankua, Boletín Estadístico, 22.25 taula: Bolsa de Madrideko Indize Orokorra (IGBM, oinarria 1985-12-31 = 100), hilabete amaierako balioak 1985eko urtarriletik aurrera",
+    "status": "egiaztatua",
+    "planned": "—"
+  },
+  {
+    "id": "IESE-DI755",
+    "label": "P. Fernández eta V. J. Bermejo, IESE DI-755 (2008): IGBMren hileko aldaketa handienak (1985eko urtarrila +% 14,2; 1986ko martxoa +% 23,8; 1987ko urria −% 28,4) eta 1973-1980ko jaitsiera (−% 72,9, 1980ko apirileraino)",
+    "status": "egiaztatua",
+    "planned": "—"
+  },
+  {
+    "id": "JST",
+    "label": "Jordà-Schularick-Taylor Macrohistory Database (R6, macrohistory.net): Espainiako akzioen urteko prezio-aldaketa eta dibidendu-errentagarritasuna 1980-1989. Prezio-aldaketa urteko batez bestekoetan oinarritzen da, ez urte amaierakoetan",
+    "status": "egiaztatua",
+    "planned": "—"
+  },
+  {
+    "id": "IGBM-HURB",
+    "label": "IGBMren urte amaierako mailak 1979-1983: 1981 eta 1982ko abenduak (55,08 eta 45,08) bigarren mailako iturri batetik (tematicas.org, Espainiako Bankuaren datuak); 1979, 1980 eta 1983koak ondoko urteko balio ezagunetik atzera, JSTren urteko aldaketarekin. Gutxi gorabeherakoak: urte barruko bidea eta urte amaierako zifra zehatzak alda daitezke",
+    "status": "hurbilekoa",
+    "planned": "H-IBEX (Battilossi, Houpt eta Blanco) edo Bolsa de Madrid: hileko serie ofiziala 1979-1984"
+  },
+  {
+    "id": "WB-CMO",
+    "label": "Munduko Bankua, Commodity Price Data (Pink Sheet), «Monthly Prices»: urrearen hileko batez besteko prezioa (USD ontzako)",
+    "status": "egiaztatua",
+    "planned": "—"
+  },
+  {
+    "id": "FRED-EXSPUS",
+    "label": "Federal Reserve Bank of St. Louis (FRED), EXSPUS seriea: pezeta/dolarra truke-tasa, hileko batez bestekoa. Urrearen prezioa pezetatan: prezioa (USD) × truke-tasa, biak hileko batez bestekoak (ez egun horretako itxiera)",
+    "status": "egiaztatua",
+    "planned": "—"
+  },
+  {
+    "id": "BDE-CECA",
+    "label": "Gordailu-tasa 1986-1989: Espainiako Bankua, Boletín Estadístico 19.2, aurrezki-kutxen tipo pasiboa (CECA adierazlea), urteko batez bestekoa, gehi puntu 1 (1992an 1-2 urteko gordailuek % 10,1 eman zuten eta adierazleak % 9,13)",
+    "status": "hurbilekoa",
+    "planned": "Espainiako Bankua: 1-2 urteko gordailuen tasa, 1986-1989"
+  },
+  {
+    "id": "BDE-MIBOR80",
+    "label": "Gordailu-tasa 1980-1985: Espainiako Bankua, Boletín Estadístico 19.1, urtebeteko interbankario-tasa (urteko batez bestekoa) × 0,76 (1992ko erlazioa: 1-2 urteko gordailuak % 10,1, interbankarioa % 13,31). Garai hartan urtebetetik beherako gordailuen interesak arautuak zeuden",
+    "status": "hurbilekoa",
+    "planned": "Espainiako Bankua: gordailu-tasen serie historikoa, 1980-1985"
+  },
+  {
     "id": "HIBEX",
     "label": "Battilossi, Houpt eta Blanco: H-IBEX (BMEren laburpen exekutiboa)",
     "status": "aurreikusia",
-    "planned": "1991 arteko garaietarako"
+    "planned": "1979-1984ko indizea egiaztatzeko (IGBM-HURB ordezkatzeko)"
   },
   {
     "id": "ITBM",
     "label": "Fernández eta Apellániz: ITBM eta S&P 1940-2020",
     "status": "aurreikusia",
-    "planned": "1991 arteko garaietarako"
+    "planned": "1979-1984ko dibidenduak egiaztatzeko"
   },
   {
     "id": "YAHOO-2010",

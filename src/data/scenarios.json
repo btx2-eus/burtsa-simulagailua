@@ -49,6 +49,11 @@
       "name": "Banco Popular",
       "desc": "Enpresa bakarra: Espainiako seigarren bankua.",
       "color": "#d1495b"
+    },
+    "urrea": {
+      "name": "Urrea",
+      "desc": "Urre fisikoa, ontzaka. Ez du dibidendurik ez interesik ematen.",
+      "color": "#a0522d"
     }
   },
   "scenarios": [
@@ -70,8 +75,84 @@
       "id": "1980",
       "label": "1980-1989",
       "title": "Hondotik euforiara",
-      "available": false,
-      "lesson": "Hondoan saltzen duenak berreskuratzea galtzen du."
+      "card": {
+        "title": "Krisitik Europara",
+        "desc": "Inflazio handia, krisi bankarioa eta Europako Erkidegorako bidea."
+      },
+      "available": true,
+      "lesson": "Hondoan saltzen duenak berreskuratzea galtzen du.",
+      "context": "1980ko urtarrila da. Konstituzioa onartu berri da, baina ekonomia krisian dago: Irango iraultzaren ondoren petrolioa berriro garestitu da, inflazioa % 15etik gorakoa da, langabezia hazten ari da eta banku batzuk arazotan daude. Burtsak urte luzeak daramatza jaisten: 1974tik akzioek beren balioaren bi heren baino gehiago galdu dute. Gordailu batek % 12 inguru ematen du, prezioen igoera baino gutxiago. Zuk milioi bat pezeta dituzu inbertitzeko. Hamar urte dituzu aurrean.",
+      "capital": 1000000,
+      "currency": "PTA",
+      "commission": {
+        "rate": 0.005,
+        "min": 500
+      },
+      "thresholds": {
+        "drop": 15,
+        "rise": 20,
+        "concentration": 60
+      },
+      "assets": [
+        "indizea",
+        "urrea"
+      ],
+      "assetDesc": {
+        "indizea": "Bolsa de Madrideko Indize Orokorra: burtsako enpresa nagusien multzoa (bankuak, elektrikoak, Telefónica…). Dibidenduak barne; garai hartan dibidenduak handiak ziren.",
+        "urrea": "Urre fisikoa, ontzaka, pezetatan. Ez du dibidendurik ez interesik ematen. Prezioa dolarretan finkatzen da, beraz pezetaren eta dolarraren arteko truke-tasak ere eragiten dio."
+      },
+      "masthead": {
+        "name": "Burtsa Kronika",
+        "font": "Georgia, 'Times New Roman', serif",
+        "color": "#5b2418",
+        "paper": "#f6eedf",
+        "paperDark": "#2a221a"
+      },
+      "turns": [
+        {
+          "date": "1980-01-02"
+        },
+        {
+          "date": "1981-01-02"
+        },
+        {
+          "date": "1982-01-04"
+        },
+        {
+          "date": "1983-01-03"
+        },
+        {
+          "date": "1984-01-02"
+        },
+        {
+          "date": "1985-01-02"
+        },
+        {
+          "date": "1986-01-02"
+        },
+        {
+          "date": "1986-04-30"
+        },
+        {
+          "date": "1987-01-02"
+        },
+        {
+          "date": "1987-10-30",
+          "extra": true,
+          "refDate": "1987-08-31"
+        },
+        {
+          "date": "1988-01-04"
+        },
+        {
+          "date": "1989-01-02"
+        },
+        {
+          "date": "1989-12-29",
+          "final": true
+        }
+      ],
+      "howNote": "Urteko txandek aurreko urteko azken hileko itxiera erabiltzen dute (Bolsa de Madrideko Indize Orokorra, 1985eko abendua = 100); 1986ko apirileko eta 1987ko urriko txandek hilabete horretakoa. 1979-1984ko mailak gutxi gorabeherakoak dira: urte amaierako zifra batzuk bigarren mailako iturri batetik datoz eta beste batzuk argitaratutako urteko aldaketetatik kalkulatu dira. Dibidenduak JST datu-basearen urteko dibidendu-errentagarritasunetik. Urrea: hileko batez besteko prezioa dolarretan, pezetara aldatua. KPIa INEren hileko indizea da (1992 = 100): urtarrileko txandetan aurreko abendukoa. Gordailu-tasa gutxi gorabeherakoa da (ikus iturriak)."
     },
     {
       "id": "1990",

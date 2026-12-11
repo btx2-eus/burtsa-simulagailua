@@ -2,7 +2,7 @@
   "title": "Irakaslearen gida",
   "lead": "Simulagailua gelan erabiltzeko proposamen bat: hiru saio, une bakoitzean zer egin eta nola ebaluatu. Simulazioaren helburua ez da ahalik eta diru gehien irabaztea, baizik eta informazioa aztertzen, arriskuak baloratzen eta erabaki ekonomikoak arrazoitzen ikastea. Ikaslearen ebaluazioan, erabakiak hartzeko prozesua eta egindako hausnarketa hartzen dira kontuan, ez lortutako irabaziak. Egokitu zure taldera eta denborara.",
   "before": [
-    "Aukeratu garai historikoa. 1990-1999: 12 txanda, pezetak; pribatizazioak, debaluazioak eta euroa. 2010-2019: 12 txanda, euroak; zorraren krisia, bankuen erreskatea eta Banco Popularren desagerpena (dibertsifikazioaren ikasgaia). 2020-2025: 10 txanda; pandemia, inflazioa eta interesen itzulera, ikasleentzat hurbilena.",
+    "Aukeratu garai historikoa. 1980-1989: 12 txanda, pezetak; inflazio handia, krisi bankarioa, Europako Erkidegoa eta 1987ko kraska; burtsa, urrea eta gordailua soilik (hondoan saltzearen ikasgaia). 1990-1999: 12 txanda, pezetak; pribatizazioak, debaluazioak eta euroa. 2010-2019: 12 txanda, euroak; zorraren krisia, bankuen erreskatea eta Banco Popularren desagerpena (dibertsifikazioaren ikasgaia). 2020-2025: 10 txanda; pandemia, inflazioa eta interesen itzulera, ikasleentzat hurbilena.",
     "Jokatu partida oso bat zuk zeuk «Bakarka, norberaren erritmoan» moduan (20 minutu inguru), ikasleek zer ikusiko duten jakiteko.",
     "Irakurri irakaslearen paneleko «Albisteak eta irakaslearentzako oharrak»: albiste bakoitzaren garrantzia eta gero gertatu zena azaltzen dute. Ikasleek ez dituzte ikusten.",
     "Lehen partidarako, utzi aktibatuta «Hasierako eszena», «Lehen txanda gidatua» eta «Erabakiak arrazoitu behar dira». «Atzerako kontaketa» hobe bigarren partida baterako.",
@@ -43,6 +43,32 @@
     }
   ],
   "moments": {
+    "1980": [
+      {
+        "turn": 0,
+        "text": "Inflazioa % 15,6 da eta gordailuak % 12 ematen du: gordailuko diruak erosteko ahalmena galtzen du. Burtsak bi heren galdu ditu 1973tik, eta urrea urtebetean bikoiztu da. Galdetu: zer da merke eta zer garesti? Babesleku bat erostea, asko igo ondoren, babesa al da?"
+      },
+      {
+        "turn": 3,
+        "text": "Burtsak % 18 inguru galdu du 1982an eta pezeta debaluatu da. Hondoan zaude, baina inork ez daki. Galdetu: zergatik saltzen du jendeak prezioak jaitsi ondoren? Zer galtzen du hondoan saltzen duenak?"
+      },
+      {
+        "turn": 6,
+        "text": "Espainia Europako Erkidegoan dago eta burtsak % 35 egin du gora 1985ean. Galdetu: albiste ona aspalditik ezaguna bada, prezioan sartuta dago jada?"
+      },
+      {
+        "turn": 7,
+        "text": "Euforia: burtsa % 80 gorago lau hilabetean, eta denek hitz egiten dute akzioez. Galdetu: nola bereizten da igoera osasuntsua eta burbuila? Zer egingo zenukete taxilariaren aholkuarekin?"
+      },
+      {
+        "turn": 9,
+        "text": "Txanda berezia: 1987ko urriko kraska, % 29 behera abuztutik. Galdetu: 1983ko urtarrilean zer erabaki zenuten, eta zer gertatu zen gero? Egoera bera al da?"
+      },
+      {
+        "turn": 11,
+        "text": "Hamarkadaren balantzea: alderatu urrea, gordailua eta burtsa, inflazioaren ondoren. Galdetu: zein izan zen «segurua» benetan?"
+      }
+    ],
     "1990": [
       {
         "turn": 0,
@@ -2431,6 +2457,1020 @@
                       "Saldoa eta erosteko ahalmena nahasi ditu edo ez du azaldu.",
                       "Inflazioaren atalasea identifikatu du.",
                       "Gordailua atalasearekin alderatu du eta ondorioa azaldu du."
+                    ],
+                    [
+                      "Erabakien arrazoibidea",
+                      "Emaitzaren arabera soilik epaitu ditu edo ez ditu azaldu.",
+                      "Erabaki bat orduko datu batekin arrazoitu du.",
+                      "Bi erabakiak orduko datuekin arrazoitu ditu eta arrazoia emaitzatik bereizi du."
+                    ]
+                  ]
+                }
+              },
+              {
+                "total": [
+                  "Guztira",
+                  "/ 6"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "route": "saioa-1980",
+      "scenario": "1980",
+      "short": "1. saioa",
+      "kicker": "1. saioa · 50 minutu · 1980-1989",
+      "title": "Hondoan: saldu, mantendu ala erosi?",
+      "question": "Burtsak urteak daramatzanean jaisten, saltzea babestea da ala galera finkatzea?",
+      "lead": "Bikote guztiek zorro berarekin hasten dira 1980ko urtarrilean: burtsa-indizea, urrea eta gordailua. 1983ko urtarrilean, burtsak beste urte txar bat izan ondoren, indizeari buruz erabaki desberdinak hartzen dituzte; 1985eko urtarrilera iristean, emaitzak alderatzen dituzte eta erabaki aurretik idatzitakoa berriro irakurtzen dute.",
+      "sheetNote": "Ikasleen fitxa euskaraz dago, orrialde bikoitzean inprimatzeko: bat bikote bakoitzeko.",
+      "optHead": "1983ko urtarrileko aukera",
+      "optLabels": {
+        "A": "A · Indizea mantendu",
+        "B": "B · Indizea saldu",
+        "C": "C · Indize gehiago erosi"
+      },
+      "plan": {
+        "alloc": [
+          [
+            "indizea",
+            40
+          ],
+          [
+            "urrea",
+            20
+          ]
+        ],
+        "at": 3,
+        "options": {
+          "A": [],
+          "B": [
+            [
+              "indizea",
+              "sell",
+              100
+            ]
+          ],
+          "C": [
+            [
+              "indizea",
+              "buy",
+              25
+            ]
+          ]
+        },
+        "until": 5
+      },
+      "vars": {
+        "jan83": {
+          "v": [
+            "A",
+            3
+          ]
+        },
+        "idx82": {
+          "chg": [
+            "indizea",
+            2,
+            3
+          ],
+          "abs": true
+        },
+        "idx0": {
+          "chg": [
+            "indizea",
+            0,
+            3
+          ]
+        },
+        "idxtr0": {
+          "trchg": [
+            "indizea",
+            0,
+            3
+          ]
+        },
+        "gold0": {
+          "chg": [
+            "urrea",
+            0,
+            3
+          ],
+          "abs": true
+        },
+        "idx35": {
+          "chg": [
+            "indizea",
+            3,
+            5
+          ]
+        },
+        "gold35": {
+          "chg": [
+            "urrea",
+            3,
+            5
+          ]
+        }
+      },
+      "before": [
+        "Gailu bat bikote bakoitzeko. Simulagailuan, aukeratu 1980-1989, «Erraza» maila eta «Bakarka, norberaren erritmoan» modua.",
+        "«Aukera aurreratuak» atalean, aktibatu «Hasierako eszena», «Lehen txanda gidatua» eta «Erabakiak arrazoitu behar dira». Utzi desaktibatuta «Atzerako kontaketa txanda berezietan» eta «Dibidenduak berrinbertitu».",
+        "Bikote bakoitzean, batek albisteak irakurtzen ditu eta besteak simulagailua erabiltzen du. 1983ko urtarrilean rolak trukatzen dituzte."
+      ],
+      "steps": [
+        [
+          "0–4",
+          "Planteatu saioaren galdera. Aurkeztu abiapuntuko zorroa: burtsa-indizea (Bolsa de Madrideko enpresa nagusiak, dibidenduak barne), urrea (ontzaka, pezetatan) eta gordailua. Azaldu dibidenduak gordailura doazela txanda bakoitzaren amaieran."
+        ],
+        [
+          "4–10",
+          "Bikoteek «Burtsa bost minututan» ataleko bost galderei erantzuten diete. Amaitzean, galdetu: inbertitzaile batek akzio bat beste bati saltzen dionean, nork jasotzen du dirua?"
+        ],
+        [
+          "10–16",
+          "1980ko urtarrilaren 2a. Bi titular gutxienez irakurtzen dituzte, urreari buruzkoa barne, eta iragarpenak jasotzen dituzte. Bikote guztiek milioi bat pezeta berdin banatzen dituzte: % 40 indizean, % 20 urrean eta % 40 gordailuan."
+        ],
+        [
+          "16–23",
+          "Lehen txanda ixten dute. 1981eko eta 1982ko urtarrileko txandetan ez dute eragiketarik egiten: arrazoi labur bat idatzi eta txanda itxi. 1983ko urtarrilaren 3ra iristean, zorroak {jan83} balio du. 1982an indizea {idx82} jaitsi da, eta 1980tik indizearen prezioaren aldaketa {idx0} da; dibidenduak barne, ordea, {idxtr0}. Urrea {gold0} igo da. Eskatu azaltzeko zergatik hazi den zorroa burtsa jaitsi bada ere."
+        ],
+        [
+          "23–31",
+          "1983ko urtarrilaren 3a. Bikote bakoitzak erabakitzen du indizea mantendu (A), indizea osorik saldu eta dirua gordailuan utzi (B) edo gordailuko diruaren % 25ekin indize gehiago erosi (C). Urrea ez da aldatzen. Berretsi aurretik, erabakia babesten duen datu bat eta onartzen duen arrisku bat idazten dituzte. Saiatu gutxienez bi aukera ordezkatuta egon daitezen."
+        ],
+        [
+          "31–39",
+          "1983ko eta 1984ko txandak eragiketarik gabe ixten dituzte. 1985eko urtarrilaren 2an gelditzen dira, 6. txanda irekitzean, eragiketarik egin aurretik. Zorroaren balioa idazten dute eta beste aukera bat hautatu zuen bikote batenarekin alderatzen dute."
+        ],
+        [
+          "39–47",
+          "Eztabaida, beheko galderekin. Eskatu lehenik 1983ko urtarrilean zuten datua, eta gero 1985ean ikusi duten emaitza."
+        ],
+        [
+          "47–50",
+          "Bikote bakoitzak irteera-esaldi bat idazten du: erabakia errepikatuko luketen, eta 1983an eskura zegoen zein datutan oinarritzen diren."
+        ]
+      ],
+      "debateTitle": "1985eko eztabaidarako galderak",
+      "debate": [
+        [
+          "1983ko urtarrilean, zein datuk babesten zuen zuen erabakia?",
+          "Eskatu bikote bakoitzari beste bikotearen aukerarentzat ere arrazoi defendagarri bat aurkitzeko. B aukeraren alde: gordailuak % 14 inguru ematen zuen, burtsa hiru urtetan bigarren aldiz jaitsi zen eta langabeziak gora zihoan. C aukeraren alde: enpresek prezioaren % 9-11 banatzen zuten dibidendutan, inflazioa jaisten hasia zen eta indizea 1973ko mailatik oso urrun zegoen."
+        ],
+        [
+          "Zerk azal dezake emaitzen arteko aldea?",
+          "1983tik 1985era, indizearen aldaketa {idx35} izan zen eta urrearena {gold35}. 1983ko urtarrilean inork ez zekien hondoa zela: burtsa 1980an eta 1982an ere jaitsi zen. Galdetu: burtsak jaisten jarraitu izan balu, zein aukerak galduko zukeen gutxien? Eta zein galdu zuen gehien berreskuratzean?"
+        ],
+        [
+          "Urrea: babesa ala apustua?",
+          "Urrea {gold0} igo zen 1980tik 1983ra, baina batez ere dolarra garestitu zelako eta pezeta debaluatu zelako: dolarretan ia ez zen aldatu. Galdetu: zerk babesten zuen benetan urrearen igoera? Hurrengo saioetan urrearen bideari jarraituko diote."
+        ]
+      ],
+      "collect": "Fitxa jasotzean, begiratu hiru gauzari: datu zehatz bat aipatzen duten, zer atera zitekeen gaizki azaltzen duten, eta urtarrileko arrazoibidea 1985eko emaitzatik bereizten duten. Bi bikotek erabaki desberdinak har ditzakete eta biak zorroztasunez arrazoitu. Kontuan izan: 1979-1984ko burtsa-datuak gutxi gorabeherakoak dira («Nola egin dugu» orria); joera eta ordena fidagarriak dira, ez hamarrenak.",
+      "refs": [
+        {
+          "title": "Erreferentziako balioak",
+          "lead": "Simulagailuaren datuekin kalkulatuta, dibidenduak kobratuta. Ez erakutsi eztabaida amaitu arte: emaitza ez da ebaluatzen. Hamarren batzuk alda daitezke ehunekoak zehatz sartzen ez badira.",
+          "cols": [
+            {
+              "l": "1983ko urtarrila",
+              "t": 3
+            },
+            {
+              "l": "1985eko urtarrila",
+              "t": 5
+            },
+            {
+              "l": "Aldaketa",
+              "d": [
+                3,
+                5
+              ]
+            }
+          ],
+          "note": "1983tik 1985era, indizearen aldaketa {idx35} izan zen eta urrearena {gold35}: indizean diru gehien zuen aukerak (C) lortu zuen igoera handiena, eta indizea saldu zuenak (B) txikiena. Burtsak jaisten jarraitu izan balu, ordena alderantzizkoa izango zen. Kontuan izan: 1979-1984ko burtsa-datuak gutxi gorabeherakoak dira («Nola egin dugu» orria); joera eta ordena fidagarriak dira, ez hamarrenak."
+        }
+      ],
+      "sources": [],
+      "sheet": {
+        "brand": "BURTSA LAB / 1980-1989",
+        "url": "btx2-eus.github.io/burtsa-simulagailua/",
+        "pages": [
+          {
+            "title": "Hondoan, zer egin?",
+            "blocks": [
+              {
+                "sub": "Binakako lan-fitxa"
+              },
+              {
+                "names": [
+                  "Ezizenak",
+                  "Taldea"
+                ]
+              },
+              {
+                "p": "Batek albisteak irakurri eta datuak aukeratuko ditu. Besteak simulagailua erabiliko du. 1983ko urtarrilean trukatu rolak."
+              },
+              {
+                "h": "1980ko urtarrilaren 2a  /  Abiapuntu bera"
+              },
+              {
+                "p": "Egin hasierako bost galderak. Irakurri bi titular gutxienez, eta jaso simulagailuan indizeari eta erosteko ahalmenari buruzko iragarpenak."
+              },
+              {
+                "alloc": [
+                  [
+                    "Burtsa-indizea",
+                    "% 40 erosi",
+                    "400.000 pta"
+                  ],
+                  [
+                    "Urrea",
+                    "% 20 erosi",
+                    "200.000 pta"
+                  ],
+                  [
+                    "Gordailua",
+                    "% 40 bertan utzi",
+                    "400.000 pta"
+                  ]
+                ]
+              },
+              {
+                "small": "Aplikatu banaketa bera bikote guztiek. Erosketen zenbatekoek komisioak barne hartzen dituzte."
+              },
+              {
+                "q": "Zein titularrek eragin du zuen iragarpenean? Zergatik?",
+                "n": 1
+              },
+              {
+                "h": "1981 eta 1982  /  Eragiketarik gabe"
+              },
+              {
+                "p": "Itxi lehen txanda eta irakurri ebazpena. 1981eko eta 1982ko urtarrilean, ez egin eragiketarik: idatzi arrazoi labur bat eta itxi txanda."
+              },
+              {
+                "h": "1983ko urtarrilaren 3a  /  Erabakia hartu"
+              },
+              {
+                "p": "Jaso hiru datu erabakia berretsi aurretik."
+              },
+              {
+                "data": [
+                  "Zorroaren balioa (pta)",
+                  "Indizea, azken txandatik (%)",
+                  "Urrea 1980tik (%)"
+                ]
+              },
+              {
+                "q": "Markatu aukera bat. Ez aldatu urrea.",
+                "n": 0
+              },
+              {
+                "opts": [
+                  "A. Mantendu indizea.",
+                  "B. Saldu indizea osorik; dirua gordailuan geratzen da.",
+                  "C. Erosi indize gehiago gordailuko diruaren % 25ekin."
+                ]
+              },
+              {
+                "q": "Zein datuk babesten du zuen erabakia?",
+                "n": 1
+              },
+              {
+                "q": "Zer gertatuz gero aterako litzateke gaizki zuen erabakia?",
+                "n": 1
+              },
+              {
+                "small": "Idatzi arrazoia simulagailuan ere, eta berretsi erabakia."
+              }
+            ]
+          },
+          {
+            "title": "Zer dakigu 1985eko urtarrilean?",
+            "blocks": [
+              {
+                "h": "1985eko urtarrilaren 2a  /  Gelditu 6. txandan"
+              },
+              {
+                "p": "1983ko eta 1984ko txandak eragiketarik gabe itxi ondoren, jaso zuen zorroaren balioa eragiketarik egin aurretik. Alderatu zuen emaitza 1983an beste aukera bat hartu duen bikote batenarekin."
+              },
+              {
+                "p": "Aldaketa kalkulatzeko, kendu 1983ko balioa 1985ekoari. Erabili 1983an eragiketa berretsi aurretik idatzitako balioa."
+              },
+              {
+                "table": {
+                  "cols": [
+                    "Bikotea",
+                    "Aukera (A/B/C)",
+                    "1983 (pta)",
+                    "1985 (pta)",
+                    "Aldaketa (pta)"
+                  ],
+                  "rows": [
+                    "Gure bikotea",
+                    "Beste bikotea"
+                  ]
+                }
+              },
+              {
+                "h": "Eztabaidatu 1983ko erabakiak"
+              },
+              {
+                "q": "1. 1983ko urtarrilean, zer zen arrazoizkoa?",
+                "d": "Zein datuk babesten zuen zuen aukera? Eman beste bikotearen aukera babesten zuen arrazoi bat ere."
+              },
+              {
+                "q": "2. Zerk azal dezake emaitzen arteko aldea?",
+                "d": "Irakurri ebazpenak: zer gertatu zen 1983an eta 1984an? Burtsak jaisten jarraitu izan balu, zein aukerak galduko zukeen gutxien?"
+              },
+              {
+                "q": "3. Urrea asko igo zen 1980tik 1983ra. Zergatik?",
+                "d": "Irakurri dolarrari eta debaluazioari buruzko albisteak. Urrearen prezioa dolarretan finkatzen da."
+              },
+              {
+                "h": "Amaierako esaldia"
+              },
+              {
+                "p": "1983ko erabakia mantenduko zenukete? Erantzun esaldi batean, 1983an eskura zenuten datu bat aipatuta."
+              },
+              {
+                "lines": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "route": "saioa-1980-2",
+      "scenario": "1980",
+      "short": "2. saioa",
+      "kicker": "2. saioa · 50 minutu · 1980-1989",
+      "title": "Euforia eta kraska",
+      "question": "Denek burtsaz hitz egiten dutenean, eta gero burtsa erortzen denean, zer egin behar da?",
+      "lead": "Bikoteek 1985eko urtarrilaren 2ko partidarekin jarraitzen dute. 1986ko apirileko euforian zer egingo luketen paperean idazten dute, eragiketarik egin gabe; 1987ko urriko kraskaren txanda berezian erabaki bat hartzen dute, eta 1989ko urtarrilean emaitzak alderatzen dituzte.",
+      "sheetNote": "Ikasleen fitxa euskaraz dago, orrialde bikoitzean inprimatzeko: bat bikote bakoitzeko.",
+      "optHead": "1987ko urriko aukera",
+      "optLabels": {
+        "A": "A · Indizea mantendu",
+        "B": "B · Indizearen erdia saldu",
+        "C": "C · Indize gehiago erosi"
+      },
+      "plan": {
+        "alloc": [
+          [
+            "indizea",
+            40
+          ],
+          [
+            "urrea",
+            20
+          ]
+        ],
+        "at": 9,
+        "options": {
+          "A": [],
+          "B": [
+            [
+              "indizea",
+              "sell",
+              50
+            ]
+          ],
+          "C": [
+            [
+              "indizea",
+              "buy",
+              20
+            ]
+          ]
+        },
+        "until": 11
+      },
+      "vars": {
+        "v5": {
+          "v": [
+            "A",
+            5
+          ]
+        },
+        "v7": {
+          "v": [
+            "A",
+            7
+          ]
+        },
+        "v9": {
+          "v": [
+            "A",
+            9
+          ]
+        },
+        "idx67": {
+          "chg": [
+            "indizea",
+            6,
+            7
+          ],
+          "abs": true
+        },
+        "idx57": {
+          "chg": [
+            "indizea",
+            5,
+            7
+          ],
+          "abs": true
+        },
+        "idx79": {
+          "chg": [
+            "indizea",
+            7,
+            9
+          ]
+        },
+        "idx89": {
+          "chg": [
+            "indizea",
+            8,
+            9
+          ],
+          "abs": true
+        },
+        "idx911": {
+          "chg": [
+            "indizea",
+            9,
+            11
+          ]
+        },
+        "idx711": {
+          "chg": [
+            "indizea",
+            7,
+            11
+          ]
+        },
+        "i9": {
+          "av": [
+            "A",
+            9,
+            "indizea"
+          ]
+        }
+      },
+      "before": [
+        "Bikote bakoitzak aurreko fitxak eta gailu bera behar ditu: partida gailu horretako nabigatzailean gordetzen da.",
+        "Partida galdu duen bikoteak beste bikote baten datuekin lan egin dezake."
+      ],
+      "steps": [
+        [
+          "0–5",
+          "Berrekin partida 1985eko urtarrilaren 2an, 6. txandan. Bikote bakoitzak 1983ko erabakia, idatzi zuen arriskua eta 1985eko zorroaren balioa berreskuratzen ditu."
+        ],
+        [
+          "5–12",
+          "1985eko eta 1986ko urtarrileko txandak eragiketarik gabe ixten dituzte, arrazoi labur batekin. 1986ko urtarrilean Espainia Europako Erkidegoan sartu dela irakurtzen dute."
+        ],
+        [
+          "12–19",
+          "1986ko apirilaren 30a: burtsa {idx67} igo da lau hilabetean, eta {idx57} 1985eko urtarriletik. Irakurri taxilariaren albistea. Bikote bakoitzak paperean idazten du zer egingo lukeen orain eta zergatik, baina simulagailuan ez du eragiketarik egiten. Itxi txanda eta 1987ko urtarrilekoa ere."
+        ],
+        [
+          "19–27",
+          "1987ko urriaren 30a, txanda berezia: indizea % 29 jaitsi da abuztutik. Bikote bakoitzak erabakitzen du indizea mantendu (A), indizean inbertitutakoaren erdia saldu (B) edo gordailuko diruaren % 20rekin indize gehiago erosi (C). Berretsi aurretik, idatzi erabakia babesten duen datu bat eta onartzen duen arrisku bat. Galdetu: zure zorroa urtarrilean baino gutxiago balio du, ala gehiago?"
+        ],
+        [
+          "27–35",
+          "1988ko urtarrileko txanda eragiketarik gabe ixten dute. 1989ko urtarrilaren 2an gelditzen dira, 12. txanda irekitzean. Zorroaren balioa idazten dute eta beste aukera bat hautatu zuen bikote batenarekin alderatzen dute."
+        ],
+        [
+          "35–45",
+          "Eztabaida, beheko gakoekin: apirileko euforia eta urriko kraska alderatu."
+        ],
+        [
+          "45–50",
+          "Itxi saioaren galderarekin. Bikote bakoitzak esaldi batean erantzuten du, fitxako zifra batekin. Utzi partida 1989ko urtarrilean."
+        ]
+      ],
+      "debateTitle": "Bateratzeko gakoak",
+      "debate": [
+        [
+          "Euforia.",
+          "1986ko apirilean indizea {idx67} igo zen lau hilabetean. Euforian erosi zuenak ez zuen galdu: urriko kraskara arte, indizearen aldaketa {idx79} izan zen, eta 1989ko urtarrilera arte {idx711}. Euforia bat ez da beti goia; baina goiko maila ez da inoiz aurretik ezagutzen. Galdetu: zein datuk esango zizuen apirilean «garestiegi»?"
+        ],
+        [
+          "Kraska.",
+          "Urriaren 30ean indizea abuztuko gailurretik % 29 behera zegoen, baina 1987ko urtarrilean baino {idx89} gorago. 1987ko urtarrilean indizea zutenek ez zuten dirurik galdu; abuztuan erosi zutenek bai. Kraskatik 1989ko urtarrilera, indizearen aldaketa {idx911} izan zen."
+        ],
+        [
+          "Hondoa eta gailurra.",
+          "Lotu 1. saioarekin: 1983an eta 1987an, saltzeak galerak gelditu zituen ala berreskuratzea galdu zuen? Eztabaidatu esaldi hau: «Hondoan saltzen duenak berreskuratzea galtzen du». Noiz izango litzateke saltzea arrazoizkoa?"
+        ]
+      ],
+      "collect": "Ebaluatu ea bikoteek kraskako erabakia datu zehatzekin arrazoitzen duten (jaitsiera abuztutik, urtarrileko balioa, ekonomiaren hazkundea, zorroan indizeak duen pisua) ala beldurrarekin edo prezioarekin bakarrik. Urriaren 30ean, A aukeran, indizeak {i9} balio zuen zorroan, eta zorro osoak {v9}.",
+      "refs": [
+        {
+          "title": "Erreferentziako balioak: 1987ko urria",
+          "lead": "Simulagailuaren datuekin kalkulatuta, dibidenduak kobratuta, 1983an indizea mantenduta (A) eta 1987ko urrira arte eragiketarik egin gabe. 1983an B edo C hautatu zuten bikoteen zorroak beste balio batzuk ditu, baina ordena berdina da.",
+          "cols": [
+            {
+              "l": "Urriaren 30a",
+              "t": 9
+            },
+            {
+              "l": "1989ko urtarrila",
+              "t": 11
+            },
+            {
+              "l": "Aldaketa",
+              "d": [
+                9,
+                11
+              ]
+            }
+          ],
+          "note": "Zorroaren balioa A bidean: {v5} (1985eko urtarrila), {v7} (1986ko apirila) eta {v9} (1987ko urria, erabakiaren aurretik). Kraskatik 1989ko urtarrilera indizearen aldaketa {idx911} izan zen: indizean diru gehien zuen aukerak (C) irabazi zuen gehien, eta erdia saldu zuenak (B) gutxien."
+        }
+      ],
+      "sources": [],
+      "sheet": {
+        "brand": "BURTSA LAB / 1980-1989",
+        "url": "btx2-eus.github.io/burtsa-simulagailua/",
+        "pages": [
+          {
+            "title": "Euforia",
+            "blocks": [
+              {
+                "sub": "2. saioa / Binakako lan-fitxa"
+              },
+              {
+                "names": [
+                  "Ezizenak",
+                  "1983ko aukera (A/B/C)"
+                ]
+              },
+              {
+                "h": "1985eko urtarrilaren 2a  /  6. txanda"
+              },
+              {
+                "p": "Jarraitu aurreko partidarekin. Irakurri lehen fitxan 1983an idatzitako arrazoia eta arriskua. Itxi 1985eko eta 1986ko urtarrileko txandak eragiketarik gabe."
+              },
+              {
+                "h": "1986ko apirilaren 30a  /  Paperean bakarrik"
+              },
+              {
+                "p": "Burtsa asko igo da lau hilabetean. Irakurri albisteak, taxilariarena barne, eta jaso bi datu."
+              },
+              {
+                "data": [
+                  "Zorroaren balioa (pta)",
+                  "Indizea, azken txandatik (%)"
+                ]
+              },
+              {
+                "q": "Orain erabaki beharko bazenute, zer egingo zenukete? Zergatik? Ez egin eragiketarik simulagailuan.",
+                "n": 2
+              },
+              {
+                "checks": [
+                  "Gehiago erosi",
+                  "Mantendu",
+                  "Saldu"
+                ]
+              },
+              {
+                "p": "Itxi apirileko txanda eta 1987ko urtarrilekoa eragiketarik gabe."
+              }
+            ]
+          },
+          {
+            "title": "Kraska",
+            "blocks": [
+              {
+                "h": "1987ko urriaren 30a  /  Txanda berezia"
+              },
+              {
+                "p": "Indizea % 29 jaitsi da abuztutik. Irakurri albisteak eta jaso hiru datu eragiketarik egin aurretik."
+              },
+              {
+                "data": [
+                  "Zorroaren balioa (pta)",
+                  "Indizea zorroan (pta)",
+                  "Indizea, azken txandatik (%)"
+                ]
+              },
+              {
+                "q": "Markatu aukera bat.",
+                "n": 0
+              },
+              {
+                "opts": [
+                  "A. Mantendu indizea.",
+                  "B. Saldu indizean inbertitutakoaren % 50.",
+                  "C. Erosi indize gehiago gordailuko diruaren % 20rekin."
+                ]
+              },
+              {
+                "q": "Zein datuk babesten du zuen erabakia?",
+                "n": 1
+              },
+              {
+                "q": "Zer gertatuz gero aterako litzateke gaizki zuen erabakia?",
+                "n": 1
+              },
+              {
+                "h": "1989ko urtarrilaren 2a  /  Gelditu 12. txandan"
+              },
+              {
+                "table": {
+                  "cols": [
+                    "Bikotea",
+                    "Aukera (A/B/C)",
+                    "1987ko urria (pta)",
+                    "1989ko urtarrila (pta)",
+                    "Aldaketa (pta)"
+                  ],
+                  "rows": [
+                    "Gure bikotea",
+                    "Beste bikotea"
+                  ]
+                }
+              },
+              {
+                "q": "Apirilean idatzi zenutena eta urrian egin zenutena: koherenteak dira? Zer ikasi duzue euforiari eta beldurrari buruz?",
+                "n": 2
+              },
+              {
+                "h": "Amaierako esaldia"
+              },
+              {
+                "q": "Denek burtsaz hitz egiten dutenean, eta gero burtsa erortzen denean, zer egin behar da? Erabili fitxako zifra bat."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "route": "saioa-1980-3",
+      "scenario": "1980",
+      "short": "3. saioa",
+      "kicker": "3. saioa · 50 minutu · 1980-1989",
+      "title": "Hamarkadaren txostena",
+      "question": "Zein izan zen «segurua» benetan: burtsa, urrea ala gordailua?",
+      "lead": "Saioa 1989ko urtarrilaren 2an hasten da. Bikoteek azken erabaki bat hartzen dute, eta klasearen bigarren erdia txostena interpretatzeko erabiltzen dute: errentagarritasun nominala eta erreala, dibidenduak, urrea eta gordailua inflazioaren aurrean, eta zorro dibertsifikatua.",
+      "sheetNote": "Ikasleen fitxa euskaraz dago, orrialde bikoitzean inprimatzeko: bat bikote bakoitzeko. 0-6 puntuko errubrika barne hartzen du.",
+      "optHead": "1983ko urtarrileko aukera",
+      "optLabels": {
+        "A": "A · Indizea mantendu",
+        "B": "B · Indizea saldu",
+        "C": "C · Indize gehiago erosi"
+      },
+      "plan": {
+        "alloc": [
+          [
+            "indizea",
+            40
+          ],
+          [
+            "urrea",
+            20
+          ]
+        ],
+        "at": 3,
+        "options": {
+          "A": [],
+          "B": [
+            [
+              "indizea",
+              "sell",
+              100
+            ]
+          ],
+          "C": [
+            [
+              "indizea",
+              "buy",
+              25
+            ]
+          ]
+        },
+        "until": "end"
+      },
+      "vars": {
+        "dep": {
+          "bench": [
+            "deposit",
+            "final"
+          ]
+        },
+        "inf": {
+          "bench": [
+            "inflation",
+            "final"
+          ]
+        },
+        "bh": {
+          "bench": [
+            "buyHold",
+            "final"
+          ]
+        },
+        "idxp": {
+          "chg": [
+            "indizea",
+            0,
+            12
+          ]
+        },
+        "idxtr": {
+          "trchg": [
+            "indizea",
+            0,
+            12
+          ]
+        },
+        "gold": {
+          "chg": [
+            "urrea",
+            0,
+            12
+          ],
+          "abs": true
+        },
+        "cpi": {
+          "cpi": [
+            0,
+            12
+          ]
+        }
+      },
+      "before": [
+        "Bikote bakoitzak aurreko fitxak eta gailu bera behar ditu: partida gailu horretako nabigatzailean gordetzen da.",
+        "Partida galdu duen bikoteak beste bikote baten datuekin lan egin dezake."
+      ],
+      "steps": [
+        [
+          "0–5",
+          "Berrekin partida 12. txandan (1989ko urtarrilaren 2a). Berreskuratu aurreko saioko ondorioa: zer egin zuten kraskan eta zer gertatu zen gero?"
+        ],
+        [
+          "5–14",
+          "Irakurri 1989ko urtarrileko albisteak: greba orokorra, burtsaren erreforma, inflazioa eta urre-saltzaile baten iragarkia. Bikote bakoitzak erabakitzen du zorroa mantendu ala eragiketa bakarra egin. Berretsi aurretik, erabakia babesten duen datu bat eta onartzen duen arrisku bat idazten ditu."
+        ],
+        [
+          "14–19",
+          "Itxi azken txanda eta sakatu «Txostena ikusi». Bilatu azken saldoa eta urteko errentagarritasun nominala eta erreala."
+        ],
+        [
+          "19–29",
+          "Alderatu zuen zorroa «Zorro dibertsifikatua»rekin eta «Indizea erosi eta mantendu» lerroarekin. Gero, alderatu gordailuaren azken saldoa inflazioaren atalasearekin, eta urrearen bilakaera prezioen igoerarekin."
+        ],
+        [
+          "29–41",
+          "«Aztertu berriro zure bi erabaki» atalean, aukeratu 1983ko urtarrila eta 1987ko urria. Erabaki bakoitzerako, idatzi zer gertatu zen eta erantzun: «Une hartan zenuten informazioa kontuan hartuta, berdin erabakiko zenukete?». Arrazoitu erantzuna txanda hartan eskura zegoen datu batekin."
+        ],
+        [
+          "41–50",
+          "Bikote bakoitzak arrisku-arau bat idazten du hurrengo partidarako, txosteneko zifra bati lotzen dio eta fitxa ematen du."
+        ]
+      ],
+      "debateTitle": "Bateratzeko datuak",
+      "debate": [
+        [
+          "Dibidenduak.",
+          "Hamarkadan indizearen puntuen aldaketa {idxp} izan zen, baina dibidenduak barne {idxtr}. Horregatik amaitu zuen «Indizea erosi eta mantendu» lerroak {bh}-rekin. 1980ko hamarkadan dibidenduak oso handiak ziren: urteko % 9-11 hasieran."
+        ],
+        [
+          "Urrea.",
+          "Urrea {gold} igo zen pezetatan hamar urtean, eta prezioak, berriz, {cpi}: erosteko ahalmena galdu zuen. 1980an «babesleku» zirudiena, asko igo ondoren erosita, hamarkadako aktiborik txarrena izan zen (txostenean, «Dena aktibo txarrenean»)."
+        ],
+        [
+          "Gordailua.",
+          "Gordailua {dep}-rekin amaitu zen, eta hasierako erosteko ahalmena mantentzeko {inf} behar ziren. 1980-1982 urteetan inflazioa gordailuaren interesa baino handiagoa izan zen; 1983tik aurrera, ordea, gordailuak inflazioari irabazi zion. Datu hau berdina da bikote guztientzat."
+        ]
+      ],
+      "collect": "Fitxa jasotzean, erabili beheko errubrika. Arrazoibidearen irizpidean, begiratu ea erabakiak orduko datu batekin arrazoitzen dituzten eta arrazoia emaitzatik bereizten duten. Kontuan izan: 1979-1984ko burtsa-datuak gutxi gorabeherakoak dira («Nola egin dugu» orria); joera eta ordena fidagarriak dira, ez hamarrenak.",
+      "rubric": {
+        "title": "Errubrika laburra · 6 puntu",
+        "cols": [
+          "Irizpidea",
+          "0 puntu",
+          "1 puntu",
+          "2 puntu"
+        ],
+        "rows": [
+          [
+            "Nominala eta erreala",
+            "Datuak falta dira edo nahasi ditu.",
+            "Adierazle bat zuzen erabili du.",
+            "Errentagarritasun nominala eta erreala bereizi ditu eta zorroak zuzen alderatu ditu."
+          ],
+          [
+            "Inflazioa eta babeslekuak",
+            "Ez du inflazioa kontuan hartu.",
+            "Gordailua edo urrea inflazioarekin alderatu du.",
+            "Gordailua eta urrea inflazioarekin alderatu ditu eta ondorioa azaldu du."
+          ],
+          [
+            "Erabakien arrazoibidea",
+            "Emaitzaren arabera soilik epaitu ditu edo ez ditu azaldu.",
+            "Erabaki bat orduko datu batekin arrazoitu du.",
+            "Bi erabakiak orduko datuekin arrazoitu ditu eta arrazoia emaitzatik bereizi du."
+          ]
+        ]
+      },
+      "refs": [
+        {
+          "title": "Erreferentziako balioak: zuen zorroa eta zorro dibertsifikatua",
+          "lead": "Simulagailuaren datuekin kalkulatuta, dibidenduak kobratuta, 1983ko urtarrilaren ondoren eragiketarik egin gabe (1987ko urrian eta 1989ko urtarrilean ere ez). Beste eragiketa batzuk egin dituzten bikoteen zifrak desberdinak izango dira.",
+          "cols": [
+            {
+              "l": "Azken balioa",
+              "r": "final"
+            },
+            {
+              "l": "Erreala/urte",
+              "r": "realAnnual"
+            },
+            {
+              "l": "Dibertsif.: azken balioa",
+              "dv": "final"
+            },
+            {
+              "l": "Dibertsif.: erreala/urte",
+              "dv": "realAnnual"
+            }
+          ],
+          "note": "Dibertsif.: zorro dibertsifikatua. Erreala/urte: urteko errentagarritasun erreala. Gordailua: {dep}. Inflazioaren atalasea: {inf}. Indizea erosi eta mantendu: {bh}. Txanda batetik bestera, A zorroak ez zuen inoiz balioa galdu: dibidenduek, gordailuak eta txanden arteko tarteak jaitsierak ezkutatzen dituzte (1987ko abuztutik urrira, adibidez)."
+        }
+      ],
+      "sources": [],
+      "sheet": {
+        "brand": "BURTSA LAB / 1980-1989",
+        "url": "btx2-eus.github.io/burtsa-simulagailua/",
+        "pages": [
+          {
+            "title": "Zer dio hamarkadaren txostenak?",
+            "blocks": [
+              {
+                "sub": "3. saioa / Binakako lan-fitxa"
+              },
+              {
+                "names": [
+                  "Ezizenak",
+                  "Taldea"
+                ]
+              },
+              {
+                "h": "1989ko urtarrilaren 2a  /  Azken erabakia"
+              },
+              {
+                "p": "Jarraitu aurreko partidarekin. Irakurri albisteak, urre-saltzailearen iragarkia barne. Gero, mantendu zorroa edo egin eragiketa bakarra."
+              },
+              {
+                "checks": [
+                  "Mantendu",
+                  "Saldu",
+                  "Erosi"
+                ]
+              },
+              {
+                "fields": [
+                  "Aktiboa eta ehunekoa, eragiketarik egin baduzue"
+                ]
+              },
+              {
+                "q": "Zein datuk babesten du zuen erabakia?",
+                "n": 1
+              },
+              {
+                "q": "Zer gertatuz gero aterako litzateke gaizki zuen erabakia?",
+                "n": 1
+              },
+              {
+                "small": "Idatzi arrazoia simulagailuan, berretsi erabakia eta ireki azken txostena."
+              },
+              {
+                "h": "Bi zorro alderatu"
+              },
+              {
+                "p": "Bilatu «Eta dirua banatu izan bazenu?» atala. Jaso bi zorroen emaitzak."
+              },
+              {
+                "table": {
+                  "cols": [
+                    "Zorroa",
+                    "Azken balioa (pta)",
+                    "Urteko errentagarritasun nominala (%)",
+                    "Urteko errentagarritasun erreala (%)"
+                  ],
+                  "rows": [
+                    "Zuen zorroa",
+                    "Zorro dibertsifikatua"
+                  ]
+                }
+              },
+              {
+                "small": "Zorro dibertsifikatuak zuen zorroaren burtsako pisu bera du txanda bakoitzean. Burtsan jarritako dirua berdin banatzen da aktiboen artean, eta komisioak ez dira kontuan hartzen."
+              },
+              {
+                "q": "Zergatik dira hain desberdinak errentagarritasun nominala eta erreala? Erabili txosteneko zifrak.",
+                "n": 1
+              },
+              {
+                "q": "Gordailuak erosteko ahalmena mantendu al du?",
+                "n": 0
+              },
+              {
+                "fields": [
+                  "Gordailuaren azken balioa (pta)",
+                  "Inflazioaren atalasea (pta)"
+                ]
+              },
+              {
+                "fields": [
+                  "Ondorioa"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Bi erabaki, bi une",
+            "blocks": [
+              {
+                "p": "Txostenean, ireki «Aztertu berriro zure bi erabaki». Hautatu 1983ko urtarrila eta 1987ko urria. Bete hausnarketa simulagailuan ere."
+              },
+              {
+                "h": "1983ko urtarrila"
+              },
+              {
+                "fields": [
+                  "Erabakia eta hurrengo aldiko emaitza"
+                ]
+              },
+              {
+                "q": "Une hartan zenuten informazioa kontuan hartuta, berdin erabakiko zenukete? Aipatu garai hartako datu bat."
+              },
+              {
+                "h": "1987ko urria"
+              },
+              {
+                "fields": [
+                  "Erabakia eta hurrengo aldiko emaitza"
+                ]
+              },
+              {
+                "q": "Une hartan zenuten informazioa kontuan hartuta, berdin erabakiko zenukete? Aipatu garai hartako datu bat."
+              },
+              {
+                "h": "Urrea eta dibidenduak"
+              },
+              {
+                "q": "Urrea 1980an «babesleku» zen. Hamar urte geroago, erosteko ahalmena irabazi ala galdu zuen? Zergatik?",
+                "n": 1
+              },
+              {
+                "h": "Hurrengo partidarako araua"
+              },
+              {
+                "p": "Zer arau jarriko zeniokete zeuen buruari arriskua kudeatzeko? Lotu araua txosteneko datu bati."
+              },
+              {
+                "lines": 2
+              },
+              {
+                "h": "Errubrika laburra"
+              },
+              {
+                "small": "Markatu maila bat irizpide bakoitzeko."
+              },
+              {
+                "rubric": {
+                  "cols": [
+                    "Irizpidea",
+                    "0 puntu",
+                    "1 puntu",
+                    "2 puntu"
+                  ],
+                  "rows": [
+                    [
+                      "Nominala eta erreala",
+                      "Datuak falta dira edo nahasi ditu.",
+                      "Adierazle bat zuzen erabili du.",
+                      "Errentagarritasun nominala eta erreala bereizi ditu eta zorroak zuzen alderatu ditu."
+                    ],
+                    [
+                      "Inflazioa eta babeslekuak",
+                      "Ez du inflazioa kontuan hartu.",
+                      "Gordailua edo urrea inflazioarekin alderatu du.",
+                      "Gordailua eta urrea inflazioarekin alderatu ditu eta ondorioa azaldu du."
                     ],
                     [
                       "Erabakien arrazoibidea",

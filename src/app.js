@@ -165,6 +165,11 @@
   function scenArt(id) {
     const grid = '<g stroke="#22355a" stroke-width="1">' + [35, 70, 105].map((y) => `<line x1="0" y1="${y}" x2="320" y2="${y}"/>`).join('') + [64, 128, 192, 256].map((x) => `<line x1="${x}" y1="0" x2="${x}" y2="140"/>`).join('') + '</g>';
     const wrap = (inner) => `<svg viewBox="0 0 320 140" role="img" aria-hidden="true"><rect width="320" height="140" fill="#111d31"/>${grid}${inner}</svg>`;
+    if (id === '1980') {
+      // Arbel bat (garai hartako burtsako kotizazio-taula) eta hondotik gora doan lerroa.
+      const rows = [44, 58, 72, 86, 100].map((y, k) => `<rect x="42" y="${y}" width="${[44, 30, 52, 38, 26][k]}" height="3" rx="1.5" fill="#e8e4d8" fill-opacity=".75"/><rect x="104" y="${y}" width="${[34, 46, 28, 40, 36][k]}" height="3" rx="1.5" fill="#e8e4d8" fill-opacity=".75"/>`).join('');
+      return wrap(`<rect x="28" y="24" width="132" height="96" rx="3" fill="#24402f" stroke="#8a6a3c" stroke-width="5"/><rect x="42" y="32" width="58" height="4" rx="2" fill="#e9b220" fill-opacity=".85"/>${rows}<polyline fill="none" stroke="#e9b220" stroke-width="2.5" stroke-linejoin="round" points="180,92 198,100 214,112 230,104 246,108 262,84 278,60 290,40 302,64 312,56"/>`);
+    }
     if (id === '1990') {
       const stars = Array.from({ length: 12 }, (_, k) => { const a = k / 12 * Math.PI * 2; return `<circle cx="${(262 + Math.cos(a) * 30).toFixed(1)}" cy="${(52 + Math.sin(a) * 30).toFixed(1)}" r="3" fill="#e9b220"/>`; }).join('');
       return wrap(`<g transform="rotate(-6 90 80)"><rect x="28" y="26" width="128" height="96" rx="3" fill="#fbf6ee"/><rect x="38" y="36" width="108" height="10" fill="#172033"/>${[54, 62, 70, 78, 86, 94, 102, 110].map((y) => `<rect x="38" y="${y}" width="50" height="3" fill="#b8ab96"/><rect x="96" y="${y}" width="50" height="3" fill="#b8ab96"/>`).join('')}</g>${stars}<polyline fill="none" stroke="#e9b220" stroke-width="2.5" points="170,122 200,112 222,116 246,98 270,104 300,84"/>`);
@@ -315,7 +320,7 @@
     const cards = CAT.scenarios.slice().sort((a, b) => (b.available - a.available) || a.id.localeCompare(b.id)).map((s) => {
       const on = s.available;
       const sel = homeSel === s.id;
-      const tags = on ? [t('home.card.turns', { n: String(s.turns.length - 1) }), t(s.currency === 'EUR' ? 'home.card.eur' : 'home.card.pta')] : [t('home.soon')];
+      const tags = on ? [t('home.card.turns', { n: String(s.turns.length - 1) }), t(s.currency === 'EUR' ? 'home.card.eur' : s.euroFrom ? 'home.card.pta' : 'home.card.ptaOnly')] : [t('home.soon')];
       return `<article class="scard${on ? '' : ' off'}${sel ? ' sel' : ''}" aria-labelledby="sc-${esc(s.id)}">
         <span class="art">${scenArt(s.id)}</span>
         <div class="scard-b">

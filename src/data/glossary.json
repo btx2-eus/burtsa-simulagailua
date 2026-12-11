@@ -321,5 +321,27 @@
     "def": "Aktibo bat azkar eta balio-galera handirik gabe diru bihurtzeko erraztasuna.",
     "ex": "Kontuko dirua oso likidoa da; etxe bat, berriz, ez: saltzeko hilabeteak behar izan daitezke.",
     "more": "Simulagailuan, gordailuan duzun dirua (eskudirua) da zure likidezia: berehala erabil dezakezu erosteko."
+  },
+  {
+    "term": "Babes-aktiboa",
+    "forms": [
+      "babes-aktibo",
+      "babesleku"
+    ],
+    "cat": "inbertsioa",
+    "def": "Krisi edo beldur garaietan inbertitzaileek erosi ohi duten aktiboa, balioa gordeko duelakoan. Urrea da adibide ezagunena.",
+    "ex": "1979an, Afganistango inbasioaren eta Irango krisiaren ondoren, askok urrea erosi zuten: urtebetean bikoiztu egin zen, eta gero hamarkada osoan ez zen maila horretara itzuli.",
+    "more": "Babes-aktibo batek ez du dibidendurik ez interesik ematen: haren etekina prezioaren aldaketa da, besterik ez. Asko igo ondoren erosten bada, garestia izan daiteke."
+  },
+  {
+    "term": "Truke-tasa",
+    "forms": [
+      "truke-tasa",
+      "truke-tasak"
+    ],
+    "cat": "ekonomia",
+    "def": "Moneta baten prezioa beste moneta batean. Adibidez, dolar batek zenbat pezeta balio dituen.",
+    "ex": "1980an dolar batek 70 pezeta inguru balio zituen, eta 1985ean 170 baino gehiago: dolarretan ordaintzen zen guztia (petrolioa, urrea) pezetatan garestitu zen.",
+    "more": "Simulagailuan, urrearen prezioa dolarretan finkatzen da eta pezetara aldatzen da; beraz, dolarra igotzean urrea pezetatan garestitzen da, nahiz eta dolarretan merketu."
   }
 ]

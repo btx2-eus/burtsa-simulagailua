@@ -7,6 +7,7 @@
 DBHko 4. mailako eta Batxilergoko ikasleentzako burtsa-simulagailua, euskaraz. Ikasleak zorro bat kudeatzen du Espainiako burtsaren
 benetako aldi batean zehar: garai hartako albisteak irakurri, erosi, saldu edo mantendu, eta ikusi zer gertatu zen benetan.
 
+- **1980-1989 · Hondotik euforiara** (pezetak; krisi bankarioa, Europako Erkidegoa eta 1987ko kraska).
 - **1990-1999 · Europa, pribatizazioak eta euroa** (pezetak, gero euroak).
 - **2010-2019 · Zorraren eta bankuen krisia** (euroak; Banco Popularren desagerpena).
 - **2020-2025 · Talka eta berreskuratzea** (euroak).
@@ -36,6 +37,8 @@ Kontzeptu bakoitza erabaki bat hartzeko behar denean agertzen da:
      3) azken erabakia eta txostena (0-6 errubrika).
    - 2010-2019 (`#saioa-2010`, `#saioa-2010-2`, `#saioa-2010-3`): 1) 2012ko uztaileko erabakia (bankuak) eta Draghiren hitzaldia;
      2) Popularren kasua eta dibertsifikazioa; 3) azken erabakia, dibidenduak eta txostena (0-6 errubrika).
+   - 1980-1989 (`#saioa-1980`, `#saioa-1980-2`, `#saioa-1980-3`): 1) 1983ko urtarrileko erabakia, burtsa hondoan;
+     2) 1986ko euforia eta 1987ko kraska; 3) azken erabakia, urrea, inflazioa eta txostena (0-6 errubrika).
 
    Irakaslearen gida minutuz minutu, erreferentziako balioak (motorrarekin kalkulatuak) eta ikasleen fitxa inprimagarria
    (bi orrialde). Saio berriak `src/data/guide.json`-eko `lessons` zerrendan; `plan.at` aukeraren txanda da (lehenetsia 1).
@@ -44,6 +47,11 @@ Kontzeptu bakoitza erabaki bat hartzeko behar denean agertzen da:
 
 Datu-iturri eta fidagarritasun guztiak aplikazioko «Nola egin dugu» orrian eta `src/data/sources.json`-en daude.
 
+- **1980-1989:** Madrilgo Burtsaren Indize Orokorra (IGBM). 1985etik hilabete-amaierako balioak (Espainiako Bankua,
+  be2225); 1979-1984ko urte-amaierako mailak gutxi gorabeherakoak dira (`hurbilekoa`): urteko aldaketak (IESE DI-755,
+  JST Macrohistory) eta argitaratutako zenbait maila konbinatuta. Dibidenduak JST Macrohistory-ko etekinetik. Urrea:
+  Munduko Bankuaren hileko batez besteko prezioa dolarretan, pezetara aldatuta (FRED). KPIa (INE). Gordailuaren interesa
+  `hurbilekoa`: 1986tik CECAren pasibo-tasa + 1 puntu; 1980-1985ean urtebeteko interbankario-tasaren % 76.
 - **1990-1999:** IBEX 35aren itxierak (Espainiako Bankua, Investing.com, Yahoo Finance) eta dibidenduekin
   errentagarritasuna 1992-1999 (IESE, DI-587 eta DI-890). Sektoreak: hiru enpresako saskiak, pisu berarekin,
   IESEk argitaratutako urteko errentagarritasunetik. Hileko KPIa (INE) eta 1-2 urteko gordailuen interes-tasa
@@ -67,6 +75,7 @@ jokoan eros daiteke.
 ```bash
 node tools/build.mjs                # datuak balidatu eta dist/index.html sortu
 node --test tests/engine.test.mjs   # motorraren probak (erregresioa: tests/golden.json)
+node tools/datuak-1980.mjs          # 1980-1989ko errenkadak (tools/raw/urrea-1980.csv irakurtzen du)
 node tools/datuak-1990.mjs          # series.csv eta macro.csv: 1990-1999ko errenkadak
 node tools/datuak-2010.mjs          # 2010-2019ko errenkadak (tools/raw/*.csv irakurtzen ditu)
 node tools/datuak-2020.mjs          # 2020-2025eko errenkadak
