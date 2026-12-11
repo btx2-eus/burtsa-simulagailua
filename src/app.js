@@ -53,11 +53,20 @@
     if (!G) return;
     // pending: txanda honetako zirriborroa (aukerakoa; bertsio zaharrek ez dute behar).
     const draft = G.view === 'txanda' && (Object.keys(G.pending.orders).length || G.pending.reason || G.pending.pred) ? { turn: G.state.turn, orders: G.pending.orders, reason: G.pending.reason, pred: G.pending.pred || null } : null;
-    store.set(SAVE_KEY, { state: G.state, view: G.view, unlocked: G.unlocked, dv: E.dataFingerprint(G.data), pending: draft });
+    // Kontaketaren muga partidarekin gordetzen da: orria berriz kargatzeak ez du denbora berrabiarazten.
+    const deadline = G.deadline && G.deadlineTurn === G.state.turn ? { turn: G.deadlineTurn, at: G.deadline } : null;
+    store.set(SAVE_KEY, { state: G.state, view: G.view, unlocked: G.unlocked, dv: E.dataFingerprint(G.data), pending: draft, deadline });
+  }
+  // Partidaren identifikatzaile iraunkorra: esportazio guztietan berdina, irakaslearen panelak bikoiztuak bereizteko.
+  function newGameId() {
+    try { if (crypto?.randomUUID) return crypto.randomUUID(); } catch { /* */ }
+    return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 10);
   }
   function startGame(sc, opts) {
     const data = dataFor(sc);
-    G = { sc, data, state: E.newGame(sc, data, opts), view: opts.scene === false ? 'sarrera' : 'eszena', pending: { orders: {}, reason: '' }, unlocked: 0 };
+    const state = E.newGame(sc, data, opts);
+    state.gameId = newGameId();
+    G = { sc, data, state, view: opts.scene === false ? 'sarrera' : 'eszena', pending: { orders: {}, reason: '' }, unlocked: 0 };
     atHome = false;
     save();
   }
@@ -68,6 +77,9 @@
     if (!sc?.available || isStale(s, sc)) return false;
     const draft = s.pending && s.pending.turn === s.state.turn ? { orders: s.pending.orders || {}, reason: s.pending.reason || '', pred: s.pending.pred || undefined } : null;
     G = { sc, data: dataFor(sc), state: s.state, view: s.view && s.view !== 'hasiera' ? s.view : 'txanda', pending: draft || { orders: {}, reason: '' }, unlocked: s.unlocked || 0 };
+    if (s.deadline && s.deadline.turn === s.state.turn && Number.isFinite(s.deadline.at)) { G.deadline = s.deadline.at; G.deadlineTurn = s.deadline.turn; }
+    // Identifikatzailerik gabeko partida zaharrak: orain esleitu, hurrengo esportazioetan berdina izan dadin.
+    if (!G.state.gameId) { G.state.gameId = newGameId(); save(); }
     if (G.view === 'blokeoa' || G.view === 'txanda') G.view = needsLock() ? 'blokeoa' : 'txanda';
     atHome = false;
     return true;
@@ -237,7 +249,11 @@
     const date = data.dates[i];
     const n = data.dates.length - 1;
     const total = E.totalValue(state, data, i);
-    const real = E.realValue(total, data, i);
+    // Erabakitzen ari den bitartean, data horretan argitaratutako azken KPIarekin; ebazpenean eta txostenean, aldiko benetakoarekin.
+    const deciding = G.view === 'txanda' || G.view === 'blokeoa';
+    const kn = data.known[i];
+    // Oinarria (hasierako KPIa) txanda honetan argitaratuta dago jada; zatitzailea, argitaratutako azkena.
+    const real = deciding && i > 0 && kn?.cpiMonth ? Math.round(total * data.cpi[0] / kn.cpi) : E.realValue(total, data, i);
     const ret = total / sc.capital - 1;
     const doneTurns = G.view === 'txanda' || G.view === 'blokeoa' ? i : Math.min(i, n);
     const turnTxt = state.finished ? t('fb.finished') : t('turn.counter', { n: String(i + 1), total: String(n) });
@@ -248,7 +264,7 @@
         <div><dt>${esc(t('turn.total'))}</dt><dd>${esc(money(total, date))}</dd></div>
         <div><dt>${esc(t('fb.cash'))}</dt><dd>${esc(money(state.cash, date))}</dd></div>
         <div><dt>${esc(t('fb.return'))}</dt><dd class="${sgnCls(ret)}">${esc(arrowPct(ret))}</dd></div>
-        <div><dt>${esc(t('turn.real'))}</dt><dd title="${esc(t('fb.real.title', { unit: realUnit(sc) }))}">${esc(realMoney(real, sc))}</dd></div>
+        <div><dt>${esc(t('turn.real'))}</dt><dd title="${esc(t(deciding && i > 0 && kn?.cpiMonth ? 'fb.real.title.known' : 'fb.real.title', { unit: realUnit(sc), month: kn?.cpiMonth ? fdate(kn.cpiMonth + '-01', 'month') : '' }))}">${esc(realMoney(real, sc))}</dd></div>
       </dl>
       <div class="fb-tools"><button class="btn onnavy" data-act="drawer" aria-controls="drawer" aria-expanded="false">${esc(t('nav.glossary'))}</button></div>
     </div></section>`;
@@ -613,7 +629,7 @@
       const txt = ref ? t('extra.textPeak', { asset: assetName(al), change: pct(fall), date: fdate(ref) }) : t('extra.text', { asset: assetName(al), change: pct(fall) });
       alert = `<div class="alert" role="alert"><strong>${esc(t('extra.title'))}</strong>
         <span>${esc(txt)}</span>
-        ${state.options.countdown ? `<span class="count" id="count" aria-live="off" role="timer">60</span>` : ''}</div>`;
+        ${state.options.countdown ? `<span class="count" id="count" aria-live="off" role="timer">60</span><small class="count-rule">${esc(t('extra.timeout.rule'))}</small>` : ''}</div>`;
     }
 
     // Lehen txanda gidatua: 1. iragarri, 2. erabaki (3. azaldu ebazpenean).
@@ -737,13 +753,19 @@
     const pred = G.pending.pred || {};
     if (!timeout && guided && (!pred.index || !pred.real)) { err.textContent = t('err.pred'); document.querySelector('.guide input')?.focus(); return; }
     if (!timeout && (G.state.options.reasonRequired || guided) && !reason) { err.textContent = t('err.reason'); document.getElementById('f-reason')?.focus(); return; }
-    const pv = E.previewOrders(G.state, sc, data, currentOrders());
-    if (pv.error === 'buyOver') { err.textContent = t('err.buyOver'); return; }
+    let orders = currentOrders();
+    const pv = E.previewOrders(G.state, sc, data, orders);
+    // Denbora amaitzean txanda beti ixten da: baliozko aginduak egiten dira; baliogabeak badira (erosketak % 100 baino gehiago), ezer ez.
+    if (pv.error === 'buyOver') {
+      if (!timeout) { err.textContent = t('err.buyOver'); return; }
+      orders = [];
+      reason = `${G.pending.reason.trim()} ${t('extra.timeout.invalid')}`.trim();
+    }
     submitting = true;
     const btn = document.getElementById('submit-btn');
     if (btn) { btn.disabled = true; btn.textContent = t('turn.submitting'); }
     try {
-      let s = E.applyDecisions(G.state, sc, data, currentOrders(), reason);
+      let s = E.applyDecisions(G.state, sc, data, orders, reason);
       if (guided) s.decisions[s.decisions.length - 1].prediction = { index: pred.index, real: pred.real };
       s = E.closeTurn(s, sc, data);
       G.state = s;
@@ -759,7 +781,7 @@
   function startCountdown() {
     clearTimer();
     const turn = G.state.turn;
-    if (!G.deadline || G.deadlineTurn !== turn) { G.deadline = Date.now() + 60000; G.deadlineTurn = turn; }
+    if (!G.deadline || G.deadlineTurn !== turn) { G.deadline = Date.now() + 60000; G.deadlineTurn = turn; save(); }
     const el = document.getElementById('count');
     // true itzultzen du txanda itxi denean (edo jada ez gaudenean txanda horretan): orduan ez da tenporizadorerik programatzen.
     const tick = () => {
@@ -783,6 +805,23 @@
   }
   const legendHTML = (series) => `<ul class="legend">${series.map((x) => `<li><span class="ln${x.dash ? ' dash' : ''}" style="border-color:${x.color}" aria-hidden="true"></span>${esc(x.name)}</li>`).join('')}</ul>`;
 
+  // «Indizea erosi eta mantendu», dibidenduak gordailura (ikaslearen lehenetsitako aukera).
+  const bhCache = {};
+  function bhNoReinvest(sc, data) {
+    if (!bhCache[sc.id]) { const s = E.simulate(sc, data, [{ asset: sc.assets[0], side: 'buy', pct: 100 }], { reinvest: false }); bhCache[sc.id] = E.report(s, sc, data); }
+    return bhCache[sc.id];
+  }
+  /** Jaitsiera txanden datetan bakarrik neurtzen da. Txanda berezi batek gailur bat erreferentzia badu, adibide zehatza. */
+  function ddNote(sc, data) {
+    const tu = sc.turns.find((x) => x.extra && x.refDate);
+    if (tu) {
+      const al = tu.alertAsset || sc.assets[0];
+      const raw = (d) => +(D.series.find((x) => x.asset === al && x.date === d)?.price);
+      const a = raw(tu.refDate), b = raw(tu.date);
+      if (a > 0 && b > 0) return t('rep.dd.note.peak', { asset: assetName(al), change: pct(b / a - 1), from: fdate(tu.refDate), to: fdate(tu.date) });
+    }
+    return t('rep.dd.note');
+  }
   function thinkQuestion(chNom, chReal, conc, j) {
     if (chNom == null) return 'think.risk';
     if (chNom > 0 && chReal <= 0) return 'think.richer';
@@ -932,6 +971,8 @@
     const rows = [
       { k: 'you', name: t('rep.you'), v: r.final, real: r.realAnnual, nom: r.nominalAnnual, color: 'var(--navy)' },
       { k: 'bh', name: t('rep.buyhold'), v: r.benchmarks.buyHold.final, real: r.benchmarks.buyHold.realAnnual, nom: r.benchmarks.buyHold.nominalAnnual, color: assetColor(sc.assets[0]) },
+      // Erreferentziak dibidenduak berrinbertitzen ditu; ikasleak ez badu berrinbertitu, aldaera hori ere erakutsi.
+      ...(state.options.reinvest ? [] : [(() => { const b2 = bhNoReinvest(sc, data); return { k: 'bh2', name: t('rep.buyhold.cash'), v: b2.final, real: b2.realAnnual, nom: b2.nominalAnnual, color: assetColor(sc.assets[0]) }; })()]),
       { k: 'dep', name: t('rep.deposit'), v: r.benchmarks.deposit.final, real: r.benchmarks.deposit.realAnnual, nom: r.benchmarks.deposit.nominalAnnual, color: '#7b8798' },
       { k: 'inf', name: t('rep.inflation'), v: r.benchmarks.inflation.final, real: 0, nom: r.benchmarks.inflation.nominalAnnual, color: 'var(--down)' }
     ];
@@ -960,7 +1001,8 @@
       <p class="lead small">${esc(noStocks ? t('div.lead.none') : t('div.lead', { eq: pctU(dv.avgEquity) }))}</p>
       <div class="scroll"><table class="stack div-t"><thead><tr><th>${esc(t('div.col.port'))}</th><th class="num">${esc(t('rep.col.final'))}</th><th class="num">${esc(t('rep.col.real'))}</th><th class="num">${esc(t('div.col.dd'))}</th></tr></thead><tbody>${divRows}</tbody></table></div>
       <ul class="beh">${concl.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-      <p class="note">${esc(t('div.note'))}</p>`;
+      <p class="note">${esc(t('div.note'))}</p>
+      <p class="note">${esc(ddNote(sc, data))}</p>`;
 
     const b = r.behaviour;
     const beh = [];
@@ -1062,6 +1104,7 @@
           <div class="card">
             <h3>${esc(t('rep.compare'))}</h3>
             <div class="cmp"><div class="crow head"><span></span><span></span><span>${esc(t('rep.col.final'))}</span><span>${esc(t('rep.col.real'))}</span></div>${cmp}</div>
+            <p class="note">${esc(t(state.options.reinvest ? 'rep.buyhold.note.re' : 'rep.buyhold.note'))}</p>
             <p class="note">${esc(t('rep.inflation.note'))}</p>
           </div>
         </div>
@@ -1330,23 +1373,38 @@
   let classRows = store.get(CLASS_KEY) || [];
   let teacherScen = '1990';
 
+  /** Inportatutako partidaren gakoa: partidaren identifikatzailea; fitxategi zaharretan, edukiaren hatz-marka. */
+  function importKey(o) {
+    if (o.sim || o.example) return `${o.alias}|${o.savedAt || ''}`;
+    if (o.state.gameId) return `g:${o.state.gameId}`;
+    const str = [o.alias, o.scenarioId, JSON.stringify((o.state.decisions || []).map((d) => [d.turn, d.reason, (d.orders || []).map((x) => [x.asset, x.side, x.pct])]))].join('|');
+    let h = 0x811c9dc5;
+    for (let k = 0; k < str.length; k++) { h ^= str.charCodeAt(k); h = Math.imul(h, 0x01000193) >>> 0; }
+    return `c:${o.scenarioId}:${h.toString(36)}`;
+  }
   function addImported(objs) {
-    let added = 0, bad = 0;
+    let added = 0, bad = 0, dup = 0;
     for (const o of objs) {
       if (!o || o.format !== 'burtsa-sim/1' || !o.state) { bad++; continue; }
       const sc = scenario(o.scenarioId);
       if (!sc?.available) { bad++; continue; }
       let sum = o.summary;
       try { if (o.state.finished) sum = E.summary(o.state, sc, dataFor(sc)); } catch { /* fitxategiaren laburpena erabili */ }
-      const row = { id: `${o.alias}|${o.savedAt || ''}`, alias: String(o.alias || '?').slice(0, 30), scenarioId: o.scenarioId, finished: !!o.state.finished, sim: !!o.sim, example: !!o.example, summary: sum, scene: Array.isArray(o.state.scene?.answers) ? o.state.scene.answers.slice(0, SCENE_N).map((x) => (Number.isInteger(x) ? x : null)) : null,
+      const row = { id: importKey(o), alias: String(o.alias || '?').slice(0, 30), scenarioId: o.scenarioId, finished: !!o.state.finished, sim: !!o.sim, example: !!o.example, summary: sum, scene: Array.isArray(o.state.scene?.answers) ? o.state.scene.answers.slice(0, SCENE_N).map((x) => (Number.isInteger(x) ? x : null)) : null,
         decisions: (o.state.decisions || []).map((d) => ({ turn: d.turn, date: d.date, reason: String(d.reason || '').slice(0, 400), prediction: d.prediction || null, explanation: String(d.explanation || '').slice(0, 400) })),
         reflection: (o.state.reflection || []).map((x) => ({ turn: x.turn, verdict: x.verdict === 'keep' || x.verdict === 'change' ? x.verdict : '', why: String(x.why || '').slice(0, 500) })),
         selfEval: o.state.selfEval && typeof o.state.selfEval === 'object' ? Object.fromEntries(SELF_DIMS.filter((k) => [1, 2, 3].includes(o.state.selfEval[k])).map((k) => [k, o.state.selfEval[k]])) : null };
-      classRows = classRows.filter((r) => r.id !== row.id).concat(row);
-      added++;
+      // Partida bera berriz bidaltzen bada, errenkada bakarra geratzen da: aurreratuena (amaituta, erabaki gehiago).
+      const prev = classRows.find((r) => r.id === row.id);
+      if (prev) {
+        dup++;
+        const rank = (r) => (r.finished ? 1e6 : 0) + (r.decisions || []).length;
+        if (rank(row) < rank(prev)) continue;
+        classRows = classRows.map((r) => (r.id === row.id ? row : r));
+      } else { classRows = classRows.concat(row); added++; }
     }
     store.set(CLASS_KEY, classRows);
-    return { added, bad };
+    return { added, bad, dup };
   }
 
   /** Gidako adibide-partida: ikasle baten partida osoa, idatziekin, errubrikarekin ebaluatzeko praktikatzeko. */
@@ -1795,7 +1853,7 @@
       if (location.hash === '#gida') location.hash = '#irakaslea'; else render();
       setTimeout(() => setMsg(t('teach.examples.added', { n: String(r.added) })), 0);
     },
-    'sim-class'() { const r = addImported(simulateClass(scenario(teacherScen), 30)); render(); setMsg(t('teach.added', { n: String(r.added) })); },
+    'sim-class'() { const r = addImported(simulateClass(scenario(teacherScen), 30)); render(); setMsg(t('teach.added', { n: String(r.added + r.dup) })); },
     'clear-class'(el) {
       if (el.dataset.sure !== '1') { el.dataset.sure = '1'; el.textContent = t('teach.clear.sure'); el.classList.add('danger'); return; }
       classRows = classRows.filter((r) => r.scenarioId !== teacherScen); store.set(CLASS_KEY, classRows); render();
@@ -1805,7 +1863,7 @@
       const objs = [];
       try { const v = JSON.parse(txt); (Array.isArray(v) ? v : [v]).forEach((x) => objs.push(x)); }
       catch { txt.split(/\n+/).forEach((l) => { try { objs.push(JSON.parse(l)); } catch { objs.push(null); } }); }
-      const r = addImported(objs); render(); setMsg(t('teach.imported', { n: String(r.added), bad: String(r.bad) }));
+      const r = addImported(objs); render(); setMsg(t(r.dup ? 'teach.imported.dup' : 'teach.imported', { n: String(r.added), bad: String(r.bad), dup: String(r.dup) }));
     }
   };
   function setMsg(s) { const el = document.getElementById('t-msg'); if (el) el.textContent = s; }
@@ -1901,7 +1959,7 @@
     } else if (el.id === 't-files') {
       const objs = [];
       for (const f of el.files) { try { objs.push(JSON.parse(await f.text())); } catch { objs.push(null); } }
-      const r = addImported(objs); render(); setMsg(t('teach.imported', { n: String(r.added), bad: String(r.bad) }));
+      const r = addImported(objs); render(); setMsg(t(r.dup ? 'teach.imported.dup' : 'teach.imported', { n: String(r.added), bad: String(r.bad), dup: String(r.dup) }));
     }
   });
   const START_CHECKS = [['o-reason', 'reason'], ['o-guided', 'guided'], ['o-scene', 'scene'], ['o-countdown', 'countdown'], ['o-reinvest', 'reinvest']];
