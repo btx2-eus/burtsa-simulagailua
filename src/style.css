@@ -261,6 +261,7 @@ button.opt.dim { opacity: .55; }
 .alert { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s4); background: var(--down-bg); color: #7d2626; border-left: 4px solid var(--down); padding: var(--s3) var(--s4); border-radius: var(--r-s); margin: var(--s3) 0; }
 .alert strong { font-size: 16px; }
 .count { margin-left: auto; font: 700 26px/1 var(--sans); font-variant-numeric: tabular-nums; background: var(--card); color: var(--down); padding: 6px 12px; border-radius: var(--r-s); }
+.count-rule { flex-basis: 100%; font-size: 13px; opacity: .9; }
 .gl { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline dotted var(--navy-2) 2px; text-underline-offset: 3px; cursor: help; }
 .gl:hover { background: var(--gold-soft); }
 #tip { position: absolute; z-index: 30; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r); padding: var(--s4) var(--s4) var(--s2); box-shadow: 0 12px 32px rgba(17, 29, 49, .18); font: 15px/1.5 var(--sans); }
