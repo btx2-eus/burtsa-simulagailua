@@ -230,7 +230,7 @@
     <main id="main" tabindex="-1">${inner}</main>
     ${game ? glossDrawer() : ''}
     <footer class="foot">
-      <nav aria-label="${esc(t('nav.secondary'))}"><a href="#nola-egin-dugu">${esc(t('nav.how'))}</a><a href="#gida">${esc(t('nav.guide'))}</a><a href="#laguntza">${esc(t('nav.help'))}</a></nav>
+      <nav aria-label="${esc(t('nav.secondary'))}"><a href="#nola-egin-dugu">${esc(t('nav.how'))}</a><a href="#gida">${esc(t('nav.guide'))}</a><a href="#laguntza">${esc(t('nav.help'))}</a><a href="aurkezpena.html">${esc(t('nav.slides'))}</a></nav>
       <span>${esc(t('home.privacy'))}</span>
       <span class="slogan">${esc(t('app.slogan'))}</span>
     </footer>`;

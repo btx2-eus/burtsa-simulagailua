@@ -79,4 +79,10 @@ const html = src('index.template.html')
   .replace('/*APP*/', () => appJs);
 mkdirSync(join(root, 'dist'), { recursive: true });
 writeFileSync(join(root, 'dist/index.html'), html);
+// 4. Ikasleentzako aurkezpena: orri bereizia, letra-tipo eta fabikono berberekin. "Nu" = N × var(--u).
+const slidesSrc = src('aurkezpena.template.html').replace(/([\s:(])(-?\d+(?:\.\d+)?)u\b/g, (m, pre, n) => `${pre}calc(${n} * var(--u))`);
+if (/\d+u\b/.test(slidesSrc)) { console.error('aurkezpena: "u" unitate bat bihurtu gabe geratu da'); process.exit(1); }
+const slides = slidesSrc.replace('<!--FAVICON-->', () => favicon).replace('/*FONT*/', () => fontFace);
+writeFileSync(join(root, 'dist/aurkezpena.html'), slides);
+console.log(`dist/aurkezpena.html sortuta (${(slides.length / 1024).toFixed(0)} KB).`);
 console.log(`dist/index.html sortuta (${(html.length / 1024).toFixed(0)} KB). Balidazioa: ados.`);

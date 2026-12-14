@@ -1,12 +1,13 @@
 // Nabigatzaileko proba: dist/index.html Chrome-n (leihorik gabe) irekitzen du eta benetako erabiltzaile batek bezala jokatzen du.
 //  1. Garai bakoitzean partida oso bat: lehen txandan indizea erosi, gero mantendu, txostena ireki eta esportatu.
 //  2. Irakaslearen panela: esportatutako fitxategia bi aldiz inportatu → errenkada bakarra.
+//  4. Ikasleentzako aurkezpena (aurkezpena.html): teklatua, oharrak, gainezkatzerik ez, irisgarritasuna.
 //  3. Kronometroa (txanda berezietan): aginduak gehiegizkoak direnean denbora amaitzen bada, txanda eragiketarik gabe ixten da,
 //     baita orria berriz kargatu ondoren ere.
 // Mendekotasunik gabe: Chrome-ren DevTools protokoloa Node-ren WebSocket-arekin.
 // Exekutatu: node tools/build.mjs && node tools/proba-nabigatzailea.mjs  (minutu erdi inguru)   (CHROME=/bidea/chrome aukeran)
 import { createServer } from 'node:http';
-import { readFileSync, mkdtempSync, rmSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdtempSync, rmSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -14,6 +15,8 @@ import { spawn, execSync } from 'node:child_process';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const html = readFileSync(join(ROOT, 'dist/index.html'));
+const slidesHtml = readFileSync(join(ROOT, 'dist/aurkezpena.html'));
+const SHOTS = process.argv.includes('--irudiak') ? process.argv[process.argv.indexOf('--irudiak') + 1] : null;
 const scenarios = JSON.parse(readFileSync(join(ROOT, 'src/data/scenarios.json'), 'utf8')).scenarios.filter((s) => s.available);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -28,7 +31,7 @@ function findChrome() {
 }
 
 // ---------- Zerbitzaria eta Chrome ----------
-const server = createServer((req, res) => { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); res.end(html); });
+const server = createServer((req, res) => { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); res.end(req.url.startsWith('/aurkezpena.html') ? slidesHtml : html); });
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const BASE = `http://127.0.0.1:${server.address().port}/`;
 const profile = mkdtempSync(join(tmpdir(), 'burtsa-proba-'));
@@ -65,8 +68,8 @@ async function run(fn, ...args) {
   if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text);
   return r.result.value;
 }
-async function load(hash = '') {
-  await cdp('Page.navigate', { url: BASE + (hash ? '#' + hash : '') });
+async function load(hash = '', page = '') {
+  await cdp('Page.navigate', { url: BASE + page + (hash ? '#' + hash : '') });
   await sleep(150);
   await run(async () => { for (let k = 0; k < 100 && !document.querySelector('main'); k++) await new Promise((r) => setTimeout(r, 50)); });
 }
@@ -377,6 +380,54 @@ console.log('\nKronometroa');
       check(/Gehiegi erosi/.test(r2.reason) && r2.reason.length > 'Gehiegi erosi.'.length, 'arrazoia gordeta, oharrarekin');
     }
   }
+}
+
+// ---------- 4. Ikasleentzako aurkezpena ----------
+console.log('\nAurkezpena');
+{
+  await cdp('Emulation.setDeviceMetricsOverride', { width: 1280, height: 720, deviceScaleFactor: 1, mobile: false });
+  await load();
+  check(await run(() => !!document.querySelector('.foot a[href="aurkezpena.html"]')), 'hasierako orrian aurkezpenerako esteka');
+  await load('', 'aurkezpena.html');
+  const state = () => run(() => ({ n: document.querySelectorAll('.slide').length, vis: [...document.querySelectorAll('.slide')].filter((x) => !x.hidden).length, count: document.getElementById('count').textContent, hash: location.hash, nextOff: document.getElementById('next').disabled, prevOff: document.getElementById('prev').disabled, note: document.getElementById('note').hidden ? null : document.getElementById('note-t').textContent }));
+  let st = await state();
+  check(st.n === 10 && st.vis === 1 && st.count === '1 / 10' && st.prevOff, `10 diapositiba, bat ikusgai (${st.count})`);
+  await press('ArrowRight', 3);
+  st = await state();
+  check(st.count === '4 / 10' && st.hash === '#4', `geziekin aurrera: ${st.count} ${st.hash}`);
+  await press('End');
+  st = await state();
+  check(st.count === '10 / 10' && st.nextOff, `End: azkena (${st.count}), «Hurrengoa» desgaituta`);
+  for (const type of ['keyDown', 'keyUp']) await cdp('Input.dispatchKeyEvent', { type, key: 'n', code: 'KeyN', windowsVirtualKeyCode: 78, ...(type === 'keyDown' ? { text: 'n' } : {}) });
+  st = await state();
+  check(!!st.note && st.note.length > 20, 'N: irakaslearen oharra ikusgai');
+  await load('7', 'aurkezpena.html');
+  st = await state();
+  check(st.count === '7 / 10', `#7 helbidea zuzenean: ${st.count}`);
+  // Edukia diapositiba barruan: ordenagailuan (16:9 eta 4:3) eta mugikorrean (zutik, horizontalki gainezkatu gabe).
+  for (const [w, h, mobile] of [[1280, 720, false], [1024, 768, false], [375, 812, true]]) {
+    await cdp('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: mobile ? 2 : 1, mobile });
+    await load('', 'aurkezpena.html');
+    const bad = [];
+    for (let k = 1; k <= 10; k++) {
+      if (k > 1) await press('ArrowRight');
+      const r = await run(async () => {
+        await new Promise((res) => setTimeout(res, 50));
+        for (const a of document.getAnimations()) a.finish();
+        const sl = [...document.querySelectorAll('.slide')].find((x) => !x.hidden);
+        const b = sl.getBoundingClientRect();
+        const out = [...sl.querySelectorAll('h2, h3, p, .card, .row')].filter((e) => { const r = e.getBoundingClientRect(); return r.bottom > b.bottom + 1 || r.right > b.right + 1 || e.scrollWidth > e.clientWidth + 1; }).map((e) => e.className || e.tagName);
+        for (const c of document.querySelectorAll('.ctl a, .ctl button')) { const r = c.getBoundingClientRect(); if (r.width && (r.left < 0 || r.right > innerWidth || c.scrollWidth > c.clientWidth + 1)) out.push('kontrola: ' + c.textContent.trim()); }
+        return { out, hscroll: document.documentElement.scrollWidth > innerWidth + 1 };
+      });
+      if (r.out.length || r.hscroll) bad.push(`${k}: ${r.hscroll ? 'horizontal-scroll ' : ''}${r.out.slice(0, 3).join(', ')}`);
+      if (SHOTS) { const { data } = await cdp('Page.captureScreenshot', { format: 'png' }); writeFileSync(join(SHOTS, `aurk-${w}-${k}.png`), Buffer.from(data, 'base64')); }
+    }
+    check(bad.length === 0, `${w}×${h}: edukia diapositiben barruan${bad.length ? ' → ' + bad.join(' | ') : ''}`);
+    if (!process.argv.includes('--azkar')) { a11y.clear(); await load('', 'aurkezpena.html'); await audit(`aurkezpena ${w}`); await press('ArrowRight', 4); await audit(`aurkezpena ${w} (5)`); }
+    if (!process.argv.includes('--azkar')) check(a11y.size === 0, `${w}×${h}: irisgarritasun-arazoak ${a11y.size}${a11y.size ? ' → ' + [...a11y.values()].slice(0, 3).map((x) => `${x.rule}: ${x.el} ${x.detail || ''}`).join(' | ') : ''}`);
+  }
+  await cdp('Emulation.clearDeviceMetricsOverride');
 }
 
 check(pageErrors.length === 0, `orriko erroreak: ${pageErrors.length}${pageErrors.length ? ' → ' + pageErrors.slice(0, 3).join(' | ') : ''}`);
