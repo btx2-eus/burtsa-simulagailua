@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="eu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BURTSA LAB: nola jokatu · Ikasleentzako aurkezpena</title>
+<!--FAVICON-->
+<style>
+/*FONT*/
+/* Neurriak "u" unitatean daude (1u = 1920 zabaleko diapositibaren pixel bat); build.mjs-k calc() bihurtzen ditu. */
+:root { --u: min(calc((100vw - 24px) / 1920), calc((100dvh - 100px) / 1080)); --navy: #111D31; --gold: #E9B220; --ink: #3B4A63; --bg: #F6F7FB; --card: #FDFDFB; --brown: #7A5800; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: #0B1322; color: #E6ECF5; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; display: flex; flex-direction: column; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.wrap { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; padding-top: 12px; }
+.stage { width: 1920u; height: 1080u; position: relative; overflow: hidden; border-radius: 12u; box-shadow: 0 8px 40px rgba(0,0,0,.45); }
+.slide { position: absolute; inset: 0; padding: 128u; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); font-size: 32u; line-height: 1.35; }
+.slide[hidden] { display: none; }
+.slide.dark { background: var(--navy); color: #C9D3E6; }
+.slide.gold { background: var(--gold); color: var(--navy); }
+.slide aside { display: none; }
+.slide p { margin: 0; }
+.hero { font-size: 120u; font-weight: 800; line-height: 1.05; color: #FBFAF5; margin: 0; letter-spacing: -2u; }
+.slide h2:not(.hero) { font-size: 72u; font-weight: 800; line-height: 1.1; color: var(--navy); margin: 0 0 56u; letter-spacing: -1u; }
+.slide h3 { font-size: 44u; font-weight: 750; line-height: 1.15; color: var(--navy); margin: 0 0 16u; }
+.eyebrow { font-size: 28u; font-weight: 700; letter-spacing: 3u; text-transform: uppercase; color: var(--brown); margin: 0 0 20u !important; }
+.dark .eyebrow { color: var(--gold); }
+.gold .eyebrow { color: var(--navy); }
+.lead { font-size: 44u; line-height: 1.3; }
+.small { font-size: 28u; }
+.mt { margin-top: 40u !important; }
+.cards { display: flex; gap: 40u; }
+.card { flex: 1; background: var(--card); border-radius: 24u; padding: 44u 44u 48u; border-top: 12u solid var(--gold); box-shadow: 0 6u 24u rgba(17,29,49,.08); }
+.card p { font-size: 30u; line-height: 1.35; color: var(--ink); }
+.card .big { font-size: 96u; font-weight: 800; line-height: 1; color: var(--navy); margin: 0 0 20u; }
+.card svg { display: block; width: 80u; height: 80u; color: var(--brown); margin: 0 0 24u; }
+.card.navy { border-top-color: var(--navy); }
+.card.good { border-top-color: #1D7A5F; }
+.card.weak { border-top-color: #B5473A; }
+.tag { font-size: 28u !important; font-weight: 700; margin: 0 0 12u !important; }
+.tag.good { color: #17664F !important; }
+.tag.weak { color: #9E3A2F !important; }
+.quote { font-size: 36u !important; line-height: 1.3; color: var(--navy) !important; font-style: italic; margin: 0 0 20u !important; }
+.rows { display: flex; flex-direction: column; gap: 28u; }
+.row { display: flex; align-items: center; gap: 32u; background: var(--card); border-radius: 20u; padding: 28u 40u; }
+.row p { font-size: 34u; color: var(--ink); }
+.row .k { font-size: 44u; font-weight: 750; color: var(--navy); width: 340u; flex: none; }
+.statement { font-size: 88u; font-weight: 800; line-height: 1.1; color: var(--navy); margin: 0 0 56u !important; letter-spacing: -1u; }
+.example { background: var(--navy); color: #FBFAF5; border-radius: 24u; padding: 40u 48u; font-size: 36u; line-height: 1.35; }
+.url { font-size: 36u; font-weight: 700; color: var(--gold); margin: 48u 0 0 !important; }
+.spacer { flex: 1; }
+.bar { width: 160u; height: 12u; background: var(--gold); border-radius: 6u; margin: 0 0 48u; }
+.card, .row { animation: up .5s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 130ms); }
+@keyframes up { from { opacity: 0; transform: translateY(24u); } }
+@media (prefers-reduced-motion: reduce) { .card, .row { animation: none; } }
+
+/* Kontrol-barra */
+.ctl { height: 76px; flex: none; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 0 16px; font-size: 16px; }
+.ctl a, .ctl button { color: #E6ECF5; background: #1B2A44; border: 1px solid #2E4366; border-radius: 10px; min-height: 44px; padding: 0 16px; font: inherit; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.ctl button:disabled { opacity: .45; cursor: default; }
+.ctl a:hover, .ctl button:not(:disabled):hover { background: #26395A; }
+.ctl :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.ctl .count { min-width: 72px; text-align: center; font-variant-numeric: tabular-nums; color: #C9D3E6; }
+.ctl .home { margin-right: auto; }
+.ctl .tools { margin-left: auto; display: flex; gap: 8px; }
+.ctl button[aria-pressed="true"] { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+.note { position: fixed; left: 50%; bottom: 88px; transform: translateX(-50%); width: min(900px, calc(100vw - 32px)); background: #FBFAF5; color: var(--navy); border-radius: 12px; padding: 16px 20px; font-size: 18px; line-height: 1.45; box-shadow: 0 8px 30px rgba(0,0,0,.4); }
+.note b { display: block; font-size: 14px; letter-spacing: 1px; text-transform: uppercase; color: var(--brown); margin-bottom: 4px; }
+.note[hidden] { display: none; }
+
+/* Mugikorra zutik: diapositiba irakurtzeko moduan, ez eskalatuta. */
+@media (max-width: 800px) and (orientation: portrait) {
+  :root { --u: 0.5px; }
+  body { height: auto; min-height: 100%; }
+  .wrap { align-items: flex-start; padding: 12px; }
+  .stage { width: 100%; height: auto; }
+  .slide { position: relative; padding: 56u 44u; min-height: calc(100dvh - 100px); }
+  .hero { font-size: 96u; }
+  .slide h2:not(.hero) { font-size: 60u; margin-bottom: 36u; }
+  .statement { font-size: 64u; }
+  .cards { flex-direction: column; gap: 24u; }
+  .row { flex-direction: column; align-items: flex-start; gap: 8u; }
+  .row .k { width: auto; }
+  .card p, .row p, .small { font-size: 30u; }
+  .ctl { position: sticky; bottom: 0; background: #0B1322; gap: 8px; padding: 0 8px; justify-content: space-between; }
+  .ctl .home, .ctl .tools { margin: 0; }
+  .ctl a, .ctl button { padding: 0 14px; }
+  #full { display: none; }
+  .ctl .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+}
+@media print {
+  @page { size: 1920px 1080px; margin: 0; }
+  :root { --u: 1px; }
+  body { background: #fff; display: block; height: auto; }
+  .ctl, .note { display: none !important; }
+  .wrap { display: block; }
+  .stage { box-shadow: none; border-radius: 0; overflow: visible; height: auto; }
+  .slide, .slide[hidden] { display: flex; position: relative; width: 1920px; height: 1080px; break-after: page; }
+  .card, .row { animation: none; }
+}
+</style>
+</head>
+<body>
+<h1 class="sr">BURTSA LAB: nola jokatu. Ikasleentzako aurkezpena</h1>
+<main class="wrap">
+<div class="stage" id="stage" aria-roledescription="aurkezpena" aria-label="Diapositibak">
+
+<section class="slide dark" aria-roledescription="diapositiba" aria-label="BURTSA LAB">
+<p class="eyebrow">Erabaki ekonomikoen laborategia</p>
+<div class="bar"></div>
+<h2 class="hero">BURTSA LAB</h2>
+<p class="lead mt">Zer egingo zenuke zure diruarekin? Nola jokatu, urratsez urrats.</p>
+<div class="spacer"></div>
+<p class="small">Diru birtuala. Ikaskuntza erreala.</p>
+<aside>Galdetu hasteko: milioi bat pezeta edo 10.000 euro bazenitu, zer egingo zenuke? Utzi bizpahiru erantzun eta jarraitu.</aside>
+</section>
+
+<section class="slide" aria-roledescription="diapositiba" aria-label="Zer da?" hidden>
+<p class="eyebrow">Zer da?</p>
+<h2>Burtsa-simulagailu bat</h2>
+<div class="cards">
+<div class="card" style="--i:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><h3>Diru birtuala</h3><p>Ez duzu benetako dirurik galduko. Lasai probatu.</p></div>
+<div class="card" style="--i:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>Benetako garai bat</h3><p>1980, 1990, 2010 edo 2020: gertatu zena berriro biziko duzu.</p></div>
+<div class="card" style="--i:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><h3>Helburua</h3><p>Ez da irabaztea. Ondo pentsatzea eta zure erabakiak azaltzea da.</p></div>
+</div>
+<aside>Azpimarratu hirugarren txartela: emaitza ez da ebaluatzen. Dirua gal dezakete eta nota ona izan, ondo arrazoitzen badute.</aside>
+</section>
+
+<section class="slide" aria-roledescription="diapositiba" aria-label="Zer daukazu?" hidden>
+<p class="eyebrow">Zer daukazu?</p>
+<h2>Zure dirua, hainbat lekutan</h2>
+<div class="cards">
+<div class="card navy" style="--i:0"><h3>Gordailua</h3><p>Bankuan gordetako dirua. Interes txiki bat ematen du. Segurua da, baina ez du asko hazten.</p></div>
+<div class="card" style="--i:1"><h3>Burtsa-indizea</h3><p>Enpresa handi askoren multzoa batera. Igo eta jaitsi egiten da, baina arriskua banatuta dago.</p></div>
+<div class="card" style="--i:2"><h3>Enpresa edo sektore bat</h3><p>Asko igo daiteke… edo asko jaitsi. Arrisku handiena hemen dago.</p></div>
+</div>
+<p class="small mt">Hasieran, diru guztia gordailuan dago. Zuk erabakitzen duzu non jarri.</p>
+<aside>1980ko garaian urrea ere badago. Galdetu: zein da seguruena? Eta zeinek eman dezake gehien? Normalean, ez da bera.</aside>
+</section>
+
+<section class="slide" aria-roledescription="diapositiba" aria-label="Txanda bakoitzean" hidden>
+<p class="eyebrow">Txanda bakoitzean</p>
+<h2>Lau urrats, beti berdin</h2>
+<div class="cards">
+<div class="card" style="--i:0"><p class="big" aria-hidden="true">1</p><h3>Irakurri</h3><p>Egunkariko albisteak eta datuak.</p></div>
+<div class="card" style="--i:1"><p class="big" aria-hidden="true">2</p><h3>Erabaki</h3><p>Erosi, saldu edo mantendu.</p></div>
+<div class="card" style="--i:2"><p class="big" aria-hidden="true">3</p><h3>Idatzi</h3><p>Zergatik erabaki duzun hori.</p></div>
+<div class="card" style="--i:3"><p class="big" aria-hidden="true">4</p><h3>Berretsi</h3><p>Eta ikusi zer gertatu zen.</p></div>
+</div>
+<p class="small mt">Txanda bakoitza urtebete inguru da. Partida osoa: 10-12 txanda.</p>
+<aside>Albisteetan zarata ere badago: zurrumurruak eta iragarpen zoroak. Ez da dena sinetsi behar.</aside>
+</section>
+
+<section class="slide" aria-roledescription="diapositiba" aria-label="2. urratsa" hidden>
+<p class="eyebrow">2. urratsa</p>
+<h2>Erosi, saldu ala mantendu?</h2>
+<div class="rows">
+<div class="row" style="--i:0"><p class="k">Erosi</p><p>Gordailuko diruaren ehuneko bat jartzen duzu aktibo batean.</p></div>
+<div class="row" style="--i:1"><p class="k">Saldu</p><p>Aktibo horretan daukazunaren ehuneko bat saltzen duzu. Dirua gordailura itzultzen da.</p></div>
+<div class="row" style="--i:2"><p class="k">Mantendu</p><p>Ez duzu ezer aldatzen. Hori ere erabaki bat da!</p></div>
+</div>
+<p class="small" style="margin-top:44u">Eragiketa bakoitzak komisio txiki bat ordaintzen du. Askotan erosi eta saltzeak dirua kentzen du.</p>
+<aside>Erakutsi pantailan: «Erosi» aukeratu eta barra mugitu. Behean, «Berretsi aurretik» laburpenak esaten du zenbat diru den eta zenbateko komisioa.</aside>
+</section>
+
+<section class="slide" aria-roledescription="diapositiba" aria-label="3. urratsa" hidden>
+<p class="eyebrow">3. urratsa</p>
+<h2>Zergatik? Idatzi zure arrazoia</h2>
+<div class="cards">
+<div class="card weak" style="--i:0"><p class="tag weak">Arrazoi ahula</p><p class="quote">«Igoko delakoan.»</p><p>Ez du daturik. Ez du esaten zer atera daitekeen gaizki.</p></div>
+<div class="card good" style="--i:1"><p class="tag good">Arrazoi ona</p><p class="quote">«Interesak jaisten ari dira, eta horrek burtsari laguntzen dio. Arriskua: krisia okertzea.»</p><p>Datu bat eta arrisku bat.</p></div>
+</div>
+<p class="lead" style="margin-top:48u; color:#111D31"><b>Formula:</b> datu bat + arrisku bat.</p>
+<aside>Normalean arrazoia nahitaezkoa da: hura gabe ezin da txanda berretsi. Irakasleak arrazoiak irakurriko ditu, ez emaitza.</aside>
+</section>
+
+<section class="slide gold" aria-roledescription="diapositiba" aria-label="Kontuz!" hidden>
+<p class="eyebrow">Kontuz!</p>
+<h2 class="statement">Diru gehiago izatea ez da beti aberatsago izatea.</h2>
+<p class="example">1980an zure zorroa % 21 igo da. Baina prezioak % 15 igo dira.<br>Benetan, % 5 bakarrik irabazi duzu.</p>
+<p class="small mt">Simulagailuak «erosteko ahalmena» deitzen dio: zure diruarekin zenbat gauza eros ditzakezun.</p>
+<aside>Galdetu: ogia 1 eurotik 1,15era igotzen bada eta zuk % 21 gehiago baduzu, zenbat ogi gehiago eros ditzakezu? (1,21 / 1,15 ≈ 1,05: % 5 inguru.)</aside>
+</section>
+
+<section class="slide" aria-roledescription="diapositiba" aria-label="Amaieran" hidden>
+<p class="eyebrow">Amaieran</p>
+<h2>Zure txostena: hiru gauza</h2>
+<div class="cards">
+<div class="card" style="--i:0"><p class="big" aria-hidden="true">1</p><h3>Begiratu</h3><p>Zure emaitza gordailuarekin eta indizearekin alderatuta.</p></div>
+<div class="card" style="--i:1"><p class="big" aria-hidden="true">2</p><h3>Pentsatu berriro</h3><p>Aukeratu zure bi erabaki. Orduan zenekienarekin, berdin egingo zenuke?</p></div>
+<div class="card" style="--i:2"><p class="big" aria-hidden="true">3</p><h3>Bidali</h3><p>Sakatu «Irakaslearentzako fitxategia (JSON)» eta eman irakasleari.</p></div>
+</div>
+<aside>Bigarren txartela da garrantzitsuena: «ondo atera zen, beraz ondo egin nuen» ez da nahikoa. Galdetu beti: zer nekien une hartan?</aside>
+</section>
+
+<section class="slide" aria-roledescription="diapositiba" aria-label="Gogoratu" hidden>
+<p class="eyebrow">Gogoratu</p>
+<h2>Lau arau txiki</h2>
+<div class="rows">
+<div class="row" style="--i:0"><p class="k">Ezizena</p><p>Ez erabili zure benetako izena.</p></div>
+<div class="row" style="--i:1"><p class="k">Gailu bera</p><p>Partida gailu honetan gordetzen da: erabili beti bera.</p></div>
+<div class="row" style="--i:2"><p class="k">Kronometroa</p><p>Batzuetan minutu bat duzu. Gero, txanda bakarrik ixten da.</p></div>
+<div class="row" style="--i:3"><p class="k">Hiztegia</p><p>Hitz bat ulertzen ez baduzu, sakatu: azalpena agertzen da.</p></div>
+</div>
+<aside>Kronometroa txanda berezietan bakarrik agertzen da, irakasleak aktibatzen badu. Partida gailuko nabigatzailean gordetzen da: beste ordenagailu batean ez dago.</aside>
+</section>
+
+<section class="slide dark" aria-roledescription="diapositiba" aria-label="Prest?" hidden>
+<p class="eyebrow">Zure txanda</p>
+<div class="bar"></div>
+<h2 class="hero">Prest?</h2>
+<p class="lead mt">Ireki simulagailua, idatzi zure ezizena eta aukeratu irakasleak esandako garaia.</p>
+<p class="url">btx2-eus.github.io/burtsa-simulagailua</p>
+<div class="spacer"></div>
+<p class="small">Gogoratu: ez da irabaztea. Ondo pentsatzea da.</p>
+<aside>Idatzi arbelean zein garai jokatuko duten eta zein maila (erraza edo zaila).</aside>
+</section>
+
+</div>
+</main>
+<div class="note" id="note" role="region" aria-label="Irakaslearentzako oharra" hidden><b>Irakaslearentzako oharra</b><span id="note-t"></span></div>
+<nav class="ctl" aria-label="Aurkezpenaren kontrolak">
+<a class="home" href="index.html"><span aria-hidden="true">←</span><span class="label">Simulagailura</span></a>
+<button type="button" id="prev"><span aria-hidden="true">‹</span><span class="label">Aurrekoa</span></button>
+<span class="count" id="count" aria-live="polite">1 / 10</span>
+<button type="button" id="next"><span class="label">Hurrengoa</span><span aria-hidden="true">›</span></button>
+<span class="tools">
+<button type="button" id="notes" aria-pressed="false" aria-controls="note" title="Oharrak (N)">Oharrak</button>
+<button type="button" id="full" title="Pantaila osoa (F)">Pantaila osoa</button>
+</span>
+</nav>
+<script>
+(function () {
+  var S = [].slice.call(document.querySelectorAll('.slide'));
+  var prev = document.getElementById('prev'), next = document.getElementById('next'), count = document.getElementById('count');
+  var note = document.getElementById('note'), noteT = document.getElementById('note-t'), notesBtn = document.getElementById('notes'), full = document.getElementById('full');
+  var i = 0;
+  function go(n) {
+    n = Math.max(0, Math.min(S.length - 1, n));
+    S.forEach(function (s, k) { s.hidden = k !== n; });
+    i = n;
+    count.textContent = (n + 1) + ' / ' + S.length;
+    prev.disabled = n === 0;
+    next.disabled = n === S.length - 1;
+    var a = S[n].querySelector('aside');
+    noteT.textContent = a ? a.textContent : '';
+    if (location.hash !== '#' + (n + 1)) history.replaceState(null, '', '#' + (n + 1));
+  }
+  function toggleNotes() { var on = note.hidden; note.hidden = !on; notesBtn.setAttribute('aria-pressed', String(on)); }
+  function toggleFull() {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function () {});
+  }
+  prev.addEventListener('click', function () { go(i - 1); });
+  next.addEventListener('click', function () { go(i + 1); });
+  notesBtn.addEventListener('click', toggleNotes);
+  full.addEventListener('click', toggleFull);
+  if (!document.fullscreenEnabled) full.hidden = true;
+  document.addEventListener('keydown', function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    var tag = (e.target.tagName || '').toLowerCase();
+    var k = e.key;
+    if (k === 'ArrowRight' || k === 'PageDown' || (k === ' ' && tag !== 'button' && tag !== 'a')) { e.preventDefault(); go(i + 1); }
+    else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); go(i - 1); }
+    else if (k === 'Home') { e.preventDefault(); go(0); }
+    else if (k === 'End') { e.preventDefault(); go(S.length - 1); }
+    else if (k === 'n' || k === 'N') toggleNotes();
+    else if (k === 'f' || k === 'F') toggleFull();
+  });
+  var x0 = null;
+  document.getElementById('stage').addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  document.getElementById('stage').addEventListener('touchend', function (e) {
+    if (x0 == null) return;
+    var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 60) go(i + (dx < 0 ? 1 : -1));
+  });
+  window.addEventListener('hashchange', function () { var n = parseInt(location.hash.slice(1), 10); if (n) go(n - 1); });
+  go((parseInt(location.hash.slice(1), 10) || 1) - 1);
+})();
+</script>
+</body>
+</html>

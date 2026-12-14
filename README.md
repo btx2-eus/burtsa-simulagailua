@@ -13,6 +13,8 @@ benetako aldi batean zehar: garai hartako albisteak irakurri, erosi, saldu edo m
 - **2020-2025 · Talka eta berreskuratzea** (euroak).
 
 Fitxategi bakarra da (`dist/index.html`): konexiorik gabe dabil, zerbitzaririk, cookierik eta sare-eskaerarik gabe.
+
+Ikasleentzako aurkezpena (10 diapositiba, 14 urterako hizkuntzan) `dist/aurkezpena.html` orrian dago, hasierako orriaren oinean estekatuta. Teklatuarekin aurkezten da (geziak, Home/End, N: irakaslearen oharrak, F: pantaila osoa), mugikorrean irakurtzeko moduan ikusten da, eta orri bakoitzeko diapositiba bat inprimatzen du. Iturria: `src/aurkezpena.template.html`.
 Partida gailuan bertan gordetzen da. Diseinua eta erabilera-esperientzia (BURTSA LAB):
 [docs/burtsa-lab.md](docs/burtsa-lab.md).
 
@@ -73,9 +75,9 @@ jokoan eros daiteke.
 ## Garapena
 
 ```bash
-node tools/build.mjs                # datuak balidatu eta dist/index.html sortu
+node tools/build.mjs                # datuak balidatu eta dist/index.html + dist/aurkezpena.html sortu
 node --test tests/engine.test.mjs   # motorraren probak (erregresioa: tests/golden.json)
-node tools/proba-nabigatzailea.mjs  # Chrome leihorik gabe: garai bakoitzeko partida osoa, esportazioa, panela eta kronometroa (~20 s; CHROME=bidea aukeran)
+node tools/proba-nabigatzailea.mjs  # Chrome leihorik gabe: irisgarritasuna (docs/irisgarritasuna.md), teklatuz jokatutako partida, garai bakoitzeko partida osoa, esportazioa, panela, kronometroa eta aurkezpena (~1 min; --azkar: irisgarritasunik gabe; --xehe: arazo guztiak; CHROME=bidea aukeran)
 node tools/datuak-1980.mjs          # 1980-1989ko errenkadak (tools/raw/urrea-1980.csv irakurtzen du)
 node tools/datuak-1990.mjs          # series.csv eta macro.csv: 1990-1999ko errenkadak
 node tools/datuak-2010.mjs          # 2010-2019ko errenkadak (tools/raw/*.csv irakurtzen ditu)
