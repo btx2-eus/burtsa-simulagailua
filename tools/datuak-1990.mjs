@@ -91,7 +91,10 @@ for (const d of [...dates.slice(0, 10), PEAK_DATE, ...dates.slice(10)]) {
 // Iturria: IESE, P. Fernández et al., akziodunentzako urteko errentagarritasuna (dibidenduak barne), abendutik abendura:
 //   DI-735 (Santander), DI-736 (BBVA), DI-680 (Popular), DI-743 (Endesa, Iberdrola, Unión Fenosa), DI-675 (Repsol),
 //   DI-902 (Telefónica), DI-732 5. eranskina (Cepsa, Acerinox, FCC, Vallehermoso, Metrovacesa; 1993tik aurrera, %-ra biribildua).
-// 1990-1991: ez dago enpresa-mailako daturik sarean -> IBEX 35aren mugimendua (hurbilekoa).
+// 1990-1991: Madrilgo kotizaziorik ez dago sarean. AEBetako ADRak dituzten kideak (Santander, BBV, Repsol) haien
+//   eguneko itxieretatik (dibidenduekin) pezetatan (tools/raw/adr-1990.csv, ikus tools/datuak-adr-1990.mjs);
+//   besteak -> IBEX 35aren mugimendua (hurbilekoa). Saskiko kide guztiak ez daudenez, hurbilekoak dira.
+//   1992-09-17: ADRak dituzten kideen egun horretako balioa (besteetan, IBEX 35aren desbideratzea).
 // 1992: Cepsa, Acerinox eta eraikuntzako enpresen daturik ez -> industria = Repsol; eraikuntza = IBEX (hurbilekoa).
 const TR = {
   // urtea:       1992   1993   1994   1995   1996   1997   1998   1999
@@ -119,6 +122,15 @@ const DY = {
   TEF: [4.8, 5.4, 3.4, 4.2, 4.5, 3.0, 2.6, 0.0],
   MKT: [4.9, 6.8, 2.9, 4.8, 5.4, 3.4, 2.7, 2.0]
 };
+// ADRak (tools/raw/adr-1990.csv): txandaren data -> ADRaren data (urteko txandak: aurreko saioko itxiera).
+const ADR_DATE = { '1990-01-02': '1989-12-29', '1991-01-02': '1990-12-31', '1992-01-02': '1991-12-31', '1992-09-17': '1992-09-17' };
+const adrRows = readFileSync(join(root, 'tools/raw/adr-1990.csv'), 'utf8').trim().split('\n').slice(1).map((l) => l.split(','));
+const adr = (m, d, adj) => {
+  const r = adrRows.find((x) => x[2] === m && x[1] === ADR_DATE[d]);
+  return r ? +r[adj ? 4 : 3] * +r[5] : null;
+};
+const hasAdr = (m) => adrRows.some((x) => x[2] === m);
+const avg = (xs) => xs.reduce((s, x) => s + x, 0) / xs.length;
 const baskets = {
   bankuak: ['SAN', 'BBV', 'POP'],
   elektrikoak: ['ELE', 'IBE', 'UNF'],
@@ -145,7 +157,14 @@ for (const [asset, members] of Object.entries(baskets)) {
     const y = yearIdx(a);
     let trF, dy, rel, src;
     const known = y >= 0 ? members.filter((m) => TR[m][y] != null) : [];
-    if (y < 0 || (known.length === 0)) {
+    const adrM = members.filter(hasAdr);
+    if (y < 0 && adrM.length) {
+      // Kideen ADRak, pezetatan: prezioaren eta dibidenduekiko seriearen ratioen batez bestekoa.
+      trF = avg(adrM.map((m) => adr(m, b, true) / adr(m, a, true)));
+      dy = trF - avg(adrM.map((m) => adr(m, b, false) / adr(m, a, false)));
+      rel = adrM.length < members.length ? 'hurbilekoa' : 'kalkulatua';
+      src = adrM.length < members.length ? 'ADR-NYSE;IBEX-HURB' : 'ADR-NYSE';
+    } else if (y < 0 || (known.length === 0)) {
       // IBEX 35aren mugimendua (prezioa) + merkatuko dibidendua (hurbilekoa).
       const pf = ibexP(b) / ibexP(a);
       dy = y < 0 ? APPROX_YIELD : DY.MKT[y] / 100;
@@ -171,6 +190,13 @@ for (const [asset, members] of Object.entries(baskets)) {
         const sQ = (1 + q[0] / 100) * (1 + q[1] / 100) * (qd === '1998-09-30' ? 1 + q[2] / 100 : 1);
         const sEnd = P[b] / P[a]; // urte osoko prezio-aldaketa (saskia)
         dev = sQ / Math.pow(sEnd, x(qd)) * (ibexP(d) / IBEX_Q[qd]) / Math.pow(sEnd, x(d) - x(qd));
+      } else if (ADR_DATE[d] && adrM.length) {
+        // ADRak dituzten kideen balioa egun horretan (urte hasieratik).
+        P[d] = P[a] * avg(adrM.map((m) => adr(m, d, false) / adr(m, a, false)));
+        T[d] = T[a] * avg(adrM.map((m) => adr(m, d, true) / adr(m, a, true)));
+        REL[d] = adrM.length < members.length ? 'hurbilekoa' : 'kalkulatua';
+        SRC[d] = `${src};ADR-NYSE`;
+        continue;
       } else {
         // IBEX 35aren desbideratzea bere joera geometrikotik.
         const iEnd = ibexP(b) / ibexP(a);

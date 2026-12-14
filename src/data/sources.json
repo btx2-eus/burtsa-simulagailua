@@ -42,8 +42,14 @@
     "planned": "—"
   },
   {
+    "id": "ADR-NYSE",
+    "label": "Santander, BBV eta Repsolen ADRak AEBetan (Yahoo Finance, eguneko itxierak eta dibidenduekin doitutakoak, dolarretan) × pezeta/dolarra eguneko truke-tasa (BIS, WS_XRU). 1990 eta 1991ko urteko errentagarritasuna eta 1992-09-17ko maila. Metodoa egiaztatuta: 1992-1999an IESEren urteko errentagarritasunarekin bat dator (BBV eta Repsol ±1 puntu urte gehienetan). Datu gordinak: tools/raw/adr-1990.csv",
+    "status": "egiaztatua",
+    "planned": "BME: Madrilgo kotizazio ofizialak 1990-1992"
+  },
+  {
     "id": "IBEX-HURB",
-    "label": "Gutxi gorabeherakoak: IBEX 35aren dibidenduak 1990-1991n (% 4,5eko estimazioa); sektoreak 1990-1991n (IBEX 35aren mugimendua, enpresa-daturik ez); industria (Repsol bakarrik) eta eraikuntza (IBEX 35a) 1992an; sektoreen urte barruko mailak (1992-09-17, 1998-07-17, 1998-10-08)",
+    "label": "Gutxi gorabeherakoak: IBEX 35aren dibidenduak 1990-1991n (% 4,5eko estimazioa); 1990-1991n ADRrik gabeko sektoreak (elektrikoak, eraikuntza, Telefónica: IBEX 35aren mugimendua) eta bankuetan Popular, industrian Cepsa eta Acerinox falta dira; industria (Repsol bakarrik) eta eraikuntza (IBEX 35a) 1992an; sektoreen urte barruko mailak (1992-09-17an ADRrik gabeko sektoreak, 1998-07-17, 1998-10-08)",
     "status": "egiaztatzeko",
     "planned": "BME edo Sociedad de Bolsas: IBEX 35 dibidenduekin eta enpresen eguneko kotizazioak 1990-1992"
   },

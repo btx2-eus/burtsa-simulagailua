@@ -57,8 +57,10 @@ Datu-iturri eta fidagarritasun guztiak aplikazioko «Nola egin dugu» orrian eta
 - **1990-1999:** IBEX 35aren itxierak (Espainiako Bankua, Investing.com, Yahoo Finance) eta dibidenduekin
   errentagarritasuna 1992-1999 (IESE, DI-587 eta DI-890). Sektoreak: hiru enpresako saskiak, pisu berarekin,
   IESEk argitaratutako urteko errentagarritasunetik. Hileko KPIa (INE) eta 1-2 urteko gordailuen interes-tasa
-  (Espainiako Bankua). Gutxi gorabeherako datuak (`hurbilekoa`): sektoreak 1990-1991n (IBEXari jarraitzen diote) eta urte
-  barruko zenbait maila.
+  (Espainiako Bankua). 1990-1991n eta 1992-09-17an, bankuak (Santander, BBV) eta industria (Repsol) haien AEBetako
+  ADRetatik kalkulatuta, pezetatan (Yahoo Finance + BISen eguneko truke-tasa; metodoa IESErekin egiaztatua 1992-1999).
+  Gutxi gorabeherako datuak (`hurbilekoa`): 1990-1991n saskietako gainerako kideak (elektrikoak, eraikuntza eta
+  Telefónica IBEXari jarraitzen diote), IBEXaren dibidenduak eta gordailu-tasa 1990-1991n, eta urte barruko zenbait maila.
 - **2010-2019:** Yahoo Finance-ren eguneko itxierak (IBEX 35 eta hamaika enpresa). Banco Popular (`hurbilekoa`):
   Investing.com-eko serie historikoa, kapital-handitzeekin eta contrasplitarekin doitua, dibidendurik gabe; 2017ko
   ekainetik 0. IBEXaren dibidenduak ETFtik 2013tik aurrera; 2010-2012an gutxi gorabehera urteko % 5eko etekina.
@@ -79,7 +81,8 @@ node tools/build.mjs                # datuak balidatu eta dist/index.html + dist
 node --test tests/engine.test.mjs   # motorraren probak (erregresioa: tests/golden.json)
 node tools/proba-nabigatzailea.mjs  # Chrome leihorik gabe: irisgarritasuna (docs/irisgarritasuna.md), teklatuz jokatutako partida, garai bakoitzeko partida osoa, esportazioa, panela, kronometroa eta aurkezpena (~1 min; --azkar: irisgarritasunik gabe; --xehe: arazo guztiak; CHROME=bidea aukeran)
 node tools/datuak-1980.mjs          # 1980-1989ko errenkadak (tools/raw/urrea-1980.csv irakurtzen du)
-node tools/datuak-1990.mjs          # series.csv eta macro.csv: 1990-1999ko errenkadak
+node tools/datuak-adr-1990.mjs      # tools/raw/adr-1990.csv deskargatu (Santander, BBV, Repsol ADRak + BISen truke-tasa) eta IESErekin alderatu
+node tools/datuak-1990.mjs          # series.csv eta macro.csv HUTSETIK: 1990-1999ko errenkadak (ondoren exekutatu 1980, 2010 eta 2020koak)
 node tools/datuak-2010.mjs          # 2010-2019ko errenkadak (tools/raw/*.csv irakurtzen ditu)
 node tools/datuak-2020.mjs          # 2020-2025eko errenkadak
 node tools/datuak-ezagunak.mjs      # known.csv: txanda bakoitzean argitaratuta zegoen azken KPIa eta tasa (macro.csv aldatu ondoren)
