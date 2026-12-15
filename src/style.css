@@ -47,6 +47,14 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, .mast[tabindex="-1"]:focus, ma
 .lead.small { font-size: 15px; }
 .err { color: var(--down-strong); font-weight: 600; min-height: 1.2em; margin: var(--s2) 0; }
 .err:empty { min-height: 0; margin: 0; }
+.err.nudge { color: var(--navy); background: var(--gold-soft); border-left: 4px solid var(--gold); padding: var(--s2) var(--s3); border-radius: 6px; }
+.rcheck { border: 1px solid var(--line); border-radius: 10px; padding: var(--s2) var(--s3) var(--s3); margin: 0; }
+.rcheck legend { font-weight: 700; padding: 0 var(--s1); }
+.rcheck .note { margin: 0 0 var(--s2); }
+.rcheck .chk { display: flex; gap: var(--s2); align-items: flex-start; min-height: 32px; padding: 4px 0; cursor: pointer; }
+.rcheck .chk input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: var(--navy); }
+.chkm { color: var(--muted); }
+.chkm .on { color: var(--up-strong); font-weight: 600; }
 .kicker { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--navy-2); margin: 0 0 var(--s1); }
 .band { padding: var(--s6) max(4vw, 16px) var(--s7); max-width: 1320px; margin: 0 auto; }
 .scroll { overflow-x: auto; }

@@ -94,7 +94,9 @@ const HELPERS = `
     document.querySelector('[data-act="overwrite-yes"]')?.click(); await sleep(150);
     await click('[data-act="begin"]', 'hasi botoia');
   };
-  const reason = (txt) => { const r = document.getElementById('f-reason'); r.value = txt; r.dispatchEvent(new Event('input', { bubbles: true })); };
+  // Arrazoiaren autoegiaztapena (datua + arriskua): lehenetsiz bi laukiak markatzen dira, abisurik gabe berresteko.
+  const tickAll = () => { for (const c of document.querySelectorAll('#rcheck input:not(:checked)')) c.click(); };
+  const reason = (txt, tick = true) => { const r = document.getElementById('f-reason'); r.value = txt; r.dispatchEvent(new Event('input', { bubbles: true })); if (tick) tickAll(); };
 `;
 const inPage = (body) => `async (arg) => { ${HELPERS}\n${body}\n}`;
 
@@ -167,7 +169,7 @@ async function auditWalk(mobile) {
   await step(`
     for (const g of document.querySelectorAll('[role="radiogroup"][aria-labelledby^="pred-l"]')) g.querySelector('input')?.click();
     for (const ta of document.querySelectorAll('textarea')) { ta.value = 'Proba arrazoia, datu batekin.'; ta.dispatchEvent(new Event('input', { bubbles: true })); }
-    document.getElementById('submit-btn').click(); await sleep(150);
+    tickAll(); document.getElementById('submit-btn').click(); await sleep(150);
     await until(() => document.querySelector('[data-act="next"]'), 'ebazpena');`).catch((e) => console.log('   (urratsa: ' + e.message + ')'));
   await audit('ebazpena' + tag);
   await step(`
@@ -178,7 +180,7 @@ async function auditWalk(mobile) {
       await until(() => document.getElementById('submit-btn'), 'txanda');
       for (const ta of document.querySelectorAll('textarea')) if (!ta.value) { ta.value = 'Mantendu, datuak ikusita.'; ta.dispatchEvent(new Event('input', { bubbles: true })); }
       if (document.getElementById('count')) return;
-      document.getElementById('submit-btn').click(); await sleep(120);
+      tickAll(); document.getElementById('submit-btn').click(); await sleep(120);
       await until(() => document.querySelector('[data-act="next"]'), 'ebazpena');
     }`);
   await audit('txanda berezia (kronometroa)' + tag);
@@ -186,7 +188,7 @@ async function auditWalk(mobile) {
     for (let k = 0; k < 30; k++) {
       if (document.querySelector('[data-act="export-json"]')) break;
       const sb = document.getElementById('submit-btn');
-      if (sb) { for (const ta of document.querySelectorAll('textarea')) if (!ta.value) { ta.value = 'Mantendu.'; ta.dispatchEvent(new Event('input', { bubbles: true })); } sb.click(); await sleep(120); }
+      if (sb) { for (const ta of document.querySelectorAll('textarea')) if (!ta.value) { ta.value = 'Mantendu.'; ta.dispatchEvent(new Event('input', { bubbles: true })); } tickAll(); sb.click(); await sleep(120); }
       for (const ta of document.querySelectorAll('textarea')) if (!ta.value) { ta.value = 'Mantendu.'; ta.dispatchEvent(new Event('input', { bubbles: true })); }
       (await until(() => document.querySelector('[data-act="next"]'), 'ebazpena')).click(); await sleep(150);
     }
@@ -239,7 +241,7 @@ async function keyboardGame(sid) {
   for (const id of ['o-scene', 'o-guided']) { await tabTo('#' + id, id); if (await run((i) => document.getElementById(i).checked, id)) await press(' '); }
   await tabTo('#start-form button[type="submit"]', 'hasi'); await press('Enter'); await sleep(250);
   await tabTo('[data-act="begin"]', 'lehen txanda'); await press('Enter'); await sleep(250);
-  let turns = 0, startPct = null;
+  let turns = 0, startPct = null, nudged = false;
   for (; turns < 30; turns++) {
     if (turns === 0) {
       // Indizea erosi: alde-hautatzailea geziekin, ehunekoa geziekin.
@@ -251,14 +253,23 @@ async function keyboardGame(sid) {
       await press('ArrowRight', 6); await sleep(80);
     }
     await tabTo('#f-reason', 'arrazoia'); await cdp('Input.insertText', { text: turns === 0 ? 'Indizea erosi, arriskua banatzeko.' : 'Mantendu.' });
+    // Autoegiaztapena teklatuz (zuriunearekin). 2. txandan ez: abisua agertu behar da, eta berriro sakatzean berretsi.
+    if (turns !== 1) for (const k of ['data', 'risk']) { await tabTo(`#rcheck input[data-k="${k}"]`, 'laukia ' + k); await press(' '); }
     await tabTo('#submit-btn', 'berretsi'); await press('Enter'); await sleep(200);
+    if (turns === 1) {
+      const n = await run(() => ({ k: document.getElementById('turn-err')?.dataset.k, focus: !!document.activeElement?.closest('#rcheck') }));
+      if (n.k !== 'check' || !n.focus) throw new Error('autoegiaztapenaren abisua ez da agertu (edo fokua ez da laukira joan)');
+      nudged = true;
+      if (SHOTS) { await run(() => document.getElementById('f-reason').scrollIntoView({ block: 'start' })); const { data } = await cdp('Page.captureScreenshot', { format: 'png' }); writeFileSync(join(SHOTS, 'autoegiaztapena.png'), Buffer.from(data, 'base64')); }
+      await tabTo('#submit-btn', 'berretsi berriro'); await press('Enter'); await sleep(200);
+    }
     const err = await run(() => document.getElementById('turn-err')?.textContent || '');
     if (err) throw new Error(`${turns}. txandan: ${err}`);
     await tabTo('[data-act="next"]', 'hurrengoa'); await press('Enter'); await sleep(250);
     if (await run(() => !!document.querySelector('[data-act="export-json"]'))) break;
   }
   const s = await run(() => JSON.parse(localStorage.getItem('burtsa-sim/partida')).state);
-  return { turns: turns + 1, finished: s.finished, want: `indizea:buy:${startPct + 30}`, firstOrder: s.decisions[0].orders.map((o) => `${o.asset}:${o.side}:${o.pct}`).join(',') };
+  return { turns: turns + 1, finished: s.finished, want: `indizea:buy:${startPct + 30}`, firstOrder: s.decisions[0].orders.map((o) => `${o.asset}:${o.side}:${o.pct}`).join(','), nudged, checks: s.decisions.slice(0, 3).map((d) => `${+!!d.check?.data}${+!!d.check?.risk}`).join(' ') };
 }
 {
   console.log('\nTeklatua');
@@ -268,6 +279,7 @@ async function keyboardGame(sid) {
   else {
     check(r.finished && r.turns === sc.turns.length - 1, `${sc.label}: ${r.turns} txanda teklatuz bakarrik, txostenera arte`);
     check(r.firstOrder === r.want, `lehen agindua geziekin (Erosi, +6 urrats): ${r.firstOrder}`);
+    check(r.nudged && r.checks === '11 00 11', `autoegiaztapena teklatuz: abisua behin, gero berretsi (${r.checks})`);
   }
 }
 
@@ -286,8 +298,14 @@ for (const sc of scenarios) {
       const head = document.querySelector('header')?.innerText || '';
       if (bad(head)) throw new Error(turns + '. txandako goiburuan: ' + bad(head));
       if (turns === 0) await setOrder('indizea', 'buy', 50);
-      reason(turns === 0 ? 'Indizea erosi, dirua banatzeko.' : 'Mantendu.');
+      reason(turns === 0 ? 'Indizea erosi, dirua banatzeko.' : 'Mantendu.', turns !== 1);
       document.getElementById('submit-btn').click(); await sleep(100);
+      if (turns === 1) {
+        // Laukirik gabe: lehen sakaketak abisua erakusten du eta txanda ez da ixten; bigarrenak berresten du.
+        const e = document.getElementById('turn-err');
+        if (e?.dataset.k !== 'check' || document.querySelector('[data-act="next"]')) throw new Error('autoegiaztapenaren abisua ez da agertu');
+        document.getElementById('submit-btn').click(); await sleep(100);
+      }
       const err = document.getElementById('turn-err')?.textContent;
       if (err) throw new Error(turns + '. txandan errorea: ' + err);
       const next = await until(() => document.querySelector('[data-act="next"]'), 'ebazpena ' + turns);
@@ -307,6 +325,7 @@ for (const sc of scenarios) {
   check(!r.bad && r.len > 2000, `txostena osorik, akatsik gabe${r.bad ? ` (${r.bad})` : ''}`);
   let o = null; try { o = JSON.parse(r.text); } catch { /* */ }
   check(o && o.format === 'burtsa-sim/1' && o.state.finished && o.state.gameId && !isNaN(Date.parse(o.exportedAt)), 'esportazioa: formatua, identifikatzailea eta data');
+  check(o && o.state.decisions[0].check?.data === true && o.state.decisions[1].check?.data === false && o.state.decisions[1].check?.risk === false, 'autoegiaztapena: abisua behin, eta esportazioan gordeta');
   if (o) exports[sc.id] = o;
 }
 
@@ -329,12 +348,16 @@ console.log('\nIrakaslearen panela');
     const a = await imp('a.json', arg.o);
     const b = await imp('b.json', arg.o);
     const tx = document.querySelector('main').innerText;
-    return { a, b, dupMsg: /lehendik zeuden/.test(tx), bad: bad(tx), row: !!document.querySelector('table.res tbody tr') };
+    const ths = [...document.querySelectorAll('table.res thead th')].map((x) => x.textContent);
+    const ci = ths.indexOf('Datua + arriskua');
+    const cell = ci >= 0 ? document.querySelector('table.res tbody tr').children[ci].textContent : null;
+    return { a, b, dupMsg: /lehendik zeuden/.test(tx), bad: bad(tx), row: !!document.querySelector('table.res tbody tr'), cell, n: arg.o.state.decisions.filter((d) => d.reason).length };
   `), { sid, o: exports[sid] }).catch((e) => ({ error: e.message }));
   if (r.error) check(false, `panela: ${r.error}`);
   else {
     check(r.a === 1 && r.b === 1, `fitxategi bera bi aldiz → errenkada ${r.b}`);
     check(r.dupMsg && r.row && !r.bad, 'mezua eta taula akatsik gabe');
+    check(r.cell === `${r.n - 1}/${r.n}`, `«Datua + arriskua» zutabea: ${r.cell} (espero: ${r.n - 1}/${r.n})`);
   }
 }
 
