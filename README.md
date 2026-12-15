@@ -28,10 +28,13 @@ Kontzeptu bakoitza erabaki bat hartzeko behar denean agertzen da:
    gertatutakoa: zorroaren aldaketa nominala, prezioen aldaketa eta erosteko ahalmena, zenbakiekin.
 3. **Txanda bakoitzean.** «Zer datutan oinarritu zara? Zer arrisku hartzen ari zara?», erosteko ahalmena saldoaren
    ondoan, eta «Nondik dator aldaketa?»: prezioa, dibidenduak, interesak eta komisioak aktiboz aktibo.
+   Arrazoiaren **autoegiaztapena**: bi lauki («Datu bat aipatu dut», «Zer atera daitekeen gaizki idatzi dut»). Biak
+   markatu gabe berresten bada, behin gogorarazten da (bigarren sakaketan berresten da; ez du blokeatzen, ezta kalifikatzen ere).
 4. **Txostena.** Erreferentziekin alderaketa (erosi eta mantendu, gordailua, inflazioa), jokabidearen analisia,
    arrazoiak eta gero gertatu zena, eta **bi erabakiren hausnarketa** (orduko informazioarekin, mantendu ala aldatu).
 5. **Irakaslearen panela** (`#irakaslea`): txandak irekitzeko kodeak, ikasleen JSONak inportatzea, emaitzen banaketa,
-   ikasle bakoitzaren idatziak eta **errubrika** (4 irizpide, 3 maila).
+   ikasle bakoitzaren idatziak, «Datua + arriskua» zutabea (bi laukiak markatu zituen arrazoiak / guztiak) eta
+   **errubrika** (4 irizpide, 3 maila).
 6. **Irakaslearen gida** (`#gida`, inprimagarria): hiru saioko plana, une gakoak garai bakoitzean,
    ebaluazioa eta bi adibide-partida errubrikarekin ebaluatzen praktikatzeko (`src/data/guide.json`).
 7. **Saio zehatzak**, hiru saio garai bakoitzeko (50 min), bikoteka:

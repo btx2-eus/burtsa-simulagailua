@@ -52,7 +52,7 @@
   function save() {
     if (!G) return;
     // pending: txanda honetako zirriborroa (aukerakoa; bertsio zaharrek ez dute behar).
-    const draft = G.view === 'txanda' && (Object.keys(G.pending.orders).length || G.pending.reason || G.pending.pred) ? { turn: G.state.turn, orders: G.pending.orders, reason: G.pending.reason, pred: G.pending.pred || null } : null;
+    const draft = G.view === 'txanda' && (Object.keys(G.pending.orders).length || G.pending.reason || G.pending.pred || G.pending.check) ? { turn: G.state.turn, orders: G.pending.orders, reason: G.pending.reason, pred: G.pending.pred || null, check: G.pending.check || null } : null;
     // Kontaketaren muga partidarekin gordetzen da: orria berriz kargatzeak ez du denbora berrabiarazten.
     const deadline = G.deadline && G.deadlineTurn === G.state.turn ? { turn: G.deadlineTurn, at: G.deadline } : null;
     store.set(SAVE_KEY, { state: G.state, view: G.view, unlocked: G.unlocked, dv: E.dataFingerprint(G.data), pending: draft, deadline });
@@ -75,7 +75,7 @@
     if (!s?.state) return false;
     const sc = scenario(s.state.scenarioId);
     if (!sc?.available || isStale(s, sc)) return false;
-    const draft = s.pending && s.pending.turn === s.state.turn ? { orders: s.pending.orders || {}, reason: s.pending.reason || '', pred: s.pending.pred || undefined } : null;
+    const draft = s.pending && s.pending.turn === s.state.turn ? { orders: s.pending.orders || {}, reason: s.pending.reason || '', pred: s.pending.pred || undefined, check: s.pending.check || undefined } : null;
     G = { sc, data: dataFor(sc), state: s.state, view: s.view && s.view !== 'hasiera' ? s.view : 'txanda', pending: draft || { orders: {}, reason: '' }, unlocked: s.unlocked || 0 };
     if (s.deadline && s.deadline.turn === s.state.turn && Number.isFinite(s.deadline.at)) { G.deadline = s.deadline.at; G.deadlineTurn = s.deadline.turn; }
     // Identifikatzailerik gabeko partida zaharrak: orain esleitu, hurrengo esportazioetan berdina izan dadin.
@@ -695,6 +695,7 @@
           <small id="reason-help">${esc(t('turn.reason.q'))}</small>
           <textarea id="f-reason" rows="4" maxlength="400" data-field="reason" aria-describedby="reason-help draft-msg" placeholder="${esc(t('turn.reason.ph'))}">${esc(G.pending.reason)}</textarea>
           <small id="draft-msg" aria-live="polite"></small></label>
+        ${reasonCheckHTML()}
         <section class="summary" aria-labelledby="sum-h">
           <div id="sum" aria-live="polite">${summaryHTML()}</div>
           <p class="err" id="turn-err" role="alert"></p>
@@ -703,6 +704,17 @@
       </section>
     </div>`, { flow: [3, 4] });
   }
+
+  // Arrazoiaren autoegiaztapena: datu bat + arrisku bat (ikasleentzako aurkezpenaren formula bera). Ez du kalifikatzen.
+  const CHECKS = ['data', 'risk'];
+  function reasonCheckHTML() {
+    const c = G.pending.check || {};
+    return `<fieldset class="rcheck desk-sec" id="rcheck"><legend>${esc(t('turn.check.title'))}</legend>
+      <p class="note">${esc(t('turn.check.hint'))}</p>
+      ${CHECKS.map((k) => `<label class="chk"><input type="checkbox" data-field="rcheck" data-k="${k}" ${c[k] ? 'checked' : ''}> <span>${esc(t('turn.check.' + k))}</span></label>`).join('')}
+    </fieldset>`;
+  }
+  const checkDone = (c) => !!(c && c.data && c.risk);
 
   function updateEstimates() {
     if (!G || G.view !== 'txanda') return;
@@ -755,6 +767,13 @@
     const pred = G.pending.pred || {};
     if (!timeout && guided && (!pred.index || !pred.real)) { err.textContent = t('err.pred'); document.querySelector('.guide input')?.focus(); return; }
     if (!timeout && (G.state.options.reasonRequired || guided) && !reason) { err.textContent = t('err.reason'); document.getElementById('f-reason')?.focus(); return; }
+    // Behin bakarrik txandako: arrazoiak datu bat eta arrisku bat dituen galdetu. Bigarren sakaketan, berretsi.
+    if (!timeout && reason && !checkDone(G.pending.check) && !G.pending.nudged) {
+      G.pending.nudged = true;
+      err.textContent = t('err.check'); err.dataset.k = 'check'; err.classList.add('nudge');
+      document.querySelector('#rcheck input:not(:checked)')?.focus();
+      return;
+    }
     let orders = currentOrders();
     const pv = E.previewOrders(G.state, sc, data, orders);
     // Denbora amaitzean txanda beti ixten da: baliozko aginduak egiten dira; baliogabeak badira (erosketak % 100 baino gehiago), ezer ez.
@@ -777,6 +796,7 @@
     try {
       let s = E.applyDecisions(G.state, sc, data, orders, reason);
       if (guided) s.decisions[s.decisions.length - 1].prediction = { index: pred.index, real: pred.real };
+      if (reason) s.decisions[s.decisions.length - 1].check = { data: !!G.pending.check?.data, risk: !!G.pending.check?.risk };
       s = E.closeTurn(s, sc, data);
       G.state = s;
       G.pending = { orders: {}, reason: '' };
@@ -1028,7 +1048,7 @@
     const just = r.justifications.map((j) => `<tr>
       <td>${esc(fdate(j.date, 'month'))}</td>
       <td>${j.orders.length ? j.orders.map((o) => esc(orderText(o, j.date))).join('<br>') : esc(t('rep.hold'))}</td>
-      <td>${j.reason ? `«${esc(j.reason)}»` : `<span class="muted">${esc(t('rep.noreason'))}</span>`}${j.prediction ? `<br><small>${esc(t('rep.pred', { index: t('dir.' + j.prediction.index), real: t('dir.' + j.prediction.real) }))}</small>` : ''}${j.explanation ? `<br><small>${esc(t('rep.explain'))}: «${esc(j.explanation)}»</small>` : ''}</td>
+      <td>${j.reason ? `«${esc(j.reason)}»` : `<span class="muted">${esc(t('rep.noreason'))}</span>`}${j.check ? `<br>${checkMarks(j.check)}` : ''}${j.prediction ? `<br><small>${esc(t('rep.pred', { index: t('dir.' + j.prediction.index), real: t('dir.' + j.prediction.real) }))}</small>` : ''}${j.explanation ? `<br><small>${esc(t('rep.explain'))}: «${esc(j.explanation)}»</small>` : ''}</td>
       <td>${j.portfolioChange != null ? `<span class="${j.portfolioChange >= 0 ? 'up' : 'down'}">${esc(t('rep.after.portfolio', { change: pct(j.portfolioChange) }))}</span>` : j.portfolioNA ? `<span class="muted">${esc(t('rep.after.portfolio', { change: t('reso.k.na').toLowerCase() }))}</span>` : ''}
         ${Object.entries(j.assetChanges).map(([a, c]) => `<br><small>${esc(assetName(a))}: <span class="${c >= 0 ? 'up' : 'down'}">${esc(pct(c))}</span></small>`).join('')}</td>
     </tr>`).join('');
@@ -1210,11 +1230,11 @@
   function opsCSV() {
     const { state, sc } = G;
     const u = sc.currency === 'EUR' ? 'zentimo' : 'pta';
-    const head = `alias,txanda,data,aktiboa,eragiketa,ehunekoa,zenbatekoa_${u},komisioa_${u},arrazoia,iragarpena_indizea,iragarpena_ahalmena,azalpena,hausnarketa,hausnarketa_zergatia`;
+    const head = `alias,txanda,data,aktiboa,eragiketa,ehunekoa,zenbatekoa_${u},komisioa_${u},arrazoia,arrazoia_datua,arrazoia_arriskua,iragarpena_indizea,iragarpena_ahalmena,azalpena,hausnarketa,hausnarketa_zergatia`;
     const rf = (turn) => (state.reflection || []).find((x) => x.turn === turn);
     const q = (s) => `"${String(s ?? '').replace(/"/g, '""')}"`;
     const lines = state.decisions.flatMap((d) => (d.orders.length ? d.orders : [{ asset: '', side: 'hold', pct: 0, amount: 0, commission: 0 }]).map((o) =>
-      [q(state.alias), d.turn + 1, d.date, q(o.asset ? assetName(o.asset) : ''), o.side, o.pct, o.amount, o.commission, q(d.reason), d.prediction?.index || '', d.prediction?.real || '', q(d.explanation), rf(d.turn)?.verdict || '', q(rf(d.turn)?.why)].join(',')));
+      [q(state.alias), d.turn + 1, d.date, q(o.asset ? assetName(o.asset) : ''), o.side, o.pct, o.amount, o.commission, q(d.reason), d.check ? +!!d.check.data : '', d.check ? +!!d.check.risk : '', d.prediction?.index || '', d.prediction?.real || '', q(d.explanation), rf(d.turn)?.verdict || '', q(rf(d.turn)?.why)].join(',')));
     return [head, ...lines].join('\n');
   }
   // Claude-ko artefaktu gisa argitaratuta, deskargak plataformaren bidez; fitxategi lokalean, esteka arruntarekin.
@@ -1393,7 +1413,7 @@
       let sum = o.summary;
       try { if (o.state.finished) sum = E.summary(o.state, sc, dataFor(sc)); } catch { /* fitxategiaren laburpena erabili */ }
       const row = { id: E.importKey(o), alias: String(o.alias || '?').slice(0, 30), scenarioId: o.scenarioId, finished: !!o.state.finished, sim: !!o.sim, example: !!o.example, summary: sum, scene: Array.isArray(o.state.scene?.answers) ? o.state.scene.answers.slice(0, SCENE_N).map((x) => (Number.isInteger(x) ? x : null)) : null,
-        decisions: (o.state.decisions || []).map((d) => ({ turn: d.turn, date: d.date, reason: String(d.reason || '').slice(0, 400), prediction: d.prediction || null, explanation: String(d.explanation || '').slice(0, 400) })),
+        decisions: (o.state.decisions || []).map((d) => ({ turn: d.turn, date: d.date, reason: String(d.reason || '').slice(0, 400), prediction: d.prediction || null, explanation: String(d.explanation || '').slice(0, 400), check: d.check && typeof d.check === 'object' ? { data: !!d.check.data, risk: !!d.check.risk } : null })),
         reflection: (o.state.reflection || []).map((x) => ({ turn: x.turn, verdict: x.verdict === 'keep' || x.verdict === 'change' ? x.verdict : '', why: String(x.why || '').slice(0, 500) })),
         selfEval: o.state.selfEval && typeof o.state.selfEval === 'object' ? Object.fromEntries(SELF_DIMS.filter((k) => [1, 2, 3].includes(o.state.selfEval[k])).map((k) => [k, o.state.selfEval[k]])) : null,
         gameId: !o.sim && !o.example && o.state.gameId ? String(o.state.gameId) : null,
@@ -1639,6 +1659,16 @@
     return out;
   }
 
+  /** Arrazoiaren autoegiaztapena: «datua ✓ · arriskua –». */
+  function checkMarks(c) {
+    return `<small class="chkm">${CHECKS.map((k) => `<span class="${c[k] ? 'on' : 'off'}">${esc(t('rep.check.' + k))} ${c[k] ? '✓' : '–'}</span>`).join(' · ')}</small>`;
+  }
+  /** Bi laukiak markatu zituen arrazoiak / autoegiaztapena duten arrazoiak (fitxategi zaharrek ez dute: «–»). */
+  function checkCount(r) {
+    const ds = (r.decisions || []).filter((d) => d.reason && d.check);
+    return ds.length ? `${ds.filter((d) => checkDone(d.check)).length}/${ds.length}` : '–';
+  }
+
   /** Ikaslearen idatziak, errubrikarekin ebaluatzeko. */
   function writings(r) {
     const ds = (r.decisions || []).filter((d) => d.reason || d.explanation || d.prediction);
@@ -1651,7 +1681,7 @@
       ${d0 ? `<p><strong>${esc(t('teach.writing.first'))}</strong> ${esc(t('rep.pred', { index: t('dir.' + d0.prediction.index), real: t('dir.' + d0.prediction.real) }))}${d0.explanation ? ` ${esc(t('rep.explain'))}: «${esc(d0.explanation)}»` : ''}</p>` : ''}
       ${(r.reflection || []).length ? `<p><strong>${esc(t('teach.writing.refl'))}</strong></p><ul>${r.reflection.map((x) => `<li>${esc(fd(x.turn))}: ${x.verdict ? esc(t('refl.' + x.verdict)) : '–'}${x.why ? ` · «${esc(x.why)}»` : ''}</li>`).join('')}</ul>` : ''}
       ${r.selfEval && Object.keys(r.selfEval).length ? `<p><strong>${esc(t('self.title'))}:</strong> ${SELF_DIMS.filter((k) => r.selfEval[k]).map((k) => `${esc(t('self.' + k))}: ${esc(t('rub.lv.' + r.selfEval[k]))}`).join(' · ')}</p>` : ''}
-      <p><strong>${esc(t('teach.writing.reasons'))}</strong></p><ul>${ds.filter((d) => d.reason).map((d) => `<li>${esc(fdate(d.date, 'month'))}: «${esc(d.reason)}»</li>`).join('')}</ul>
+      <p><strong>${esc(t('teach.writing.reasons'))}</strong></p><ul>${ds.filter((d) => d.reason).map((d) => `<li>${esc(fdate(d.date, 'month'))}: «${esc(d.reason)}»${d.check ? ` ${checkMarks(d.check)}` : ''}</li>`).join('')}</ul>
     </details>`;
   }
 
@@ -1672,8 +1702,9 @@
       <td class="num">${r.summary.ops}</td>
       <td class="num">${esc(pctU(r.summary.maxConc))}</td>
       <td class="num">${r.summary.reasons}</td>
+      <td class="num">${checkCount(r)}</td>
       <td class="num">${r.reflection ? `${r.reflection.filter((x) => x.verdict && x.why.trim()).length}/${r.reflection.length}` : '–'}</td>
-    </tr>${writings(r) ? `<tr class="wrow"><td colspan="8">${writings(r)}</td></tr>` : ''}`).join('');
+    </tr>${writings(r) ? `<tr class="wrow"><td colspan="9">${writings(r)}</td></tr>` : ''}`).join('');
     if (rows.length) {
       CHARTS.disp = (W, H) => {
         const m = { l: 16, r: 16, t: 40, b: 34 };
@@ -1726,7 +1757,7 @@
             <span id="t-msg" aria-live="polite"></span>
           </div>
           <details class="paste"><summary>${esc(t('teach.paste'))}</summary><textarea id="t-paste" rows="4" aria-label="${esc(t('teach.paste'))}"></textarea><button class="btn" data-act="paste-import">${esc(t('teach.paste.go'))}</button></details>
-          ${rows.length ? `<div class="scroll"><table class="res"><thead><tr><th>${esc(t('teach.col.alias'))}</th><th class="num">${esc(t('teach.col.real'))}</th><th class="num">${esc(t('teach.col.nom'))}</th><th class="num">${esc(t('teach.col.dd'))}</th><th class="num">${esc(t('teach.col.ops'))}</th><th class="num">${esc(t('teach.col.conc'))}</th><th class="num">${esc(t('teach.col.reasons'))}</th><th class="num">${esc(t('teach.col.refl'))}</th></tr></thead><tbody>${table}</tbody></table></div>` : ''}
+          ${rows.length ? `<div class="scroll"><table class="res"><thead><tr><th>${esc(t('teach.col.alias'))}</th><th class="num">${esc(t('teach.col.real'))}</th><th class="num">${esc(t('teach.col.nom'))}</th><th class="num">${esc(t('teach.col.dd'))}</th><th class="num">${esc(t('teach.col.ops'))}</th><th class="num">${esc(t('teach.col.conc'))}</th><th class="num">${esc(t('teach.col.reasons'))}</th><th class="num">${esc(t('teach.col.check'))}</th><th class="num">${esc(t('teach.col.refl'))}</th></tr></thead><tbody>${table}</tbody></table></div>` : ''}
           <h2>${esc(t('teach.eval'))}</h2>
           <ul class="beh">${T['teach.eval.items'].split('|').map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
           <h3>${esc(t('rub.title'))}</h3>
@@ -1938,6 +1969,11 @@
       for (const b of G.sc.assets) if (b !== a) { const c = document.getElementById(`ac-${b}`); const n2 = document.createElement('div'); n2.innerHTML = assetCard(b); const fresh = n2.firstElementChild; const segOld = c.querySelector('.ac-ctl'), segNew = fresh.querySelector('.ac-ctl'); if (segOld.innerHTML !== segNew.innerHTML) segOld.replaceWith(segNew); }
       document.querySelector(`input[name="side-${a}"]:checked`)?.focus();
       updateEstimates(); saveDraft();
+    } else if (el.dataset?.field === 'rcheck') {
+      G.pending.check = Object.assign({}, G.pending.check, { [el.dataset.k]: el.checked });
+      const err = document.getElementById('turn-err');
+      if (err && err.dataset.k === 'check' && checkDone(G.pending.check)) { err.textContent = ''; err.dataset.k = ''; err.classList.remove('nudge'); }
+      saveDraft();
     } else if (el.dataset?.field === 'refl-verdict') {
       const x = G.state.reflection?.[+el.dataset.k];
       if (x) { x.verdict = el.value; save(); reflStatusUpdate(); }

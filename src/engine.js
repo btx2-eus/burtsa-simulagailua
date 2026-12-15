@@ -330,7 +330,7 @@
     const justifications = state.decisions.filter((d) => d.reason || d.orders.length || d.prediction).map((d) => {
       const nextH = state.history.find((h) => h.turn === d.turn + 1);
       return {
-        turn: d.turn, date: d.date, reason: d.reason, orders: d.orders, prediction: d.prediction || null, explanation: d.explanation || '',
+        turn: d.turn, date: d.date, reason: d.reason, orders: d.orders, prediction: d.prediction || null, explanation: d.explanation || '', check: d.check || null,
         // Erabakiaren ondoren zorroak 0 balio badu, hurrengo aldiaren aldaketa ezin da kalkulatu.
         portfolioChange: nextH && d.after.total > 0 ? nextH.total / d.after.total - 1 : null,
         portfolioNA: !!nextH && !(d.after.total > 0),

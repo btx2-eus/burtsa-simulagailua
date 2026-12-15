@@ -468,3 +468,13 @@ test('adibide-partidak: agindu guztiak baliozkoak, hausnarketak eta errubrika os
     for (const c of ['data', 'infl', 'risk', 'refl']) assert.ok([1, 2, 3].includes(ex.grading[c][0]) && ex.grading[c][1].trim(), `${sid}: ${c} irizpidea`);
   }
 });
+
+test('arrazoiaren autoegiaztapena (datua + arriskua) txostenera iristen da, eta zaharrek ez dute', () => {
+  let s = E.applyDecisions(E.newGame(sc0, data, {}), sc0, data, [{ asset: 'indizea', side: 'buy', pct: 50 }], 'Interesak jaisten ari dira. Arriskua: krisia.');
+  s.decisions[0].check = { data: true, risk: true };
+  s = E.closeTurn(s, sc0, data);
+  s = E.closeTurn(E.applyDecisions(s, sc0, data, [], 'Mantendu.'), sc0, data);
+  const j = E.report(s, sc0, data).justifications;
+  assert.deepEqual(j.find((x) => x.turn === 0).check, { data: true, risk: true });
+  assert.equal(j.find((x) => x.turn === 1).check, null);
+});
